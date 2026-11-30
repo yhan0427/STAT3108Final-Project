@@ -1,0 +1,1182 @@
+{
+  "completed_utc": "2026-11-18T06:08:48.900028+00:00",
+  "review_complete": true,
+  "manifest_sha256": "5704e57deadbb761587277bb2c85efa6ec94a10c3a5cb9d4f5e4f4cfac54eb13",
+  "sample_sha256": "9f50240af605510d523c3e16eb4dc545b8bfd38570bffc0fc15531cfa3edb106",
+  "decision_ledger_sha256": "a52ee95d4896d539f0941d2bf3d008158fd3d428af2d44421823559e4ab148a0",
+  "source_sha256": "9b374371c9a7a4bb10a503c922f7387e646c6d7ad1b7c5020e0710a23368a8b0",
+  "candidate_documents": 199,
+  "inspected_documents": 116,
+  "decisions": {
+    "accept": 103,
+    "exclude": 13
+  },
+  "quality_scope": "All potentially active2022-2025 candidate documents(filed2020+) and every flagged older section inspected by agent boundary/interior review. Older unflagged metadata-only sections not individually certified. Supplementary full-candidate formal attestation screen found no unresolved matches.",
+  "scope_decisions": "All13 CDW spans excluded because missed Disclosures of Market Risks headings include substantive Item7A. NI2021/22Item8fallbacks contain only brief MD&A cross-references,no independent risk narrative; accepted with boilerplate limitation. No parser repair or performance-based source selection.",
+  "identity_scope": "Structural decisions separate from GE/LIN business/security guards. GE/LINearlier sections can be structurally valid but identity-ineligible.",
+  "documents": [
+    {
+      "index": 0,
+      "accession": "0001596532-20-000024",
+      "text_sha256": "0ef115a3681eda0f9bdd08676f849e418df21e271156c3e4092204a4b164581b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; plausible MD&A section. Structural acceptance is separate from identity eligibility.",
+      "ticker": "ANET",
+      "filing_date": "2020-02-14",
+      "quality_flags": ""
+    },
+    {
+      "index": 1,
+      "accession": "0001596532-21-000049",
+      "text_sha256": "76837227519c6d21937b4966bc1281ec62e7d6777def6a9474d00d65d4a74759",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; plausible MD&A section. Structural acceptance is separate from identity eligibility.",
+      "ticker": "ANET",
+      "filing_date": "2021-02-19",
+      "quality_flags": ""
+    },
+    {
+      "index": 2,
+      "accession": "0001596532-22-000026",
+      "text_sha256": "91de743643a513e85464e8585cfb777e5fa1993fa1bf5827e0ec285d36829d9c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; plausible MD&A section. Structural acceptance is separate from identity eligibility.",
+      "ticker": "ANET",
+      "filing_date": "2022-02-15",
+      "quality_flags": ""
+    },
+    {
+      "index": 3,
+      "accession": "0001596532-23-000016",
+      "text_sha256": "149e7a745556d6a5321147a7858d9666044795390651243bf4ede08bfab51aa5",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; plausible MD&A section. Structural acceptance is separate from identity eligibility.",
+      "ticker": "ANET",
+      "filing_date": "2023-02-14",
+      "quality_flags": ""
+    },
+    {
+      "index": 4,
+      "accession": "0001596532-24-000043",
+      "text_sha256": "27145e5199b2a4b443c5bd2f01d5248368e5de533c64edff1d71a7784e631c3a",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; plausible MD&A section. Structural acceptance is separate from identity eligibility.",
+      "ticker": "ANET",
+      "filing_date": "2024-02-13",
+      "quality_flags": ""
+    },
+    {
+      "index": 5,
+      "accession": "0001596532-25-000028",
+      "text_sha256": "b806875a0732e0f7f38d4a12b4750a90d899e6c4dfa06c34cbd9093c3982db38",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; plausible MD&A section. Structural acceptance is separate from identity eligibility.",
+      "ticker": "ANET",
+      "filing_date": "2025-02-19",
+      "quality_flags": ""
+    },
+    {
+      "index": 6,
+      "accession": "0001402057-13-000003",
+      "text_sha256": "17237ffd0aa8d1d8ccd7e7de521ca8cd4f38c343f648d2a7132e34c0b9bd8e78",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2013-03-08",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 7,
+      "accession": "0001402057-14-000002",
+      "text_sha256": "1cf73fd5249b5b6d2c253c03cea4517c521ff85ae4984114e81471538a3b4f59",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2014-03-05",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 8,
+      "accession": "0001402057-15-000003",
+      "text_sha256": "31f9a2ee09da26bed20196c5b5e77c86f613312ce137bfd9f6d23ebcc202263c",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2015-02-26",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 9,
+      "accession": "0001402057-16-000057",
+      "text_sha256": "a005262936dbd73e4f5c11631d927e516d6d2830f81c2aeb2b6b4a5fe7a20256",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2016-02-25",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 10,
+      "accession": "0001402057-17-000007",
+      "text_sha256": "5908053e040655f7adf4a9ccc0cb3928b37323ae26b11ae337c1df4c30284bdc",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2017-03-01",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 11,
+      "accession": "0001402057-18-000038",
+      "text_sha256": "f254f4d04de2aad95058afc88a2eedbcfde0fd4bbce03841225b60d83458479d",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2018-03-01",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 12,
+      "accession": "0001402057-19-000046",
+      "text_sha256": "ae21fd0d112cb05ee010fc4a9f6ee5259adde0c9872fd6e9245e2cef14beaded",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2019-02-27",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 13,
+      "accession": "0001402057-20-000042",
+      "text_sha256": "5a7b23831902da6ddd908bfaa0059e7b49196929a90580eb19216d261d12aa13",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2020-02-28",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 14,
+      "accession": "0001402057-21-000022",
+      "text_sha256": "25bd8dd804497bec9da685cc00d638101bc0f725cfdfd23903f838879a6cbf71",
+      "decision": "exclude",
+      "reason": "Extract includes separate Item7A Quantitative and Qualitative Disclosures of Market Risks; v6 missed this header wording.",
+      "ticker": "CDW",
+      "filing_date": "2021-02-26",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 15,
+      "accession": "0001402057-22-000020",
+      "text_sha256": "1118507371e3f3de4570996c81c0fc39d3ce02233d5a5e10dc8a9208725f0bc2",
+      "decision": "exclude",
+      "reason": "Separate Item7A Disclosures of Market Risks included inside extracted section; independently confirmed header and risk narrative.",
+      "ticker": "CDW",
+      "filing_date": "2022-02-28",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 16,
+      "accession": "0001402057-23-000052",
+      "text_sha256": "a42c7166f7007d03fc102568843accac57b2476830e871d8a2a5c339e79d499b",
+      "decision": "exclude",
+      "reason": "Separate Item7A Disclosures of Market Risks included inside extracted section; independently confirmed header and risk narrative.",
+      "ticker": "CDW",
+      "filing_date": "2023-02-24",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 17,
+      "accession": "0001402057-24-000015",
+      "text_sha256": "f41ce6e495ec1799d645c7cec02e0d9d4fc7f26b491b16747f5bf639fabf9f4e",
+      "decision": "exclude",
+      "reason": "Separate Item7A Disclosures of Market Risks included inside extracted section; independently confirmed header and risk narrative.",
+      "ticker": "CDW",
+      "filing_date": "2024-02-26",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 18,
+      "accession": "0001402057-25-000018",
+      "text_sha256": "e6a66a9f7e08dbad9ad4711c4287f43d76f6a6bc9138f4dfcdac612806d6e744",
+      "decision": "exclude",
+      "reason": "Separate Item7A Disclosures of Market Risks included inside extracted section; independently confirmed header and risk narrative.",
+      "ticker": "CDW",
+      "filing_date": "2025-02-21",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 19,
+      "accession": "0000033185-20-000011",
+      "text_sha256": "6a6f7dea4f667b34901760419b8c1c60b773e3f7a038c9e575058ddee7afc7da",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "EFX",
+      "filing_date": "2020-02-20",
+      "quality_flags": ""
+    },
+    {
+      "index": 20,
+      "accession": "0000033185-21-000025",
+      "text_sha256": "ab659dfa0a2828a42b81520ceae7b1050a3ae94e7cec4754c01a70fa7f6f9fd4",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "EFX",
+      "filing_date": "2021-02-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 21,
+      "accession": "0000033185-22-000014",
+      "text_sha256": "ff238cbd64c5b6f21a719fce62404522d8525723838bd7e21ac8900b238e397b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "EFX",
+      "filing_date": "2022-02-24",
+      "quality_flags": ""
+    },
+    {
+      "index": 22,
+      "accession": "0000033185-23-000012",
+      "text_sha256": "0208e635d5b9cdacd3893f37f6992d43f132ab16d21d0a7a21f485522278b953",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "EFX",
+      "filing_date": "2023-02-23",
+      "quality_flags": ""
+    },
+    {
+      "index": 23,
+      "accession": "0000033185-24-000017",
+      "text_sha256": "0419b06c7dec2cf6f14ff58e9f23f5890108ff890360cc3c949b8ae884ca5d36",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "EFX",
+      "filing_date": "2024-02-22",
+      "quality_flags": ""
+    },
+    {
+      "index": 24,
+      "accession": "0000033185-25-000025",
+      "text_sha256": "0bd8957590134be829b64bd723fd3ea9b79837f0dc277553840901c4bdd62459",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "EFX",
+      "filing_date": "2025-02-20",
+      "quality_flags": ""
+    },
+    {
+      "index": 25,
+      "accession": "0000040545-13-000036",
+      "text_sha256": "1ddf680228c27c1f81622d0a6d995811212a218b48e4afeb99dc6787cec7fcda",
+      "decision": "accept",
+      "reason": "Agent inspected source opening,interior,tail and following Item7A boundary. Long GE credit/operations narrative is structurally plausible but separately ineligible before current-business spell.",
+      "ticker": "GE",
+      "filing_date": "2013-02-26",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 26,
+      "accession": "0000040554-14-000023",
+      "text_sha256": "8f01095bf44578ad022c6f57db3d32954996f9163d89e968343d380abda97090",
+      "decision": "accept",
+      "reason": "Agent inspected source opening,interior,tail and following Item7A boundary. Long GE credit/operations narrative is structurally plausible but separately ineligible before current-business spell.",
+      "ticker": "GE",
+      "filing_date": "2014-02-27",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 27,
+      "accession": "0000051434-20-000011",
+      "text_sha256": "8764f80f47f9095bd4684f7df3621d5805f4b28d356403831049aaa4b6cbfdee",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "IP",
+      "filing_date": "2020-02-19",
+      "quality_flags": ""
+    },
+    {
+      "index": 28,
+      "accession": "0000051434-21-000012",
+      "text_sha256": "126b47a4a54ffad8786bb42477c3a58f0947e4433c3ee40d8aeec2ce40fb6849",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "IP",
+      "filing_date": "2021-02-19",
+      "quality_flags": ""
+    },
+    {
+      "index": 29,
+      "accession": "0000051434-22-000016",
+      "text_sha256": "e6e6c9843dd103b4610826f7ad54bd4fb883fb78e83ed8263c29bf31ad0cbde1",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next heading; plausible MD&A section.",
+      "ticker": "IP",
+      "filing_date": "2022-02-18",
+      "quality_flags": ""
+    },
+    {
+      "index": 30,
+      "accession": "0000051434-23-000013",
+      "text_sha256": "77018d0421ff51a1285b2368b2c14d2ceda0b9c04982978961bd65283cc241ac",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "IP",
+      "filing_date": "2023-02-17",
+      "quality_flags": ""
+    },
+    {
+      "index": 31,
+      "accession": "0000051434-24-000024",
+      "text_sha256": "b036faa3048173651b7210aea0b299ee63fb7e5a9b0766ebb44372e4a39d5745",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "IP",
+      "filing_date": "2024-02-16",
+      "quality_flags": ""
+    },
+    {
+      "index": 32,
+      "accession": "0000051434-25-000013",
+      "text_sha256": "29760c7b6c1e900811c02778f66b977f1af8c4c9a359f2583f666358f1022311",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "IP",
+      "filing_date": "2025-02-21",
+      "quality_flags": ""
+    },
+    {
+      "index": 33,
+      "accession": "0000055785-20-000016",
+      "text_sha256": "65377fe27e2a2789059589bd6cf54a479d8f62da0dfac426c59e786e598a5a03",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "KMB",
+      "filing_date": "2020-02-13",
+      "quality_flags": ""
+    },
+    {
+      "index": 34,
+      "accession": "0000055785-21-000016",
+      "text_sha256": "00929111ab7bb096da244606e755f7d0c7cb3b611a332166034ee1ce8c558fd0",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "KMB",
+      "filing_date": "2021-02-11",
+      "quality_flags": ""
+    },
+    {
+      "index": 35,
+      "accession": "0000055785-22-000010",
+      "text_sha256": "75e53a123a9eb5f79276d43045afe939e6ee04c8ac1a6445e3a632d133d83c26",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "KMB",
+      "filing_date": "2022-02-10",
+      "quality_flags": ""
+    },
+    {
+      "index": 36,
+      "accession": "0000055785-23-000012",
+      "text_sha256": "856c585c292cae4818a8fcf16cc907aa6a9cfc70b195d97c0853b5739ab6ca74",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "KMB",
+      "filing_date": "2023-02-09",
+      "quality_flags": ""
+    },
+    {
+      "index": 37,
+      "accession": "0000055785-24-000018",
+      "text_sha256": "dd405aa21010dcf8a6aaed1c0aaee9ede2179020e86cb3e82f70eb8d2918dba9",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "KMB",
+      "filing_date": "2024-02-08",
+      "quality_flags": ""
+    },
+    {
+      "index": 38,
+      "accession": "0000055785-25-000013",
+      "text_sha256": "debbbe57cb9451d751405ef1f470514fbdf0c4abed7cf96de4ca362b7f354f1a",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "KMB",
+      "filing_date": "2025-02-13",
+      "quality_flags": ""
+    },
+    {
+      "index": 39,
+      "accession": "0001445305-13-000116",
+      "text_sha256": "54dcdaa61081e2d659e7d17d8dedab36cf29f491e656b4d5c9a3e9002648d93d",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "LEN",
+      "filing_date": "2013-01-29",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 40,
+      "accession": "0001445305-14-000129",
+      "text_sha256": "ac430774153e27f03f7255e453acab8cace7e23b2bafbb39a4bdf4bbda39ba4b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "LEN",
+      "filing_date": "2014-01-28",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 41,
+      "accession": "0001628280-15-000218",
+      "text_sha256": "84243617b5f29ec754cf010b29217df14e419cff3ce60e3d58c4c1170c293a0e",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "LEN",
+      "filing_date": "2015-01-23",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 42,
+      "accession": "0001628280-16-010323",
+      "text_sha256": "46bb7d692f7c7b927f71d01bb4300229018c3380beb445671b23125d3019ba74",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following Item7A boundary; KMB supplementary quarter/non-GAAP narrative has no formal auditor section. Long LEN MD&A is operating/financing discussion,not another formal section.",
+      "ticker": "LEN",
+      "filing_date": "2016-01-22",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 43,
+      "accession": "0001628280-20-000559",
+      "text_sha256": "13aa35f847948ffbb01928906411b387f58d7565ed626c6d50899e298b86b5b2",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LEN",
+      "filing_date": "2020-01-27",
+      "quality_flags": ""
+    },
+    {
+      "index": 44,
+      "accession": "0001628280-21-000722",
+      "text_sha256": "8a1ec6815d601163ff9a5d579b5121454416d544eab3b72f0a42fcb3078be2f0",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LEN",
+      "filing_date": "2021-01-22",
+      "quality_flags": ""
+    },
+    {
+      "index": 45,
+      "accession": "0001628280-22-001450",
+      "text_sha256": "ca035a4d270d453fcda10b9f617c7f334566763f4e3bfa9c572b5305d7fe8789",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LEN",
+      "filing_date": "2022-01-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 46,
+      "accession": "0001628280-23-001606",
+      "text_sha256": "31442243224ed3b13a861e0a1f2f80bff46dacef5969dd0846b6a223c2333d42",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LEN",
+      "filing_date": "2023-01-26",
+      "quality_flags": ""
+    },
+    {
+      "index": 47,
+      "accession": "0001628280-24-002371",
+      "text_sha256": "2af115394223fd56c75f510f2998ce269fc8a4c838682d8a9a09fe828cb8b249",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LEN",
+      "filing_date": "2024-01-26",
+      "quality_flags": ""
+    },
+    {
+      "index": 48,
+      "accession": "0001628280-25-002404",
+      "text_sha256": "496e2cb8573a9c2605d583296137b0abe5f732fbc2c114eeac98392c59f379fd",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LEN",
+      "filing_date": "2025-01-23",
+      "quality_flags": ""
+    },
+    {
+      "index": 49,
+      "accession": "0001707925-18-000004",
+      "text_sha256": "6ffe17811bcf55819a7104ecfae91b3abd3aca99c2890af1987ab0f496b89637",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and following heading. LIN2018 is a genuine non-operating holding-company MD&A,structurally valid but separately excluded by precombination identity policy.",
+      "ticker": "LIN",
+      "filing_date": "2018-03-23",
+      "quality_flags": "atypical_word_count"
+    },
+    {
+      "index": 50,
+      "accession": "0001707925-20-000015",
+      "text_sha256": "c313ddfc8766dc41bce224b3afd34320866cffae67b12ed5e275584e1ab2652d",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LIN",
+      "filing_date": "2020-03-02",
+      "quality_flags": ""
+    },
+    {
+      "index": 51,
+      "accession": "0001628280-21-003574",
+      "text_sha256": "fdda0c75b1cb286dd35efec0ac3f4acde9a0a513c1daecb92c2c1fec8c0c06a3",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LIN",
+      "filing_date": "2021-03-01",
+      "quality_flags": ""
+    },
+    {
+      "index": 52,
+      "accession": "0001628280-22-004180",
+      "text_sha256": "dd869e522ed611e7e06778f14026bb2c3c76061eaa101970c2ccc21bbb3c97ea",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LIN",
+      "filing_date": "2022-02-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 53,
+      "accession": "0001628280-23-005434",
+      "text_sha256": "65316dffe25c930d4b7ad87f4838ccdd41a20734c26ed076f71af31c9b92fceb",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LIN",
+      "filing_date": "2023-02-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 54,
+      "accession": "0001628280-24-007424",
+      "text_sha256": "bdf28723fe147bb238ff9cf352bebca5da1105dbd23bcaa16b8014013055f4f7",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LIN",
+      "filing_date": "2024-02-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 55,
+      "accession": "0001628280-25-007990",
+      "text_sha256": "091cf41e5dd5bc00b0ed5018ac9a149c908eadbe064555f15fb71be733665e4e",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "LIN",
+      "filing_date": "2025-02-26",
+      "quality_flags": ""
+    },
+    {
+      "index": 56,
+      "accession": "0001111711-13-000007",
+      "text_sha256": "f4e61ec961670306fdf2d3f3560af7faf6b5f922571a1dd333b7b87562ab2749",
+      "decision": "accept",
+      "reason": "Agent inspected source boundary/interior; plausible MD&A. Repeated NI running headings/index do not terminate the substantive narrative or include the following Item7A body.",
+      "ticker": "NI",
+      "filing_date": "2013-02-19",
+      "quality_flags": "multiple_body_candidates"
+    },
+    {
+      "index": 57,
+      "accession": "0001111711-14-000016",
+      "text_sha256": "b6c917ec1f3fb3f300125782a8601daec872c058108fed545b3a3619bd5e3e83",
+      "decision": "accept",
+      "reason": "Agent inspected source boundary/interior; plausible MD&A. Repeated NI running headings/index do not terminate the substantive narrative or include the following Item7A body.",
+      "ticker": "NI",
+      "filing_date": "2014-02-18",
+      "quality_flags": "multiple_body_candidates"
+    },
+    {
+      "index": 58,
+      "accession": "0001111711-15-000008",
+      "text_sha256": "c23f5b2870e50a5f0fd25b5f0900f99ce3402903d13084958f12439d83e560fd",
+      "decision": "accept",
+      "reason": "Agent inspected source boundary/interior; plausible MD&A. Repeated NI running headings/index do not terminate the substantive narrative or include the following Item7A body.",
+      "ticker": "NI",
+      "filing_date": "2015-02-18",
+      "quality_flags": "multiple_body_candidates"
+    },
+    {
+      "index": 59,
+      "accession": "0001111711-16-000049",
+      "text_sha256": "825116d01095233f3800374f989dcb36dfcd698dc622c76c886364633ce1c896",
+      "decision": "accept",
+      "reason": "Agent inspected source boundary/interior; plausible MD&A. Repeated NI running headings/index do not terminate the substantive narrative or include the following Item7A body.",
+      "ticker": "NI",
+      "filing_date": "2016-02-18",
+      "quality_flags": "multiple_body_candidates"
+    },
+    {
+      "index": 60,
+      "accession": "0001111711-17-000011",
+      "text_sha256": "274f8472a0e2c88433a689efd768aa2b19e45cdd9175d27b3e0f80c80e5ddf47",
+      "decision": "accept",
+      "reason": "Repeated NI index/running headings accompany substantive MD&A; no separate subsequent market-risk section included.",
+      "ticker": "NI",
+      "filing_date": "2017-02-22",
+      "quality_flags": "multiple_body_candidates"
+    },
+    {
+      "index": 61,
+      "accession": "0001111711-19-000008",
+      "text_sha256": "73161915f99a01ce6c6344975b684883f5606347b8e696fd32a6d09be2238397",
+      "decision": "accept",
+      "reason": "Repeated NI index/running headings accompany substantive MD&A; no separate subsequent market-risk section included.",
+      "ticker": "NI",
+      "filing_date": "2019-02-20",
+      "quality_flags": "multiple_body_candidates"
+    },
+    {
+      "index": 62,
+      "accession": "0001111711-20-000013",
+      "text_sha256": "b70a3dd762c4747685644e65d1bc4e8a50a487f01de79f3da1c5af8f21a841f1",
+      "decision": "accept",
+      "reason": "Repeated NI index/running headings accompany substantive MD&A; no separate subsequent market-risk section included.",
+      "ticker": "NI",
+      "filing_date": "2020-02-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 63,
+      "accession": "0001111711-21-000010",
+      "text_sha256": "ef522a4f9187342e24c9056ca1e702fe8008d810a6f85b3eec220992d22199ce",
+      "decision": "accept",
+      "reason": "Item8 fallback includes only a short trailing cross-reference to market-risk discussion already within MD&A; no independent Item7A narrative or heading observed. Accepted with residual boilerplate limitation,unlike CDW substantive market-risk inclusion.",
+      "ticker": "NI",
+      "filing_date": "2021-02-17",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 64,
+      "accession": "0001111711-22-000007",
+      "text_sha256": "266380b6328a773476fff0295a52fcb0174a742f3eae983b94c93b56af85c7f8",
+      "decision": "accept",
+      "reason": "Item8 fallback includes only a short trailing cross-reference to market-risk discussion already within MD&A; no independent Item7A narrative or heading observed. Accepted with residual boilerplate limitation,unlike CDW substantive market-risk inclusion.",
+      "ticker": "NI",
+      "filing_date": "2022-02-23",
+      "quality_flags": "item8_end"
+    },
+    {
+      "index": 65,
+      "accession": "0001111711-23-000006",
+      "text_sha256": "ed0d86890b222bb616633932c692b45cbf14b31f85e6a00d2ae3b7e8a918165b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NI",
+      "filing_date": "2023-02-22",
+      "quality_flags": ""
+    },
+    {
+      "index": 66,
+      "accession": "0001111711-24-000011",
+      "text_sha256": "24d236c30271b88cc69aefdce3c600f2f99cc8ddb2cfcdc86f46cda5245bb84a",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NI",
+      "filing_date": "2024-02-21",
+      "quality_flags": ""
+    },
+    {
+      "index": 67,
+      "accession": "0001111711-25-000008",
+      "text_sha256": "eb86b2b0bfb01ca7a7456e5b071eb44cd7530c8394803e522b632d6d0ad033c8",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NI",
+      "filing_date": "2025-02-12",
+      "quality_flags": ""
+    },
+    {
+      "index": 68,
+      "accession": "0001133421-20-000006",
+      "text_sha256": "936fa44ad31091901ec0887e3dca80e268fbf630089784b5d18e3304beddbad3",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NOC",
+      "filing_date": "2020-01-30",
+      "quality_flags": ""
+    },
+    {
+      "index": 69,
+      "accession": "0001133421-21-000006",
+      "text_sha256": "60a556424e5977fe1942e649fb1cc864724826cdd27d8be76171d366a0f314cd",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NOC",
+      "filing_date": "2021-01-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 70,
+      "accession": "0001133421-22-000004",
+      "text_sha256": "2769f394fa8f8c4d872c31aed13fa337c778508363482aad53cd0bcc9ba37fbe",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NOC",
+      "filing_date": "2022-01-27",
+      "quality_flags": ""
+    },
+    {
+      "index": 71,
+      "accession": "0001133421-23-000006",
+      "text_sha256": "1825eb9adaec2153ff556841be980aca989909f53a2e9a82187003fb6e6cc9c9",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NOC",
+      "filing_date": "2023-01-26",
+      "quality_flags": ""
+    },
+    {
+      "index": 72,
+      "accession": "0001133421-24-000006",
+      "text_sha256": "0e719cf7846f81e24712cc8fa7db7e04325bca4bcb6865c49b7d7d0ea58c906c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NOC",
+      "filing_date": "2024-01-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 73,
+      "accession": "0001133421-25-000006",
+      "text_sha256": "2356cf1dda3f706a7995933374f4e15d2188eea1d5c76943e09c5ff2d1832b6e",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "NOC",
+      "filing_date": "2025-01-30",
+      "quality_flags": ""
+    },
+    {
+      "index": 74,
+      "accession": "0001037038-20-000014",
+      "text_sha256": "6c31df6b551226c796720ca2e805b03a3c6a55ab3f481fd74de00dd7aa76156f",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RL",
+      "filing_date": "2020-05-27",
+      "quality_flags": ""
+    },
+    {
+      "index": 75,
+      "accession": "0001037038-21-000022",
+      "text_sha256": "8ea9e44803509822729e6e34e25df2dbd0ae800a34468f33413ddce7c22010f8",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RL",
+      "filing_date": "2021-05-20",
+      "quality_flags": ""
+    },
+    {
+      "index": 76,
+      "accession": "0001037038-22-000014",
+      "text_sha256": "fbbec6bcbe452143e43b3f29669b17a08771ebf92bbe7c3472dd010ed5b1333a",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RL",
+      "filing_date": "2022-05-24",
+      "quality_flags": ""
+    },
+    {
+      "index": 77,
+      "accession": "0001037038-23-000015",
+      "text_sha256": "62381135625f1b7e44807364b63275e22a61ed77a32de0e595696cc6f8c26a4c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RL",
+      "filing_date": "2023-05-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 78,
+      "accession": "0001037038-24-000014",
+      "text_sha256": "4b94870c456ea7e026a5c6cf1bc9fd339884c3a89a2004f2590b93fe956ebed5",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RL",
+      "filing_date": "2024-05-23",
+      "quality_flags": ""
+    },
+    {
+      "index": 79,
+      "accession": "0001037038-25-000011",
+      "text_sha256": "4d5197a327c2e419ac5bc15819ab7e2c44f31c22dc5225112d0fafcb1fe287d8",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RL",
+      "filing_date": "2025-05-22",
+      "quality_flags": ""
+    },
+    {
+      "index": 80,
+      "accession": "0000031791-20-000003",
+      "text_sha256": "63b78b64504425a0da92a375103b46c03b513cd327cfa0be768224aecdfa4d2c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RVTY",
+      "filing_date": "2020-02-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 81,
+      "accession": "0000031791-21-000003",
+      "text_sha256": "fe500fa153f738534a72c383686163e7aa04a4be072dec42d108f0c142db086b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RVTY",
+      "filing_date": "2021-03-02",
+      "quality_flags": ""
+    },
+    {
+      "index": 82,
+      "accession": "0000031791-22-000003",
+      "text_sha256": "3c56df85f318340fec6e3012516b3a293e95d3e679d08650f46853d3b3aa11b9",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RVTY",
+      "filing_date": "2022-03-03",
+      "quality_flags": ""
+    },
+    {
+      "index": 83,
+      "accession": "0000031791-23-000004",
+      "text_sha256": "de917294090891ac149a114b7ef1c7e80f4b913a2aa10095fe838bc53275601d",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RVTY",
+      "filing_date": "2023-03-01",
+      "quality_flags": ""
+    },
+    {
+      "index": 84,
+      "accession": "0000031791-24-000004",
+      "text_sha256": "b003d001cd2ff6171e4cfae81742116c499cfbdfb5eb13a4ad86be3e0da56f3a",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RVTY",
+      "filing_date": "2024-02-27",
+      "quality_flags": ""
+    },
+    {
+      "index": 85,
+      "accession": "0000031791-25-000009",
+      "text_sha256": "e563cb1d41f670f894f6956c0150f72ab9bd783cb484dadc33a3b99f671fc59a",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "RVTY",
+      "filing_date": "2025-02-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 86,
+      "accession": "0001034054-20-000003",
+      "text_sha256": "670c2d21f3234d05e644ef22979f603f1136c0157acf4e8a0cfb32f2e951cd52",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SBAC",
+      "filing_date": "2020-02-24",
+      "quality_flags": ""
+    },
+    {
+      "index": 87,
+      "accession": "0001034054-21-000003",
+      "text_sha256": "b231ecb6baf48c60e8007455ed3d2530e7f51abd1daf02837bbc3f83f5c2f3ee",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SBAC",
+      "filing_date": "2021-02-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 88,
+      "accession": "0001034054-22-000002",
+      "text_sha256": "f8cbccb3f4970d1d34917a16c5e472533c61b80f0218ae29b37d800e234ce958",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SBAC",
+      "filing_date": "2022-03-01",
+      "quality_flags": ""
+    },
+    {
+      "index": 89,
+      "accession": "0001034054-23-000002",
+      "text_sha256": "8d95546819c9b376e817fcd01c8d011fccb270d0a374f3181e74a0092dcfc9c6",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SBAC",
+      "filing_date": "2023-03-01",
+      "quality_flags": ""
+    },
+    {
+      "index": 90,
+      "accession": "0001034054-24-000002",
+      "text_sha256": "60c39e2cd72844bf0aeb13a72657641ac75a03f4d706def838c9b2b1d05c7ba4",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SBAC",
+      "filing_date": "2024-02-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 91,
+      "accession": "0001034054-25-000002",
+      "text_sha256": "77d99c78d8e5aeeaaccea64de85e753ebe0efe780dd3fbfb07a2dfc50ae6d9e7",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SBAC",
+      "filing_date": "2025-02-26",
+      "quality_flags": ""
+    },
+    {
+      "index": 92,
+      "accession": "0001564590-20-001578",
+      "text_sha256": "2fec77e3f042d11181c96cf0899a07311f2aad86866ecd1644ca621480460bfe",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SLB",
+      "filing_date": "2020-01-22",
+      "quality_flags": ""
+    },
+    {
+      "index": 93,
+      "accession": "0001564590-21-002477",
+      "text_sha256": "6ebb4ec3db5daf6d2ed30c410e2cc196f0367d8f4470acaa36677f513df5eb9c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SLB",
+      "filing_date": "2021-01-27",
+      "quality_flags": ""
+    },
+    {
+      "index": 94,
+      "accession": "0001564590-22-002421",
+      "text_sha256": "c1d1f1a39dc795c597fb95767320b5a68465004eec48e8c2ea8a2dfc91a90fbe",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SLB",
+      "filing_date": "2022-01-26",
+      "quality_flags": ""
+    },
+    {
+      "index": 95,
+      "accession": "0001564590-23-000762",
+      "text_sha256": "ed7fec2df9fb63653e6d6efcc88a1170ec87e24234e4f2ff184dbfd1478abd04",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SLB",
+      "filing_date": "2023-01-25",
+      "quality_flags": ""
+    },
+    {
+      "index": 96,
+      "accession": "0000950170-24-006884",
+      "text_sha256": "377354c902a8b59e7607ebd19656ab1e8878b56e24bf21154a009b95c7fe46f2",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SLB",
+      "filing_date": "2024-01-24",
+      "quality_flags": ""
+    },
+    {
+      "index": 97,
+      "accession": "0000950170-25-007638",
+      "text_sha256": "5708c04d580c62c9afd87519c011c2aaf6e85a97978799e506a8e8283aa35dab",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SLB",
+      "filing_date": "2025-01-22",
+      "quality_flags": ""
+    },
+    {
+      "index": 98,
+      "accession": "0000310764-20-000014",
+      "text_sha256": "dfde5f70d3a277257b4633400a218725bc575314fb44302af819a89f28c80e10",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SYK",
+      "filing_date": "2020-02-06",
+      "quality_flags": ""
+    },
+    {
+      "index": 99,
+      "accession": "0000310764-21-000027",
+      "text_sha256": "af736c4b447be8c3d590afea53e6faf695e8f399336002d0f0b0c97c7e8c15c4",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SYK",
+      "filing_date": "2021-02-11",
+      "quality_flags": ""
+    },
+    {
+      "index": 100,
+      "accession": "0000310764-22-000028",
+      "text_sha256": "bcfa57ac05d723a348a8ec5a63b5d978ce63e8a376506ebfe8f23190fcee87f6",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SYK",
+      "filing_date": "2022-02-11",
+      "quality_flags": ""
+    },
+    {
+      "index": 101,
+      "accession": "0000310764-23-000017",
+      "text_sha256": "7f0d9a5cec2edda1379fa8e049e350bd9139ea4bc6987c42d6f9c1bb2ed5e99b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SYK",
+      "filing_date": "2023-02-10",
+      "quality_flags": ""
+    },
+    {
+      "index": 102,
+      "accession": "0000310764-24-000024",
+      "text_sha256": "9a843fa15374baaf0c4402eff46ec85aa0ea783a928af27d5229bc5af30d4857",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SYK",
+      "filing_date": "2024-02-14",
+      "quality_flags": ""
+    },
+    {
+      "index": 103,
+      "accession": "0000310764-25-000023",
+      "text_sha256": "762d3d29ee1c07f7f9eb4c3142bf193950db5b4043713230076d531fc4248751",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "SYK",
+      "filing_date": "2025-02-12",
+      "quality_flags": ""
+    },
+    {
+      "index": 104,
+      "accession": "0000027419-20-000008",
+      "text_sha256": "c431be32155bdb0fde45899f31738c43f3f62e273089fc4901cb9fad75467f97",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TGT",
+      "filing_date": "2020-03-11",
+      "quality_flags": ""
+    },
+    {
+      "index": 105,
+      "accession": "0000027419-21-000010",
+      "text_sha256": "c067e68fa3d22cfc7f83907db69873b25ee1a672d09acac1eb5209e28332be6c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and subsequent Item7A boundary; TGT2021 retains a running-header fragment without substantive next-section narrative.",
+      "ticker": "TGT",
+      "filing_date": "2021-03-10",
+      "quality_flags": ""
+    },
+    {
+      "index": 106,
+      "accession": "0000027419-22-000007",
+      "text_sha256": "a553bf4dc5fd4e18c727a6d448dbe5cf216b0ce9630a98bacbf1b45169273d6c",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TGT",
+      "filing_date": "2022-03-09",
+      "quality_flags": ""
+    },
+    {
+      "index": 107,
+      "accession": "0000027419-23-000015",
+      "text_sha256": "c8ccb9af6ebb825c8a9c741fbdce9b359b71aaf01c55eb61b537dfde7b222ca3",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TGT",
+      "filing_date": "2023-03-08",
+      "quality_flags": ""
+    },
+    {
+      "index": 108,
+      "accession": "0000027419-24-000032",
+      "text_sha256": "74ea13ca182e4257b04225a7aaedec132bdad67be1937b33a54c642d3728c23b",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TGT",
+      "filing_date": "2024-03-13",
+      "quality_flags": ""
+    },
+    {
+      "index": 109,
+      "accession": "0000027419-25-000018",
+      "text_sha256": "8a3ad954d914529ea57fecaff93c5851121a87ce9534494fbbd31e52f04c5c1f",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TGT",
+      "filing_date": "2025-03-12",
+      "quality_flags": ""
+    },
+    {
+      "index": 110,
+      "accession": "0001564590-20-007498",
+      "text_sha256": "584156c3d8138817f0d925a98202e8c316b9047e1d959d3e04cc67a3f93a2383",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TTD",
+      "filing_date": "2020-02-28",
+      "quality_flags": ""
+    },
+    {
+      "index": 111,
+      "accession": "0001564590-21-006726",
+      "text_sha256": "b86076a040c9bc108f369ec0a1e4467054fb22157c67a4a5aa8a2267afb4e612",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TTD",
+      "filing_date": "2021-02-19",
+      "quality_flags": ""
+    },
+    {
+      "index": 112,
+      "accession": "0001564590-22-005385",
+      "text_sha256": "4741f846ad13e048d919ebe5fa3a3658fb9ad9395024aeb2ba47052cd0ff3999",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TTD",
+      "filing_date": "2022-02-16",
+      "quality_flags": ""
+    },
+    {
+      "index": 113,
+      "accession": "0001671933-23-000007",
+      "text_sha256": "437643e60fdd9a1965d8452bedbe0989f3809b69fa2ea1750f2894a78442f106",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TTD",
+      "filing_date": "2023-02-15",
+      "quality_flags": ""
+    },
+    {
+      "index": 114,
+      "accession": "0001671933-24-000014",
+      "text_sha256": "0d226b741a37a0f445407fa41a65440942efe583ec4dbd4f356c553dd35d8f94",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TTD",
+      "filing_date": "2024-02-15",
+      "quality_flags": ""
+    },
+    {
+      "index": 115,
+      "accession": "0001671933-25-000029",
+      "text_sha256": "8a7f5e395557561519ffe896bec0d479c226d037dc8ca37dc56f844446ac9879",
+      "decision": "accept",
+      "reason": "Agent inspected opening,interior,tail and next boundary; plausible MD&A span.",
+      "ticker": "TTD",
+      "filing_date": "2025-02-21",
+      "quality_flags": ""
+    }
+  ],
+  "fitted_anything": false,
+  "forecast_outcomes_scored": false,
+  "market_outcomes_2026_accessed": false
+}

@@ -1,0 +1,12 @@
+{
+  "updated_utc": "2026-11-30T03:26:13.750342+00:00",
+  "documents_computed": 186,
+  "candidate_documents": 199,
+  "blocked_by_review": 13,
+  "collection_complete": true,
+  "local_manifest_sha256": "a5c7194848cefc8147219d03715a929459a37e01c10d6af87ec58135e177113e",
+  "parent_encoder_plan_sha256": "6b6ebd6b8d649f36888e9dc585da651ae5b324fd52213237078c72b874d83806",
+  "pca_fitted": false,
+  "forecast_models_fitted": false,
+  "market_outcomes_2026_accessed": false
+}

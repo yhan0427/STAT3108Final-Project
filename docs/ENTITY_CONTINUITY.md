@@ -27,3 +27,11 @@ The SW restriction changes common-512 evaluation availability: it cannot supply 
 ## Interpretation
 
 The original studies describe the declared reference/predecessor series and their limitations. Current-business conclusions remain developmental until the documented restrictions and their sensitivity are reported. This is an entity-data issue, distinct from directly using future target labels; no 2026 market outcomes were downloaded or scored. Source-value checks and date tests alone do not certify economic continuity.
+
+## Additional transfer-cohort review
+
+The fixed 20-company transfer extension adds GE and LIN source checks before scoring its multimodal forecasts. The earlier four-case experiments remain preserved and are not exhaustive entity certification.
+
+GE's April 2024 spin-off leaves the same legal parent operating as GE Aerospace. The transfer sensitivity conservatively starts its standalone-business spell on 2024-04-02; this does **not** prove a new GE security or incorrect older vendor returns. Under the common 512-volatility-history rule it cannot contribute an eligible 2024–2025 current-business window, so its selection remains visible without replacement. Sources: [GE filing](https://www.sec.gov/Archives/edgar/data/40545/000004054524000088/ge-20240402.htm), [company announcement](https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following).
+
+LIN's new-combination shares began trading on 2018-10-31 after the Praxair/Linde combination. Prior PX prices are not automatically treated as the same combined company. Sources: [Linde announcement](https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed), [original filing](https://www.sec.gov/Archives/edgar/data/1707925/000162828019003050/plc201810-k.htm). Configuration: `config/entity-spells-transfer-v1.json`. These source-based guard choices are not selected using the transfer forecast losses.

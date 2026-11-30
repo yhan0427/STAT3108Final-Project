@@ -1,0 +1,20 @@
+{
+  "completed_utc": "2026-11-18T05:57:49.232763+00:00",
+  "cohort_sha256": "b93a0bb8dc116fdaf1026a1406dd83fad4beec9f4dea0f7c9fc169143d88a151",
+  "source_panel_sha256": "fc299cb0204287614506adfe4f624b03fcd5fe76fa4cbe4e5888bda2ad2771b5",
+  "source_sha256": "5af32edf3c420176e2192245eb7039b78904e17f4e8230a0313fca349c85ef89",
+  "transfer_module_sha256": "f3d3f03b4945d9412da519ef3141c738440d35c76637486facb229cf1839875c",
+  "predictions_sha256": "b8fb6f566894852b6c7facd971497778a25f11491c0361a4a92a4430931dac27",
+  "companies": 19,
+  "origins": 18259,
+  "groups": [
+    "market",
+    "financial_control",
+    "financial",
+    "filing_age"
+  ],
+  "fitted_anything": false,
+  "scored_outcomes": false,
+  "scope": "Predictions only; outcome values absent from cache. Wait for complete text quality/alignment before scoring matched modalities.",
+  "market_outcomes_2026_accessed": false
+}

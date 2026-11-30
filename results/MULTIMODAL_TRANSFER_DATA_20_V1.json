@@ -1,0 +1,51 @@
+{
+  "built_utc": "2026-11-30T03:28:28.756693+00:00",
+  "parent_panel_sha256": "fc299cb0204287614506adfe4f624b03fcd5fe76fa4cbe4e5888bda2ad2771b5",
+  "roster_sha256": "e79390271ab5887b0816c55c8230e1a204849b11961f41de0e9d4d54291f0201",
+  "quality_review_sha256": "b40d31737c0459f890e98fe9a7bf6f257344f84720522c220d23580fbba572a7",
+  "entity_policy_sha256": "d0efc9f82f90083eef2c5d46f7acf3c410eb565c94c697f02ca258325f5fc969",
+  "source_sha256": "a1693334fa440ffb32e1f8f982ff600acbc8bc2bfe3ef1b73cae5a4bd8ebb625",
+  "text_features_sha256": "0ede3d04772aeaa85ffd6c6bfb2fe7b893a5d85672335b400c2d5278c789b370",
+  "files": {
+    "documents.pkl": "91243235d965e7c3fc2d8a6d9219085c60d8d48a56b18a2eab78630a4b9d4e88",
+    "panel.pkl": "762a8e224a09f25b27955f29848c950f370e851db7de76701230d24271343166",
+    "document_vectors.npz": "c96362dded5093f5816efe6d12aa8e1d245ff2da20f75130ca61e1aba7ac106c"
+  },
+  "parent_pca_sha256": "aacee8322527a5ff1aa8849a15684bf0aa29867df1be64f901406bab1d984453",
+  "fitted_anything": false,
+  "companies": 20,
+  "market_rows": 59568,
+  "document_vectors": 183,
+  "pre_spell_documents_excluded": 3,
+  "training_unique_documents_for_pca": 0,
+  "pca_components": 32,
+  "parent_pca_explained_variance_fraction": 0.925782047289331,
+  "counts": [
+    {
+      "role": "held_company",
+      "split": "test",
+      "companies": 19,
+      "origins": 9139,
+      "text_available_fraction": 0.7894736842105263,
+      "companies_with_any_text": 15
+    },
+    {
+      "role": "held_company",
+      "split": "train",
+      "companies": 19,
+      "origins": 31462,
+      "text_available_fraction": 0.7770008263937448,
+      "companies_with_any_text": 15
+    },
+    {
+      "role": "held_company",
+      "split": "validation",
+      "companies": 19,
+      "origins": 9120,
+      "text_available_fraction": 0.7894736842105263,
+      "companies_with_any_text": 15
+    }
+  ],
+  "scope": "Fixed20additional held issuers; no fitting or availability-driven replacement. Same frozen parent PCA projection only. Inspected calendar periods,not fresh temporal validation. Strict past-only disclosure/staleness and conservative identity guards.",
+  "market_outcomes_2026_accessed": false
+}

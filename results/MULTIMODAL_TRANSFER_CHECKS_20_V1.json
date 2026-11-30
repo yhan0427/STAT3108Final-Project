@@ -1,0 +1,11 @@
+{
+  "completed_utc": "2026-11-30T03:42:33.166722+00:00",
+  "source_sha256": "05e9fa266ea9107ba726dd8fb0fa6e266c95fc97993e09bd97b7bea38694149f",
+  "predictions_sha256": "2bda64551e36c860c70e38484e68de4824c64fee57527785d4b1630be065d73d",
+  "forecast_procedures_checked": 38,
+  "max_metric_difference": 0.0,
+  "strategy_records_checked": 1824,
+  "max_decision_difference": 0.0,
+  "fitted_anything": false,
+  "market_outcomes_2026_accessed": false
+}

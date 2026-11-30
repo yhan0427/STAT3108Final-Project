@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-11-18T05:53:41.057964+00:00",
+  "source_sha256": "ccfb88618b61d0973eeb78f100b251abd32004a9e598aa5b99621a7191f82cd7",
+  "cohort_sha256": "e79390271ab5887b0816c55c8230e1a204849b11961f41de0e9d4d54291f0201",
+  "parent_panel_sha256": "8ca13dc7fcf76bb5f7877388919fb735af9518ff78a289898176cb7a76ad99a3",
+  "policy_sha256": "d0efc9f82f90083eef2c5d46f7acf3c410eb565c94c697f02ca258325f5fc969",
+  "panel_sha256": "fc299cb0204287614506adfe4f624b03fcd5fe76fa4cbe4e5888bda2ad2771b5",
+  "selected_companies": 20,
+  "market_rows": 59568,
+  "counts": [
+    {
+      "split": "test",
+      "companies_context60": 20,
+      "origins_context60": 9439,
+      "companies_context512": 19,
+      "origins_context512": 9139
+    },
+    {
+      "split": "train",
+      "companies_context60": 19,
+      "origins_context60": 31462,
+      "companies_context512": 19,
+      "origins_context512": 25788
+    },
+    {
+      "split": "validation",
+      "companies_context60": 19,
+      "origins_context60": 9120,
+      "companies_context512": 19,
+      "origins_context512": 9120
+    }
+  ],
+  "source_guards": [
+    {
+      "ticker": "GE",
+      "start": "2024-04-02",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/40545/000004054524000088/ge-20240402.htm",
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following"
+      ]
+    },
+    {
+      "ticker": "LIN",
+      "start": "2018-10-31",
+      "sources": [
+        "https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed",
+        "https://www.sec.gov/Archives/edgar/data/1707925/000162828019003050/plc201810-k.htm"
+      ]
+    }
+  ],
+  "fitted_anything": false,
+  "scope": "Prediction-only company transfer; GE remains selected but lacks current-business512history through2025. No availability-driven replacement. Prior inspected calendar years and full-market outcomes remain acknowledged.",
+  "market_outcomes_2026_accessed": false
+}

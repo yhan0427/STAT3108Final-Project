@@ -1,0 +1,60 @@
+{
+  "registered_utc": "2026-11-18T05:52:38.903205+00:00",
+  "parent_policy_sha256": "df6f4872566e84594ff13305e6651aaedc97885b323d47136004c71f4c2d6548",
+  "spells": {
+    "MTCH": {
+      "cik": 891103,
+      "start": "2020-07-01",
+      "reason": "Old IAC/old Match separation; new Match security/target business. Current CIK previously IAC; vendor history starts2014, beforeformerMatchIPO2015. Pretransition linkage not independently reconciled.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/891103/000110465920080606/tm206790d25_8k.htm",
+        "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2020-109"
+      ]
+    },
+    "DD": {
+      "cik": 1666700,
+      "start": "2019-06-03",
+      "reason": "DowDuPont distributions and new DuPont trading spell; do not automatically use combined/predecessor histories as current standalone business.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1666700/000119312519163322/d715311dex991.htm"
+      ]
+    },
+    "SW": {
+      "cik": 2005951,
+      "start": "2024-07-08",
+      "reason": "New Smurfit Westrock afterJuly2024combination/listing; vendorhistory predatescurrentsecurity. No automaticWestRock/SmurfitKappastitch.",
+      "sources": [
+        "https://www.smurfitkappa.com/us/newsroom/2024/smurfit-westrock-makes-its-debut-in-new-york-and-london"
+      ]
+    },
+    "KHC": {
+      "cik": 1637459,
+      "start": "2015-07-06",
+      "reason": "Kraft/Heinzcombination; currentKHCtrading startsJuly6. Existingpricecachealreadybeginsatthisdate; disclosurefilterstillprotectscurrentbusinessscope.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/1545158/000119312515244355/d36612dex991.htm"
+      ]
+    },
+    "GE": {
+      "cik": 40545,
+      "start": "2024-04-02",
+      "reason": "Conservative standalone-business boundary after GE Vernova spin-off. General Electric continues as legal parent GE Aerospace; this is not proof of a new GE security or incorrect older vendor prices. Do not call conglomerate history the same standalone aerospace business. Preserve reference/predecessor results separately.",
+      "sources": [
+        "https://www.sec.gov/Archives/edgar/data/40545/000004054524000088/ge-20240402.htm",
+        "https://www.geaerospace.com/news/press-releases/ge-aerospace-launches-independent-investment-grade-public-company-following"
+      ]
+    },
+    "LIN": {
+      "cik": 1707925,
+      "start": "2018-10-31",
+      "reason": "Linde/Praxair combination and new LIN shares; prior PX shares ceased trading2018-10-30. Current business/security context is conservatively limited to postcombination.",
+      "sources": [
+        "https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed",
+        "https://www.sec.gov/Archives/edgar/data/1707925/000162828019003050/plc201810-k.htm"
+      ]
+    }
+  },
+  "scope": "Additional source-only business/security review for the locked20company transfer sample,before its multimodal forecast scores. GE is a conservative business-spell sensitivity despite continuing legal parent; LIN is a new-combination security boundary. Raw histories and earlier frozen experiments remain preserved. These cases do not certify all other corporate histories.",
+  "eligibility": "Apply the same119/531raw-price context guard and post-spell source disclosure rule. GE cannot supply512current-businesscontextby2025 and is not replaced. Report all20selected and actualeligible counts.",
+  "market_outcomes_2026_accessed": false
+}

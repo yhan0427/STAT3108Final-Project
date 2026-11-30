@@ -1,0 +1,331 @@
+{
+  "updated_utc": "2026-11-18T05:56:56.984583+00:00",
+  "plan": {
+    "registered_utc": "2026-11-18T05:51:34.516999+00:00",
+    "cohort_sha256": "e79390271ab5887b0816c55c8230e1a204849b11961f41de0e9d4d54291f0201",
+    "extractor_sha256": "d3d2086fca6c72d7f88c8fad71223d50f11e6d391ff68fce022c6d833793f295",
+    "parser_review_sha256": "9d4338c45a4524129beb09e469a2c8583175ecc2a0670f88345ed0adccbbec95",
+    "runner_sha256": "0fd934f797100f0928046d31b6a851b03ff5492ebb3d12ad57911cfac2cb9e04",
+    "metadata_parser_sha256": "4ea212c5212ae974dd39b51f7413ef2623335ede97b071976766835f215e80c0",
+    "metadata_helper_sha256": "af0decb6812f56e07ba7e185f38dd30938ade41cf21340354320ddc6ac227351",
+    "earliest_filing": "2013-01-01",
+    "cutoff": "2025-12-31",
+    "extraction": "Original 10-K only; frozen v6 standalone Item 7 to Item 7A/8 candidates; no silent full-report fallback",
+    "quality_flags": "Multiple body candidates; <1500 or >30000 words; end heading Item 8; source fraction >0.65 or start fraction <0.03. Flagged candidates require explicit review before any fit.",
+    "bulk_review": "All flagged candidates plus an outcome-independent sector/year/hash sample of ordinary candidates before supervised fitting; no automatic claim of full-corpus semantic correctness.",
+    "scope": "Company transfer beyond this multimodal cohort,using already-inspected calendar periods. These firms were previously in full-market development; not wholly untouched equities or fresh temporal confirmation."
+  },
+  "companies": [
+    {
+      "ticker": "ANET",
+      "cik": 1596532,
+      "issuer_id": "CIK0001596532",
+      "sector": "Information Technology",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 12,
+      "original_10ks": 11,
+      "sources": {
+        "CIK0001596532.json": "6ab5b5da55921c06ef8c34fbcf698155edeaa1c39c220d219b1f6797a797c020",
+        "CIK0001596532-submissions-001.json": "82311d6c67ed13d7a2024d7de2c1d50979041926e85dccce431f2985caebc687"
+      },
+      "other_annual_forms": 1
+    },
+    {
+      "ticker": "CDW",
+      "cik": 1402057,
+      "issuer_id": "CIK0001402057",
+      "sector": "Information Technology",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 14,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0001402057.json": "aa29e11b7737b91754e0477c0c30258abd39b5e329287970f222bc1adf0c0bda",
+        "CIK0001402057-submissions-001.json": "8b40f1bde3fe2035d54d06cf2fe29f1b9da2dd6e70e47e1bfe0dd56209ff2df5"
+      },
+      "other_annual_forms": 1
+    },
+    {
+      "ticker": "CVS",
+      "cik": 64803,
+      "issuer_id": "CIK0000064803",
+      "sector": "Health Care",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000064803.json": "587651cbfcd8da43c277fa592a8107d330cba02f9e6e99605599322e20716bc7",
+        "CIK0000064803-submissions-001.json": "11aa280d0d1deb8d0d1a68b78329b0656b705426d51a930926da99e94671bc5e"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "EFX",
+      "cik": 33185,
+      "issuer_id": "CIK0000033185",
+      "sector": "Industrials",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000033185.json": "965a0f42839f67ad956e9d4bfb3a1e417f7971fc786c9de132d1f01cd444b884",
+        "CIK0000033185-submissions-001.json": "f06a6130319d8ceb370cac261226c7fdffdfe6e209f68256448d28a7589ca137"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "GE",
+      "cik": 40545,
+      "issuer_id": "CIK0000040545",
+      "sector": "Industrials",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000040545.json": "95ae7db3112c6510921225177cfb1dea0ece3c87bc32c93a43b2711ae94c5558",
+        "CIK0000040545-submissions-001.json": "013c523d55b84236da3b50e4f152f538e1a9cd8e063941f7eb901ae34496ee26"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "IP",
+      "cik": 51434,
+      "issuer_id": "CIK0000051434",
+      "sector": "Materials",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000051434.json": "4cd0e4d6a6a8903771f8ea77488b9b029324f717745237d7b10df2d89ea3b4bc",
+        "CIK0000051434-submissions-001.json": "69e0d8884717d81db72393a449f71a4b1a6091754f9fcd6bf207ace88bd22f1c"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "KMB",
+      "cik": 55785,
+      "issuer_id": "CIK0000055785",
+      "sector": "Consumer Staples",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000055785.json": "dca14d7fae6910b84122e81d98bae6f05ddba739ad45e87c2c8fc7c72d2b3756",
+        "CIK0000055785-submissions-001.json": "025323226fd85813a61eebe5c71269e46792bd133966978124935feaf6f6d7ef"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "LEN",
+      "cik": 920760,
+      "issuer_id": "CIK0000920760",
+      "sector": "Consumer Discretionary",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 16,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000920760.json": "645cd363c19c64346cf4ffb34e8633f0c9b8c1d00c2fa78c1bcd7452220780b5",
+        "CIK0000920760-submissions-001.json": "ed6b4b7bbe2138bd11d1d3b95d4f57d7212ced104cd99104fc5c348a734f49b7"
+      },
+      "other_annual_forms": 3
+    },
+    {
+      "ticker": "LIN",
+      "cik": 1707925,
+      "issuer_id": "CIK0001707925",
+      "sector": "Materials",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 8,
+      "original_10ks": 8,
+      "sources": {
+        "CIK0001707925.json": "e97a127c7d9936d790611f2583715c46300ffc24a0ce7f969e9bcc9d319f234f"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "NI",
+      "cik": 1111711,
+      "issuer_id": "CIK0001111711",
+      "sector": "Utilities",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 14,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0001111711.json": "9577b6ab9c3d5f3ec95429f2f23064b4fd07eca3d48c0139c1d7096b63771431",
+        "CIK0001111711-submissions-001.json": "b9494f8c7a005aaae2dcd94c9dc301c323a133dd80c90ffaa7ca1120e553b807"
+      },
+      "other_annual_forms": 1
+    },
+    {
+      "ticker": "NOC",
+      "cik": 1133421,
+      "issuer_id": "CIK0001133421",
+      "sector": "Industrials",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0001133421.json": "94dbc7b38c39c4803327955db2aecdeb2d00c50f30a526adac1e17d219b06b01",
+        "CIK0001133421-submissions-001.json": "67ae42ad22bbfd2107313b4348d537b7a87865ca1f082f4e1aa14fa9f68d95e2"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "RL",
+      "cik": 1037038,
+      "issuer_id": "CIK0001037038",
+      "sector": "Consumer Discretionary",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0001037038.json": "9a854c56fa317e3a61e918cd15bfa0feb8685cf1f799e0fc1111a5aa7a2143f6",
+        "CIK0001037038-submissions-001.json": "80a73745f279adf5ef18d00a3df811f3dd04309840bbabfb399d5c98e2df2b3d"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "RVTY",
+      "cik": 31791,
+      "issuer_id": "CIK0000031791",
+      "sector": "Health Care",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000031791.json": "77cf802e5b0a35d0fc4edeed3d9d6dd1e4543b985d2c0b58a3216f9782763969"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "SBAC",
+      "cik": 1034054,
+      "issuer_id": "CIK0001034054",
+      "sector": "Real Estate",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0001034054.json": "6da48ba754b3c80f7a10506529913a4b9d4d13f841dca76ae62d2e741998571c",
+        "CIK0001034054-submissions-001.json": "5c73672f680957034a3358981d38bab81a55bf2b2bdbf6a95a6b0248b9702a16"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "SLB",
+      "cik": 87347,
+      "issuer_id": "CIK0000087347",
+      "sector": "Energy",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000087347.json": "7f745eae1ba037487f8d5602079964f10c0797e7a1c08ea2b933228d80b7768b",
+        "CIK0000087347-submissions-001.json": "d95f23711d3f9b2ee43e858b1042fbbe832a7ace107e413c03b74f3e3aaf08e6"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "SO",
+      "cik": 92122,
+      "issuer_id": "CIK0000092122",
+      "sector": "Utilities",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000092122.json": "06a8c0d62dfa0fc203e68a0ee6c6be423098a7812010cedb6f7dfdbb2e089027",
+        "CIK0000092122-submissions-001.json": "c05bf7c82bd268943a73659f54721ba100054090ac81574c39e7b9ba6ecdab8f"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "SYK",
+      "cik": 310764,
+      "issuer_id": "CIK0000310764",
+      "sector": "Health Care",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000310764.json": "5f7fb20706afbf705d39045189519398b2522b519e1ab4702ba9865dccd95d7b",
+        "CIK0000310764-submissions-001.json": "6352422b6a2421db1b22c8e3e2cc7bdacde7e56e90c2a82f8dd86f18e6484780"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "TGT",
+      "cik": 27419,
+      "issuer_id": "CIK0000027419",
+      "sector": "Consumer Staples",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 13,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000027419.json": "51664a8ce1c8450d2ec30994d2b4515541f34297df615d2a0f33f1be6f129f2d",
+        "CIK0000027419-submissions-001.json": "70b9a2e2eb12628b31d1bb201cdeb4bbf8cb9ec0f715270a20e8d04f3e4b4e84"
+      },
+      "other_annual_forms": 0
+    },
+    {
+      "ticker": "TTD",
+      "cik": 1671933,
+      "issuer_id": "CIK0001671933",
+      "sector": "Communication Services",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 10,
+      "original_10ks": 9,
+      "sources": {
+        "CIK0001671933.json": "d0a24bca384e68b49658abcd0a04d1ac20e7dcee170640891ed3aa35cd7b2568",
+        "CIK0001671933-submissions-001.json": "ccecba86bb5b1f6344c71f56c0fc8c17157c726b3237a6f7e57d1f6297d321d6"
+      },
+      "other_annual_forms": 1
+    },
+    {
+      "ticker": "WY",
+      "cik": 106535,
+      "issuer_id": "CIK0000106535",
+      "sector": "Real Estate",
+      "role": "held_company",
+      "status": "metadata_ready",
+      "annual_forms": 14,
+      "original_10ks": 13,
+      "sources": {
+        "CIK0000106535.json": "0180d2d190b3b40f3bbb21b215ca6b416c2ed9eb415ba2c4bac190201310f148",
+        "CIK0000106535-submissions-001.json": "2d5df9c74f0cde2fa15d3c0b4cfd02c6814fd2b5cdacfdfb11906f8d36f05404"
+      },
+      "other_annual_forms": 1
+    }
+  ],
+  "companies_attempted": 20,
+  "companies_planned": 20,
+  "complete": true,
+  "original_documents": 249,
+  "extraction_statuses": {
+    "candidate_needs_review": 199,
+    "rejected_no_plausible_boundary": 50
+  },
+  "local_manifest_sha256": "5704e57deadbb761587277bb2c85efa6ec94a10c3a5cb9d4f5e4f4cfac54eb13",
+  "accepted_for_training": 0,
+  "models_fitted": false,
+  "market_outcomes_2026_accessed": false,
+  "scope": "Original annual 10-K metadata and frozen-parser candidates only. Every bulk candidate is unreviewed until the declared quality process. Foreign forms/amendments, extraction abstentions and failures are explicit, with no replacement or invented text."
+}

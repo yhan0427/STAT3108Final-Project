@@ -1,0 +1,4599 @@
+{
+  "completed_utc": "2026-11-30T03:30:10.333582+00:00",
+  "plan": {
+    "registered_utc": "2026-11-30T03:28:56.281424+00:00",
+    "source_sha256": "10843d504bbf66c0f96e5b21418001ab50f40bf7d9fbcc85c559786fc44c727e",
+    "dataset_manifest_sha256": "29e9621a238e25a7d5688606b2909c279600bf91ee3c5f1d6027848dd28f4b93",
+    "forecast_plan_sha256": "754aafeda3d4c127a86e5a5acaab73b1db7d59eced19587045e944dc20aed9d2",
+    "selection": "Held-role companies with>=400 common512-context origins in each2022-23validation/2024-25evaluation partition; one per nonfinancial sector or all2eligibletechnology companies, fixed issuer SHA rank; no text-availability/forecast-outcome ranking. Basket coverage conditioning remains a limitation.",
+    "baskets": {
+      "Transfer nonfinancial sectors": {
+        "SYK": 0.1,
+        "SLB": 0.1,
+        "WY": 0.1,
+        "IP": 0.1,
+        "RL": 0.1,
+        "CDW": 0.1,
+        "TGT": 0.1,
+        "SO": 0.1,
+        "NOC": 0.1,
+        "TTD": 0.1
+      },
+      "Transfer technology pair": {
+        "CDW": 0.5,
+        "ANET": 0.5
+      }
+    },
+    "models": [
+      "Persistence",
+      "Ridge_market",
+      "Ridge_financial_control",
+      "Ridge_financial",
+      "Ridge_text_control",
+      "Ridge_text",
+      "Ridge_metadata",
+      "Ridge_financial_text_control",
+      "Ridge_all",
+      "Ridge_filing_age",
+      "LSTM_market",
+      "LSTM_financial_control",
+      "LSTM_financial",
+      "LSTM_text_control",
+      "LSTM_text",
+      "LSTM_metadata",
+      "LSTM_financial_text_control",
+      "LSTM_all",
+      "LSTM_filing_age",
+      "Persistence_calibrated",
+      "Ridge_market_calibrated",
+      "Ridge_financial_control_calibrated",
+      "Ridge_financial_calibrated",
+      "Ridge_text_control_calibrated",
+      "Ridge_text_calibrated",
+      "Ridge_metadata_calibrated",
+      "Ridge_financial_text_control_calibrated",
+      "Ridge_all_calibrated",
+      "Ridge_filing_age_calibrated",
+      "LSTM_market_calibrated",
+      "LSTM_financial_control_calibrated",
+      "LSTM_financial_calibrated",
+      "LSTM_text_control_calibrated",
+      "LSTM_text_calibrated",
+      "LSTM_metadata_calibrated",
+      "LSTM_financial_text_control_calibrated",
+      "LSTM_all_calibrated",
+      "LSTM_filing_age_calibrated"
+    ],
+    "cost_bps": [
+      0,
+      10,
+      25
+    ],
+    "cash_annual": [
+      0,
+      0.04
+    ],
+    "target": 0.1,
+    "rebalance_days": 20,
+    "correlation_history": 60,
+    "execution": "After-close origin signal, execute next close, earn following returns; unchanged temporal/portfolio engine. No terminal forced sale.",
+    "fixed_control": "For each model/basket mean scheduled validation equity; never fit forecasts or calibration to held labels. Does not match realized evaluation exposure.",
+    "primary": {
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "metric": "20-session rolling net risk-target absolute error"
+    },
+    "required_metrics": [
+      "risk_target_mae",
+      "total_return",
+      "annualized_return",
+      "realized_volatility",
+      "max_drawdown",
+      "mean_equity_fraction",
+      "turnover",
+      "cost_initial_capital"
+    ],
+    "uncertainty": "Primary dynamic-minus-fixed/historical risk-error differences, whole-date blocks20/60; conditional, not multiplicity-adjusted.",
+    "scope": "Exploratory application in inspected calendar periods; baskets frozen before new-company multimodal transfer scores; parent forecasting procedures unchanged. Not a fresh holdout, alpha claim or historical-index strategy.",
+    "engine_hashes": {
+      "temporal": "8d715a4261bb819e385d465d12a780a0769e62fa8f1ce4f69d5007df7ab0b508",
+      "portfolio": "10d80a5dade9f46538bcd95e2cf0acc0906582354a5a7d0c46d25ddff2268435"
+    },
+    "market_outcomes_2026_accessed": false
+  },
+  "frozen_validation_exposures": {
+    "Transfer nonfinancial sectors": {
+      "Persistence": 0.6029641638429836,
+      "Ridge_market": 0.6479524460414842,
+      "Ridge_financial_control": 0.6458818823761887,
+      "Ridge_financial": 0.6444199425869176,
+      "Ridge_text_control": 0.6455611655208401,
+      "Ridge_text": 0.6447912532853697,
+      "Ridge_metadata": 0.6433201692578109,
+      "Ridge_financial_text_control": 0.6431984355759414,
+      "Ridge_all": 0.642528268169735,
+      "Ridge_filing_age": 0.6466198355636577,
+      "LSTM_market": 0.6703347643083201,
+      "LSTM_financial_control": 0.6691319441922161,
+      "LSTM_financial": 0.6797209884308889,
+      "LSTM_text_control": 0.678791711456507,
+      "LSTM_text": 0.6779754974326169,
+      "LSTM_metadata": 0.670861147694164,
+      "LSTM_financial_text_control": 0.678385862012241,
+      "LSTM_all": 0.6787888576313748,
+      "LSTM_filing_age": 0.6708727013852781,
+      "Persistence_calibrated": 0.5300306022475346,
+      "Ridge_market_calibrated": 0.544791405499545,
+      "Ridge_financial_control_calibrated": 0.545190769057243,
+      "Ridge_financial_calibrated": 0.544797737657916,
+      "Ridge_text_control_calibrated": 0.5446677495012414,
+      "Ridge_text_calibrated": 0.545606138676439,
+      "Ridge_metadata_calibrated": 0.5446752312804346,
+      "Ridge_financial_text_control_calibrated": 0.5447935185135045,
+      "Ridge_all_calibrated": 0.5455334884426085,
+      "Ridge_filing_age_calibrated": 0.5455517078012958,
+      "LSTM_market_calibrated": 0.5846031364157959,
+      "LSTM_financial_control_calibrated": 0.5854173034119688,
+      "LSTM_financial_calibrated": 0.5909422547683989,
+      "LSTM_text_control_calibrated": 0.5910241951190311,
+      "LSTM_text_calibrated": 0.5921479363120732,
+      "LSTM_metadata_calibrated": 0.5869785439909361,
+      "LSTM_financial_text_control_calibrated": 0.5911084674989096,
+      "LSTM_all_calibrated": 0.5910953786271418,
+      "LSTM_filing_age_calibrated": 0.5854336289204957
+    },
+    "Transfer technology pair": {
+      "Persistence": 0.3734079716888803,
+      "Ridge_market": 0.43694492888368636,
+      "Ridge_financial_control": 0.43680096918909506,
+      "Ridge_financial": 0.4303491625620013,
+      "Ridge_text_control": 0.4360731148245409,
+      "Ridge_text": 0.4296079764040123,
+      "Ridge_metadata": 0.43570445160158416,
+      "Ridge_financial_text_control": 0.430325638726112,
+      "Ridge_all": 0.42801575817855647,
+      "Ridge_filing_age": 0.43708707177218464,
+      "LSTM_market": 0.42879043510677567,
+      "LSTM_financial_control": 0.4284451008834182,
+      "LSTM_financial": 0.4334393394934897,
+      "LSTM_text_control": 0.4338201500425652,
+      "LSTM_text": 0.43403614195266327,
+      "LSTM_metadata": 0.4307174455913206,
+      "LSTM_financial_text_control": 0.42728256592708275,
+      "LSTM_all": 0.4437608313690305,
+      "LSTM_filing_age": 0.4304260197307208,
+      "Persistence_calibrated": 0.3233735775388857,
+      "Ridge_market_calibrated": 0.3654660173071784,
+      "Ridge_financial_control_calibrated": 0.36623448684812826,
+      "Ridge_financial_calibrated": 0.36136047523424003,
+      "Ridge_text_control_calibrated": 0.3661541685788449,
+      "Ridge_text_calibrated": 0.3618880966431473,
+      "Ridge_metadata_calibrated": 0.3666108431999608,
+      "Ridge_financial_text_control_calibrated": 0.3621555329598058,
+      "Ridge_all_calibrated": 0.3612537496117035,
+      "Ridge_filing_age_calibrated": 0.36621780882489424,
+      "LSTM_market_calibrated": 0.3729315434966285,
+      "LSTM_financial_control_calibrated": 0.37269181826765224,
+      "LSTM_financial_calibrated": 0.37378140146081257,
+      "LSTM_text_control_calibrated": 0.3767389143741213,
+      "LSTM_text_calibrated": 0.37769096196631285,
+      "LSTM_metadata_calibrated": 0.3749898988871962,
+      "LSTM_financial_text_control_calibrated": 0.36947490847902337,
+      "LSTM_all_calibrated": 0.38362893222854516,
+      "LSTM_filing_age_calibrated": 0.3730396372001126
+    }
+  },
+  "comparisons": [
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Persistence",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6029641638429836,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0127897272340858,
+      "return_difference": -0.05746303552837051,
+      "equity_difference": 0.2019062249589717,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.012789727234085795,
+          "ci95_low": 0.0018176757002097289,
+          "ci95_high": 0.02475963279195162,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.012789727234085795,
+          "ci95_low": 0.0001734024576053222,
+          "ci95_high": 0.026028130061040673,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Persistence",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6029641638429836,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0,
+      "return_difference": 0.0,
+      "equity_difference": 0.0,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6479524460414842,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.020907040941294867,
+      "return_difference": -0.07847788894408503,
+      "equity_difference": 0.2575997012627407,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.020907040941294867,
+          "ci95_low": 0.007408977907509576,
+          "ci95_high": 0.03561783409152001,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.020907040941294867,
+          "ci95_low": 0.007119563512505375,
+          "ci95_high": 0.035883856499958657,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6479524460414842,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.007428611421119301,
+      "return_difference": -0.01799767343580083,
+      "equity_difference": 0.10068619227238151,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007428611421119299,
+          "ci95_low": 0.0012880471721370681,
+          "ci95_high": 0.01451688947354645,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007428611421119299,
+          "ci95_low": 0.002045360390626336,
+          "ci95_high": 0.013609695323022166,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6458818823761887,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.02012261658784322,
+      "return_difference": -0.0795956066975726,
+      "equity_difference": 0.25706703816801324,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.020122616587843214,
+          "ci95_low": 0.006598240724839394,
+          "ci95_high": 0.03533260245049074,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.020122616587843214,
+          "ci95_low": 0.006047046576878728,
+          "ci95_high": 0.035667648698722576,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6458818823761887,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006655114194940283,
+      "return_difference": -0.019252174377588083,
+      "equity_difference": 0.0980826448206299,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006655114194940278,
+          "ci95_low": 0.000552628197420341,
+          "ci95_high": 0.013889185154760742,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006655114194940278,
+          "ci95_low": 0.0012058213988620713,
+          "ci95_high": 0.013082601834607823,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6444199425869176,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.020109507571277243,
+      "return_difference": -0.07931140372877055,
+      "equity_difference": 0.2588347743204352,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.020109507571277246,
+          "ci95_low": 0.006558977125450703,
+          "ci95_high": 0.035399760014587625,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.020109507571277246,
+          "ci95_low": 0.005993951030061573,
+          "ci95_high": 0.03566380690029442,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6444199425869176,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006649785455709732,
+      "return_difference": -0.01906466854471267,
+      "equity_difference": 0.09838822169985106,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006649785455709747,
+          "ci95_low": 0.0005575702069218927,
+          "ci95_high": 0.013851482529087104,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006649785455709747,
+          "ci95_low": 0.0012292942115073157,
+          "ci95_high": 0.013048709481723748,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6455611655208401,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.020805169490416876,
+      "return_difference": -0.07899076255754667,
+      "equity_difference": 0.2584945591058032,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.02080516949041686,
+          "ci95_low": 0.007230847812008216,
+          "ci95_high": 0.03560113563229969,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.02080516949041686,
+          "ci95_low": 0.006811307584304403,
+          "ci95_high": 0.03595949344041764,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6455611655208401,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.007339373278260446,
+      "return_difference": -0.018668534909250023,
+      "equity_difference": 0.09918940026179668,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0073393732782604405,
+          "ci95_low": 0.0011988455910121956,
+          "ci95_high": 0.014450082559546993,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0073393732782604405,
+          "ci95_low": 0.0019461707225811352,
+          "ci95_high": 0.013506522884770918,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6447912532853697,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0205549968433721,
+      "return_difference": -0.07832683175774702,
+      "equity_difference": 0.25837379118753057,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0205549968433721,
+          "ci95_low": 0.007064242939594149,
+          "ci95_high": 0.03531852181716342,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0205549968433721,
+          "ci95_low": 0.006636813860757579,
+          "ci95_high": 0.03565521157695954,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6447912532853697,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.007093297948803562,
+      "return_difference": -0.01805552753623041,
+      "equity_difference": 0.09829860446753935,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007093297948803562,
+          "ci95_low": 0.0010473045736379097,
+          "ci95_high": 0.014142695947406697,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007093297948803562,
+          "ci95_low": 0.0016843934618370586,
+          "ci95_high": 0.013154293037925584,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6433201692578109,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.019988174965364095,
+      "return_difference": -0.0799894984656998,
+      "equity_difference": 0.2579667830636658,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0199881749653641,
+          "ci95_low": 0.006451810943550815,
+          "ci95_high": 0.03526340218386919,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0199881749653641,
+          "ci95_low": 0.005778572454463074,
+          "ci95_high": 0.03557916806479956,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6433201692578109,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006534310626501498,
+      "return_difference": -0.01981557116227084,
+      "equity_difference": 0.09642029578052924,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006534310626501498,
+          "ci95_low": 0.00047946462843676126,
+          "ci95_high": 0.013740312135734309,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006534310626501498,
+          "ci95_low": 0.0010305470844411849,
+          "ci95_high": 0.012901697225888503,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6431984355759414,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.020069309996205723,
+      "return_difference": -0.07968776241659437,
+      "equity_difference": 0.2591215096814422,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.020069309996205726,
+          "ci95_low": 0.0064988317813719,
+          "ci95_high": 0.03540609216618262,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.020069309996205726,
+          "ci95_low": 0.005838209775671726,
+          "ci95_high": 0.03568250825364743,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6431984355759414,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006616094312358288,
+      "return_difference": -0.019521897660822463,
+      "equity_difference": 0.0974532710575512,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006616094312358293,
+          "ci95_low": 0.0005199197304548722,
+          "ci95_high": 0.013811174414773798,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006616094312358293,
+          "ci95_low": 0.001131584656861829,
+          "ci95_high": 0.013036737432366404,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.642528268169735,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.019742586394423278,
+      "return_difference": -0.07933754514807767,
+      "equity_difference": 0.25810171508281754,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.019742586394423278,
+          "ci95_low": 0.006317195021054087,
+          "ci95_high": 0.03493759868476119,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.019742586394423278,
+          "ci95_low": 0.005601267815803146,
+          "ci95_high": 0.035324176598484545,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.642528268169735,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006293365131816442,
+      "return_difference": -0.01921607861477892,
+      "equity_difference": 0.09576321254689679,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0062933651318164445,
+          "ci95_low": 0.00024365008480496664,
+          "ci95_high": 0.013430833734438744,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0062933651318164445,
+          "ci95_low": 0.0008692649181626751,
+          "ci95_high": 0.012521915241380507,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6466198355636577,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.020209818066983725,
+      "return_difference": -0.07950022486804698,
+      "equity_difference": 0.25704978792724253,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.020209818066983725,
+          "ci95_low": 0.006666745433685886,
+          "ci95_high": 0.03544258259803206,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.020209818066983725,
+          "ci95_low": 0.0061526338585923355,
+          "ci95_high": 0.035758224523134555,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6466198355636577,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0067383912010043345,
+      "return_difference": -0.019108019852842606,
+      "equity_difference": 0.09880346073868651,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006738391201004343,
+          "ci95_low": 0.0005932532048890082,
+          "ci95_high": 0.01397643915872618,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006738391201004343,
+          "ci95_low": 0.0012687876352975994,
+          "ci95_high": 0.013197735012997674,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6703347643083201,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.014825462779027212,
+      "return_difference": -0.06932031080581957,
+      "equity_difference": 0.22356959830144196,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.014825462779027215,
+          "ci95_low": 0.004289112691540768,
+          "ci95_high": 0.025648003719882538,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.014825462779027215,
+          "ci95_low": 0.004118716100087842,
+          "ci95_high": 0.02624354821144938,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6703347643083201,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0013941167711334287,
+      "return_difference": -0.007374443345437465,
+      "equity_difference": 0.08904262100790661,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0013941167711334348,
+          "ci95_low": -0.003589950536500964,
+          "ci95_high": 0.0070351801059546065,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0013941167711334348,
+          "ci95_low": -0.003377378692456066,
+          "ci95_high": 0.00635208709820249,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6691319441922161,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.014473589181396795,
+      "return_difference": -0.07293532866596308,
+      "equity_difference": 0.22149407205226235,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.014473589181396806,
+          "ci95_low": 0.003599641369255867,
+          "ci95_high": 0.026036233798534657,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.014473589181396806,
+          "ci95_low": 0.00327040793327488,
+          "ci95_high": 0.026710976429959638,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6691319441922161,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0010314013364551358,
+      "return_difference": -0.011067618696331216,
+      "equity_difference": 0.08576401299362746,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0010314013364551447,
+          "ci95_low": -0.00362354180466,
+          "ci95_high": 0.006527008381688475,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0010314013364551447,
+          "ci95_low": -0.00402510924387486,
+          "ci95_high": 0.006229188899676697,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6797209884308889,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.015543861493257045,
+      "return_difference": -0.07544829048023116,
+      "equity_difference": 0.21850470985995896,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.015543861493257045,
+          "ci95_low": 0.004524996811660064,
+          "ci95_high": 0.027383854002824965,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.015543861493257045,
+          "ci95_low": 0.004199995793611153,
+          "ci95_high": 0.028069985895476164,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6797209884308889,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0022291872652986447,
+      "return_difference": -0.012894907688779211,
+      "equity_difference": 0.09336613833005036,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0022291872652986503,
+          "ci95_low": -0.0024449861742759775,
+          "ci95_high": 0.007847992847831524,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0022291872652986503,
+          "ci95_low": -0.0026010487152831594,
+          "ci95_high": 0.007709802194269843,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.678791711456507,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.015096369685448616,
+      "return_difference": -0.07133652320326023,
+      "equity_difference": 0.21528055592168127,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.01509636968544861,
+          "ci95_low": 0.004407027972614846,
+          "ci95_high": 0.026033562832425226,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.01509636968544861,
+          "ci95_low": 0.004558801037090584,
+          "ci95_high": 0.026466277468755742,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.678791711456507,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0017685352735763299,
+      "return_difference": -0.008843101829752231,
+      "equity_difference": 0.08921248030789608,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0017685352735763277,
+          "ci95_low": -0.002996599335373637,
+          "ci95_high": 0.007272114252956554,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0017685352735763277,
+          "ci95_low": -0.0030485018168029715,
+          "ci95_high": 0.00673597547784964,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6779754974326169,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.015697635420719797,
+      "return_difference": -0.07076335734553207,
+      "equity_difference": 0.2219270233112801,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.015697635420719794,
+          "ci95_low": 0.005144637242490701,
+          "ci95_high": 0.02657996369764134,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.015697635420719794,
+          "ci95_low": 0.005274494099064001,
+          "ci95_high": 0.026583336569853507,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6779754974326169,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.002358244435901477,
+      "return_difference": -0.008322635395517586,
+      "equity_difference": 0.09504253621988556,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.002358244435901475,
+          "ci95_low": -0.002665169125322494,
+          "ci95_high": 0.008059348323690539,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.002358244435901475,
+          "ci95_low": -0.002385788970576672,
+          "ci95_high": 0.007297052942369277,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.670861147694164,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.014369690374947383,
+      "return_difference": -0.072809985726763,
+      "equity_difference": 0.22009995062282528,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.014369690374947392,
+          "ci95_low": 0.003701386995379656,
+          "ci95_high": 0.025826891267540144,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.014369690374947392,
+          "ci95_low": 0.003308492857769563,
+          "ci95_high": 0.026433051654970306,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.670861147694164,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0009435065982371788,
+      "return_difference": -0.010829935925580125,
+      "equity_difference": 0.0860994724936861,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0009435065982371893,
+          "ci95_low": -0.0036830759605151,
+          "ci95_high": 0.006428962885779797,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0009435065982371893,
+          "ci95_low": -0.004104120581544085,
+          "ci95_high": 0.006056302307083617,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.678385862012241,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.01544929637836754,
+      "return_difference": -0.07608136343818572,
+      "equity_difference": 0.2189552772959218,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.01544929637836754,
+          "ci95_low": 0.004451678219898797,
+          "ci95_high": 0.027329471772250744,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.01544929637836754,
+          "ci95_low": 0.00413139265627488,
+          "ci95_high": 0.02809247852651053,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.678385862012241,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.002115715358941783,
+      "return_difference": -0.013614142114239614,
+      "equity_difference": 0.09248125382072847,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.002115715358941785,
+          "ci95_low": -0.0025386798437845278,
+          "ci95_high": 0.007710466725875287,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.002115715358941785,
+          "ci95_low": -0.0027497883458152605,
+          "ci95_high": 0.007582987148412875,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6787888576313748,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.01566157099556134,
+      "return_difference": -0.07496568423450178,
+      "equity_difference": 0.22088648549265577,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.01566157099556133,
+          "ci95_low": 0.004687484442733173,
+          "ci95_high": 0.02722619666736977,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.01566157099556133,
+          "ci95_low": 0.004376063260521133,
+          "ci95_high": 0.02783804032047083,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6787888576313748,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.002333696173104964,
+      "return_difference": -0.012472447065824288,
+      "equity_difference": 0.09481555536006192,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0023336961731049606,
+          "ci95_low": -0.002360167270095657,
+          "ci95_high": 0.008077742969032907,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0023336961731049606,
+          "ci95_low": -0.002411142428684013,
+          "ci95_high": 0.007659893765709943,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6708727013852781,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.014362539336152155,
+      "return_difference": -0.07201895449141116,
+      "equity_difference": 0.22184725281737472,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.014362539336152157,
+          "ci95_low": 0.0036736935390621088,
+          "ci95_high": 0.02574078237328757,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.014362539336152157,
+          "ci95_low": 0.003169020390423734,
+          "ci95_high": 0.026147998590938755,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.6708727013852781,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0009364688766982376,
+      "return_difference": -0.01003815456071866,
+      "equity_difference": 0.08785833092930695,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0009364688766982473,
+          "ci95_low": -0.003822106920033575,
+          "ci95_high": 0.0065062758144858275,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0009364688766982473,
+          "ci95_low": -0.004057303187732652,
+          "ci95_high": 0.00593657933596247,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Persistence_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5300306022475346,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0032920672365325046,
+      "return_difference": -0.05485419997121688,
+      "equity_difference": 0.18669086746724828,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0032920672365325055,
+          "ci95_low": -0.006063445646693582,
+          "ci95_high": 0.01473852158354682,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0032920672365325055,
+          "ci95_low": -0.010331692914933525,
+          "ci95_high": 0.017398266404629787,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Persistence_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5300306022475346,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.006107342968870076,
+      "return_difference": -0.0024826961550392657,
+      "equity_difference": -0.08814558680146756,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.006107342968870074,
+          "ci95_low": -0.011744025446502444,
+          "ci95_high": -0.0011624609761217313,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.006107342968870074,
+          "ci95_low": -0.010870873347178575,
+          "ci95_high": -0.002320259393281265,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.544791405499545,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00875934056414638,
+      "return_difference": -0.09284831782532632,
+      "equity_difference": 0.261185502172377,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008759340564146383,
+          "ci95_low": -0.0032010948860229692,
+          "ci95_high": 0.023290895204903704,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008759340564146383,
+          "ci95_low": -0.00653175905234286,
+          "ci95_high": 0.026089628644201023,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.544791405499545,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0016256521204800062,
+      "return_difference": -0.03942661679247261,
+      "equity_difference": 0.0011081944689361745,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.001625652120479999,
+          "ci95_low": -0.007149267197135078,
+          "ci95_high": 0.004531537092180762,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.001625652120479999,
+          "ci95_low": -0.0068983668803671155,
+          "ci95_high": 0.004237210942177802,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.545190769057243,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00818468620747375,
+      "return_difference": -0.09293424453833321,
+      "equity_difference": 0.26080635123912654,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00818468620747375,
+          "ci95_low": -0.003919320206525668,
+          "ci95_high": 0.022760197276733136,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00818468620747375,
+          "ci95_low": -0.007396989949664423,
+          "ci95_high": 0.025792190229812027,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.545190769057243,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0022245053666489004,
+      "return_difference": -0.03948426807525207,
+      "equity_difference": 0.0011283689283871912,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.002224505366648895,
+          "ci95_low": -0.007622804979782298,
+          "ci95_high": 0.00401324225634064,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.002224505366648895,
+          "ci95_low": -0.007763459997680794,
+          "ci95_high": 0.003844195945405705,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.544797737657916,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00826878218661059,
+      "return_difference": -0.0927970635188482,
+      "equity_difference": 0.26292442513805425,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008268782186610589,
+          "ci95_low": -0.003884053198084123,
+          "ci95_high": 0.022891951910158415,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008268782186610589,
+          "ci95_low": -0.00736312925363611,
+          "ci95_high": 0.025888635798403805,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.544797737657916,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.002116594852711942,
+      "return_difference": -0.03937491410459604,
+      "equity_difference": 0.002853448985089768,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0021165948527119387,
+          "ci95_low": -0.007429371949400709,
+          "ci95_high": 0.004113486421441525,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0021165948527119387,
+          "ci95_low": -0.007569844949847884,
+          "ci95_high": 0.003909423202628959,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5446677495012414,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008846408249589752,
+      "return_difference": -0.09279966996892242,
+      "equity_difference": 0.2620945705503821,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008846408249589752,
+          "ci95_low": -0.0032471760621611244,
+          "ci95_high": 0.023549699378578193,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008846408249589752,
+          "ci95_low": -0.006533893063917776,
+          "ci95_high": 0.02628773180631325,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5446677495012414,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0015310786407045293,
+      "return_difference": -0.03938672540890353,
+      "equity_difference": 0.0018936187376112912,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0015310786407045267,
+          "ci95_low": -0.007013334594752542,
+          "ci95_high": 0.004585085668217595,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0015310786407045267,
+          "ci95_low": -0.006888114752290483,
+          "ci95_high": 0.00433766479269836,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.545606138676439,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008843478661508065,
+      "return_difference": -0.09201649513638044,
+      "equity_difference": 0.2621481927978845,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008843478661508062,
+          "ci95_low": -0.0032149016052698516,
+          "ci95_high": 0.023466012484173515,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008843478661508062,
+          "ci95_low": -0.0064724438033669915,
+          "ci95_high": 0.026271924584255073,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.545606138676439,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0015906090373519269,
+      "return_difference": -0.038537117719672276,
+      "equity_difference": 0.0028855407879085915,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0015906090373519225,
+          "ci95_low": -0.007092736793345793,
+          "ci95_high": 0.004560270566311097,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0015906090373519225,
+          "ci95_low": -0.006879061344858369,
+          "ci95_high": 0.004279627095971654,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5446752312804346,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008205988278252932,
+      "return_difference": -0.09288727528125607,
+      "equity_difference": 0.2615306639910352,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00820598827825292,
+          "ci95_low": -0.004021076366966087,
+          "ci95_high": 0.02286868781959548,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00820598827825292,
+          "ci95_low": -0.007404576313925158,
+          "ci95_high": 0.0259323911107511,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5446752312804346,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0021719527494694704,
+      "return_difference": -0.039473800892919075,
+      "equity_difference": 0.0013371932371526452,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0021719527494694726,
+          "ci95_low": -0.007564311069181777,
+          "ci95_high": 0.004076356877235979,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0021719527494694726,
+          "ci95_low": -0.007750061605916936,
+          "ci95_high": 0.003935147601995905,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5447935185135045,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008340302656992545,
+      "return_difference": -0.09284752953110254,
+      "equity_difference": 0.2632299584053276,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008340302656992546,
+          "ci95_low": -0.003864921084470131,
+          "ci95_high": 0.02305463030839537,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008340302656992546,
+          "ci95_low": -0.007310518228044424,
+          "ci95_high": 0.026049230959277393,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5447935185135045,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0020448182851495605,
+      "return_difference": -0.03942567887510651,
+      "equity_difference": 0.003154763512984604,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0020448182851495597,
+          "ci95_low": -0.007335124061838135,
+          "ci95_high": 0.004164341806200295,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0020448182851495597,
+          "ci95_low": -0.007583105986784744,
+          "ci95_high": 0.004030035606895847,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5455334884426085,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008226474941812417,
+      "return_difference": -0.09223215140977192,
+      "equity_difference": 0.2621814710404605,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008226474941812417,
+          "ci95_low": -0.003953525224330604,
+          "ci95_high": 0.022866815236008437,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008226474941812417,
+          "ci95_low": -0.00731031061048923,
+          "ci95_high": 0.025758671848532998,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5455334884426085,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0022032583277608875,
+      "return_difference": -0.038757915799196185,
+      "equity_difference": 0.002846175645954574,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.002203258327760886,
+          "ci95_low": -0.007603963012253123,
+          "ci95_high": 0.004026958819103829,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.002203258327760886,
+          "ci95_low": -0.007707476392584565,
+          "ci95_high": 0.0038739420775578326,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5455517078012958,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008246191568214128,
+      "return_difference": -0.09286260438178107,
+      "equity_difference": 0.26097219513743297,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008246191568214132,
+          "ci95_low": -0.0038601833788262886,
+          "ci95_high": 0.022835897630596222,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008246191568214132,
+          "ci95_low": -0.0073416146057174074,
+          "ci95_high": 0.025839407870498158,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "Ridge_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5455517078012958,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0021846337142271896,
+      "return_difference": -0.039387079277008574,
+      "equity_difference": 0.001655117382831084,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.002184633714227185,
+          "ci95_low": -0.007575875394117878,
+          "ci95_high": 0.004046267222944244,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.002184633714227185,
+          "ci95_low": -0.007705665379015655,
+          "ci95_high": 0.003882464997445109,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5846031364157959,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008036256012600156,
+      "return_difference": -0.08244615930433397,
+      "equity_difference": 0.2400517633721544,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008036256012600154,
+          "ci95_low": -0.0026374348130137715,
+          "ci95_high": 0.019232327729375526,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008036256012600154,
+          "ci95_low": -0.004602176686995728,
+          "ci95_high": 0.02201854797555891,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5846031364157959,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.004198893957668121,
+      "return_difference": -0.026241776798344052,
+      "equity_difference": 0.019784173045536813,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0041988939576681145,
+          "ci95_low": -0.011737238900566568,
+          "ci95_high": 0.0025313135914173013,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0041988939576681145,
+          "ci95_low": -0.010510050969924693,
+          "ci95_high": 0.0017330676701934927,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5854173034119688,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.007611561621971224,
+      "return_difference": -0.08328937419603233,
+      "equity_difference": 0.23920090866545596,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007611561621971221,
+          "ci95_low": -0.0034882908961407265,
+          "ci95_high": 0.01931391545077475,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007611561621971221,
+          "ci95_low": -0.005262844129266286,
+          "ci95_high": 0.02218709214021115,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5854173034119688,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.004651253841516448,
+      "return_difference": -0.02702885059669402,
+      "equity_difference": 0.019747482933562877,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.004651253841516444,
+          "ci95_low": -0.011663597176571635,
+          "ci95_high": 0.002160635420254535,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.004651253841516444,
+          "ci95_low": -0.010632045661707775,
+          "ci95_high": 0.0013833411911888197,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5909422547683989,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008564613605550435,
+      "return_difference": -0.08586082576513454,
+      "equity_difference": 0.23942623091599047,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008564613605550431,
+          "ci95_low": -0.002661326627108884,
+          "ci95_high": 0.020783238910187008,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008564613605550431,
+          "ci95_low": -0.004666921511528309,
+          "ci95_high": 0.023295929621471836,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5909422547683989,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0038772434568433017,
+      "return_difference": -0.029220137705223914,
+      "equity_difference": 0.0254977825445295,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0038772434568433017,
+          "ci95_low": -0.010297661590911214,
+          "ci95_high": 0.002430943563215546,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0038772434568433017,
+          "ci95_low": -0.00939510596902047,
+          "ci95_high": 0.001989356810792609,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5910241951190311,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00847826883765707,
+      "return_difference": -0.08322336231895355,
+      "equity_difference": 0.23449091202402428,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.008478268837657076,
+          "ci95_low": -0.002236744248894772,
+          "ci95_high": 0.0197418834838395,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.008478268837657076,
+          "ci95_low": -0.004076709249684143,
+          "ci95_high": 0.02242071024022933,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5910241951190311,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.003966196685705935,
+      "return_difference": -0.026577046667927595,
+      "equity_difference": 0.020644404946016826,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.003966196685705927,
+          "ci95_low": -0.011004772847385068,
+          "ci95_high": 0.002593553010149876,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.003966196685705927,
+          "ci95_low": -0.009825437587682236,
+          "ci95_high": 0.0018520085118728243,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5921479363120732,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.009047170998764238,
+      "return_difference": -0.08148722030032318,
+      "equity_difference": 0.24171034300802374,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.009047170998764243,
+          "ci95_low": -0.001716237348174696,
+          "ci95_high": 0.02023259555815083,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.009047170998764243,
+          "ci95_low": -0.003297640447680196,
+          "ci95_high": 0.02242526782281999,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5921479363120732,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.00343254765091644,
+      "return_difference": -0.02476375828742028,
+      "equity_difference": 0.028987591703122595,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0034325476509164316,
+          "ci95_low": -0.010588030108773688,
+          "ci95_high": 0.0032152442117500167,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0034325476509164316,
+          "ci95_low": -0.009290609796913747,
+          "ci95_high": 0.0022184433349543274,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5869785439909361,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.007598185827569853,
+      "return_difference": -0.08299735198041447,
+      "equity_difference": 0.237838472450142,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007598185827569851,
+          "ci95_low": -0.0033506242121042478,
+          "ci95_high": 0.01908225436874137,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007598185827569851,
+          "ci95_low": -0.005182920594534862,
+          "ci95_high": 0.0220147423168658,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5869785439909361,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.004716560324653049,
+      "return_difference": -0.02662925793601645,
+      "equity_difference": 0.019946287160046428,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.004716560324653047,
+          "ci95_low": -0.011754650330760247,
+          "ci95_high": 0.0021097095626308113,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.004716560324653047,
+          "ci95_low": -0.010660593836916029,
+          "ci95_high": 0.0013077241312777362,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5911084674989096,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00854695158848319,
+      "return_difference": -0.08602086277879384,
+      "equity_difference": 0.23943536576155589,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0085469515884832,
+          "ci95_low": -0.0026293969664180302,
+          "ci95_high": 0.020699716759763998,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0085469515884832,
+          "ci95_low": -0.004676280455720735,
+          "ci95_high": 0.023215016772064445,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5911084674989096,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0039001966135508645,
+      "return_difference": -0.029368759697411595,
+      "equity_difference": 0.025673132050128666,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0039001966135508537,
+          "ci95_low": -0.010233389622844627,
+          "ci95_high": 0.00237115435124894,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0039001966135508537,
+          "ci95_low": -0.00936335414467882,
+          "ci95_high": 0.0019769368860946645,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5910953786271418,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.008666862067021396,
+      "return_difference": -0.0848503766387817,
+      "equity_difference": 0.24169933787119924,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0086668620670214,
+          "ci95_low": -0.0026693793750446402,
+          "ci95_high": 0.020616491333925617,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0086668620670214,
+          "ci95_low": -0.004404617016342235,
+          "ci95_high": 0.0230523292533587,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5910953786271418,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.003779869472650868,
+      "return_difference": -0.028199172418052476,
+      "equity_difference": 0.027924015133619418,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.003779869472650863,
+          "ci95_low": -0.010121228771060796,
+          "ci95_high": 0.0024789801710119316,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.003779869472650863,
+          "ci95_low": -0.009311836720430245,
+          "ci95_high": 0.002054084107208272,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5854336289204957,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.007460647832719523,
+      "return_difference": -0.08270009649369026,
+      "equity_difference": 0.24072406227655774,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007460647832719525,
+          "ci95_low": -0.003490326941914234,
+          "ci95_high": 0.018979390943138982,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007460647832719525,
+          "ci95_low": -0.005200588864660957,
+          "ci95_high": 0.021808995635977876,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer nonfinancial sectors",
+      "model": "LSTM_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.5854336289204957,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.00480272235511689,
+      "return_difference": -0.02643844747655233,
+      "equity_difference": 0.021286962021355937,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.004802722355116883,
+          "ci95_low": -0.012209987239528368,
+          "ci95_high": 0.0020256640637700838,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.004802722355116883,
+          "ci95_low": -0.010948992933784778,
+          "ci95_high": 0.001274302141371462,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Persistence",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3734079716888803,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0075343553799225305,
+      "return_difference": -0.01337175282594405,
+      "equity_difference": 0.009315447376806119,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007534355379922532,
+          "ci95_low": -0.0006662773349358538,
+          "ci95_high": 0.015287219791896489,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007534355379922532,
+          "ci95_low": -0.0016394706481581887,
+          "ci95_high": 0.015437369114440566,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Persistence",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3734079716888803,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0,
+      "return_difference": 0.0,
+      "equity_difference": 0.0,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43694492888368636,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0025096535383840116,
+      "return_difference": -0.03380613279883837,
+      "equity_difference": 0.007920744218993081,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0025096535383840107,
+          "ci95_low": -0.006735714634195695,
+          "ci95_high": 0.010261402958508158,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0025096535383840107,
+          "ci95_low": -0.010733969065379843,
+          "ci95_high": 0.012318617245010342,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43694492888368636,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.007543295782077755,
+      "return_difference": -0.0017578025113844653,
+      "equity_difference": 0.062030268584249704,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00754329578207775,
+          "ci95_low": 0.0005089056609260737,
+          "ci95_high": 0.015278929594295788,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00754329578207775,
+          "ci95_low": 0.0014664141018919158,
+          "ci95_high": 0.013123675813275525,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43680096918909506,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.001142218103261608,
+      "return_difference": -0.02606880992856153,
+      "equity_difference": 0.007545396953099692,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.001142218103261611,
+          "ci95_low": -0.008141707082002589,
+          "ci95_high": 0.008796777724012973,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.001142218103261611,
+          "ci95_low": -0.012160586512941267,
+          "ci95_high": 0.011194485086842353,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43680096918909506,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006142077885154543,
+      "return_difference": 0.005937956569521896,
+      "equity_difference": 0.06151118028168906,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006142077885154539,
+          "ci95_low": -0.0007402585962947015,
+          "ci95_high": 0.013571621217571932,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006142077885154539,
+          "ci95_low": 0.0002925510879782071,
+          "ci95_high": 0.011644118966748404,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4303491625620013,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0012310143594051262,
+      "return_difference": -0.026069662804369287,
+      "equity_difference": 0.008280095319848968,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0012310143594051366,
+          "ci95_low": -0.007823468149775175,
+          "ci95_high": 0.00857260382648381,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0012310143594051366,
+          "ci95_low": -0.011305155384671223,
+          "ci95_high": 0.010576806194050022,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4303491625620013,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.004722237032797706,
+      "return_difference": 0.004070785683791822,
+      "equity_difference": 0.055804044188631885,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.004722237032797713,
+          "ci95_low": -0.001848133837645994,
+          "ci95_high": 0.01215972987450444,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.004722237032797713,
+          "ci95_low": -0.001028380717013226,
+          "ci95_high": 0.010066159385150547,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4360731148245409,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.002405453841395913,
+      "return_difference": -0.03291133224915965,
+      "equity_difference": 0.007553203494712557,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.002405453841395911,
+          "ci95_low": -0.006817783780598791,
+          "ci95_high": 0.010109489040189282,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.002405453841395911,
+          "ci95_low": -0.010755860887850193,
+          "ci95_high": 0.01217119330945811,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4360731148245409,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0072345558684108816,
+      "return_difference": -0.0011147638080086786,
+      "equity_difference": 0.06079224057212379,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007234555868410878,
+          "ci95_low": 0.00022352155144372216,
+          "ci95_high": 0.014949154077060859,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007234555868410878,
+          "ci95_low": 0.0011546922784657664,
+          "ci95_high": 0.012787221022557705,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4296079764040123,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0021779284542623456,
+      "return_difference": -0.03301147689190742,
+      "equity_difference": 0.006763360750204561,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.002177928454262345,
+          "ci95_low": -0.006836171843355858,
+          "ci95_high": 0.009583380356802545,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.002177928454262345,
+          "ci95_low": -0.010257586603426508,
+          "ci95_high": 0.01133632376058689,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4296079764040123,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.005497722997311459,
+      "return_difference": -0.003085877322994701,
+      "equity_difference": 0.05354729054795859,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.005497722997311456,
+          "ci95_low": -0.0012274346922362506,
+          "ci95_high": 0.012950630865036335,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.005497722997311456,
+          "ci95_low": -0.00032867926541175525,
+          "ci95_high": 0.010765170324719622,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43570445160158416,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0010811561011401238,
+      "return_difference": -0.025505048393079433,
+      "equity_difference": 0.007217195985233349,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0010811561011401247,
+          "ci95_low": -0.008168162978473203,
+          "ci95_high": 0.008725377081496804,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0010811561011401247,
+          "ci95_low": -0.012164647209273788,
+          "ci95_high": 0.011021440154274724,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43570445160158416,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.005823769398800874,
+      "return_difference": 0.006185019395129165,
+      "equity_difference": 0.06008813275339159,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.005823769398800868,
+          "ci95_low": -0.000984114610026824,
+          "ci95_high": 0.013200870775805009,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.005823769398800868,
+          "ci95_low": -3.061466786217404e-05,
+          "ci95_high": 0.011351101452372076,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.430325638726112,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0012542282234285565,
+      "return_difference": -0.025711033271137218,
+      "equity_difference": 0.008294646404732653,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0012542282234285613,
+          "ci95_low": -0.007753645117923357,
+          "ci95_high": 0.008598252227401947,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0012542282234285613,
+          "ci95_low": -0.011281796660163258,
+          "ci95_high": 0.010579281786365195,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.430325638726112,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.004739999867876932,
+      "return_difference": 0.004422597730127986,
+      "equity_difference": 0.055795108411133,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.004739999867876926,
+          "ci95_low": -0.0018628549704427712,
+          "ci95_high": 0.012180020225493679,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.004739999867876926,
+          "ci95_low": -0.0010975865240095163,
+          "ci95_high": 0.010129156778809541,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.42801575817855647,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0008855099673978906,
+      "return_difference": -0.025967120684029066,
+      "equity_difference": 0.006849918991442994,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0008855099673978933,
+          "ci95_low": -0.007961426088899682,
+          "ci95_high": 0.008039023438406118,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0008855099673978933,
+          "ci95_low": -0.011362664206056477,
+          "ci95_high": 0.009859601243908011,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.42801575817855647,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0038412916627666577,
+      "return_difference": 0.0034966301024370594,
+      "equity_difference": 0.05204415254986744,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.003841291662766658,
+          "ci95_low": -0.00265297278521684,
+          "ci95_high": 0.011196455624602768,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.003841291662766658,
+          "ci95_low": -0.001899959175905463,
+          "ci95_high": 0.009153530130286202,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43708707177218464,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0011504793708554811,
+      "return_difference": -0.026102928161137795,
+      "equity_difference": 0.007548486290015699,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0011504793708554874,
+          "ci95_low": -0.008137399468852953,
+          "ci95_high": 0.008805527756690362,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0011504793708554874,
+          "ci95_low": -0.012174872957773452,
+          "ci95_high": 0.011213564988591655,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43708707177218464,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006217631423108785,
+      "return_difference": 0.005986437958420021,
+      "equity_difference": 0.06179993781136489,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006217631423108788,
+          "ci95_low": -0.0006717359634587643,
+          "ci95_high": 0.013663427072035828,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006217631423108788,
+          "ci95_low": 0.0003574454193962076,
+          "ci95_high": 0.011729795600744278,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.42879043510677567,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.002568375808417074,
+      "return_difference": -0.03257378253174248,
+      "equity_difference": 0.022547576472036868,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.002568375808417079,
+          "ci95_low": -0.006941029916877962,
+          "ci95_high": 0.011065559026822876,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.002568375808417079,
+          "ci95_low": -0.011638122906329682,
+          "ci95_high": 0.013740911836814182,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_market",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.42879043510677567,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.00570074019157242,
+      "return_difference": -0.0028852713344322822,
+      "equity_difference": 0.06851525738588798,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.005700740191572413,
+          "ci95_low": -0.0010525511501203201,
+          "ci95_high": 0.012463311118868824,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.005700740191572413,
+          "ci95_low": 0.00010377693546837063,
+          "ci95_high": 0.010702823999187164,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4284451008834182,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0028557880527202567,
+      "return_difference": -0.02919679349672033,
+      "equity_difference": 0.026283890899372164,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0028557880527202576,
+          "ci95_low": -0.006266853903948316,
+          "ci95_high": 0.010899059291840126,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0028557880527202576,
+          "ci95_low": -0.010461485122683632,
+          "ci95_high": 0.01387341094531235,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4284451008834182,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.005909405539514308,
+      "return_difference": 0.0003915367199955888,
+      "equity_difference": 0.07190678511585835,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.005909405539514301,
+          "ci95_low": -0.0009677723123409656,
+          "ci95_high": 0.013712023720502483,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.005909405539514301,
+          "ci95_low": -0.00017111942336869992,
+          "ci95_high": 0.011839071086969893,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4334393394934897,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.006248300414875181,
+      "return_difference": -0.03071309521453114,
+      "equity_difference": 0.037776693011578155,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00624830041487518,
+          "ci95_low": -0.0025211379392514324,
+          "ci95_high": 0.01395258922615661,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00624830041487518,
+          "ci95_low": -0.006480999890329188,
+          "ci95_high": 0.017113681799436543,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4334393394934897,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.010460501220399002,
+      "return_difference": 0.0003221197164657852,
+      "equity_difference": 0.08838600050871609,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.010460501220399002,
+          "ci95_low": 0.0028385220291778012,
+          "ci95_high": 0.018581801001221816,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.010460501220399002,
+          "ci95_low": 0.003470378483283005,
+          "ci95_high": 0.01691161885522335,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4338201500425652,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0027118017833466027,
+      "return_difference": -0.03714145049960127,
+      "equity_difference": 0.021986286126126187,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0027118017833466057,
+          "ci95_low": -0.006646709448877815,
+          "ci95_high": 0.011173237401091364,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0027118017833466057,
+          "ci95_low": -0.011563467130413002,
+          "ci95_high": 0.013939779416162732,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4338201500425652,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.007012978802162603,
+      "return_difference": -0.005996081661180597,
+      "equity_difference": 0.07297581573009143,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007012978802162602,
+          "ci95_low": 0.0002299128174137345,
+          "ci95_high": 0.014127499878014465,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007012978802162602,
+          "ci95_low": 0.0013061364373148073,
+          "ci95_high": 0.012097032855157902,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43403614195266327,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00487279953487809,
+      "return_difference": -0.04849045846362654,
+      "equity_difference": 0.028076172403142308,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.004872799534878085,
+          "ci95_low": -0.003751617325751211,
+          "ci95_high": 0.012915351339857686,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.004872799534878085,
+          "ci95_low": -0.008451641655089236,
+          "ci95_high": 0.01558862732482118,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.43403614195266327,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.009224443366353266,
+      "return_difference": -0.017282622224413347,
+      "equity_difference": 0.07928136068024738,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.009224443366353259,
+          "ci95_low": 0.0022491197646634857,
+          "ci95_high": 0.01688223164371011,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.009224443366353259,
+          "ci95_low": 0.0031371874938458033,
+          "ci95_high": 0.014902663409634032,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4307174455913206,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0035345794059445657,
+      "return_difference": -0.02978419737950322,
+      "equity_difference": 0.0277315862361025,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0035345794059445683,
+          "ci95_low": -0.0054212872426127375,
+          "ci95_high": 0.011710026170585119,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0035345794059445683,
+          "ci95_low": -0.01020582809228147,
+          "ci95_high": 0.01485800377710411,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_metadata",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4307174455913206,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.0071111424165150455,
+      "return_difference": 0.00046297186177257643,
+      "equity_difference": 0.07562323986511166,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.007111142416515047,
+          "ci95_low": 0.00010776209943020287,
+          "ci95_high": 0.014684093169644932,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.007111142416515047,
+          "ci95_low": 0.00089069746487641,
+          "ci95_high": 0.012841769083809936,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.42728256592708275,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.006982925452140756,
+      "return_difference": -0.03392939971091691,
+      "equity_difference": 0.04034092463906491,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0069829254521407555,
+          "ci95_low": -0.001612266247419916,
+          "ci95_high": 0.014712083074337785,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0069829254521407555,
+          "ci95_low": -0.005528370044631071,
+          "ci95_high": 0.01759151354750823,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_text_control",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.42728256592708275,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.009773488794314444,
+      "return_difference": -0.004678465265506304,
+      "equity_difference": 0.0848031340758092,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.009773488794314444,
+          "ci95_low": 0.0022232971145406707,
+          "ci95_high": 0.017848675555962156,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.009773488794314444,
+          "ci95_low": 0.003119866514377161,
+          "ci95_high": 0.015979033798216406,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4437608313690305,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.006414062367186467,
+      "return_difference": -0.03809378847813871,
+      "equity_difference": 0.03636570273567463,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00641406236718646,
+          "ci95_low": -0.0019905637149615863,
+          "ci95_high": 0.013876040449103065,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00641406236718646,
+          "ci95_low": -0.006664584550430325,
+          "ci95_high": 0.01699404350504373,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_all",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4437608313690305,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.013085514329663851,
+      "return_difference": -0.004081570608977625,
+      "equity_difference": 0.0972809718576646,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.013085514329663848,
+          "ci95_low": 0.005307286216532674,
+          "ci95_high": 0.021174481267328953,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.013085514329663848,
+          "ci95_low": 0.006389620880312115,
+          "ci95_high": 0.019351816753646996,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4304260197307208,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.003165212458092044,
+      "return_difference": -0.027822636490260066,
+      "equity_difference": 0.027302840688073593,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.003165212458092042,
+          "ci95_low": -0.00623437030419291,
+          "ci95_high": 0.01115275590507982,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.003165212458092042,
+          "ci95_low": -0.010492666950311763,
+          "ci95_high": 0.014233372031333444,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_filing_age",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.4304260197307208,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": 0.006674244778759504,
+      "return_difference": 0.0023400854740538435,
+      "equity_difference": 0.0749035259565104,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006674244778759498,
+          "ci95_low": -0.0003371537376929183,
+          "ci95_high": 0.014328294601984938,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006674244778759498,
+          "ci95_low": 0.0006655622035350353,
+          "ci95_high": 0.012448847069774503,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Persistence_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3233735775388857,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.006722769357136029,
+      "return_difference": -0.011738604820977994,
+      "equity_difference": 0.008201729816474546,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.006722769357136022,
+          "ci95_low": 0.0008360956625894364,
+          "ci95_high": 0.013114037994770249,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.006722769357136022,
+          "ci95_low": 0.0021553940583438425,
+          "ci95_high": 0.011515762004753618,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Persistence_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3233735775388857,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.005076514141563737,
+      "return_difference": -0.013528660556789252,
+      "equity_difference": -0.05104048590589427,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.005076514141563743,
+          "ci95_low": -0.009502518354518007,
+          "ci95_high": -0.0006383422512891998,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.005076514141563743,
+          "ci95_low": -0.008162084885185621,
+          "ci95_high": -0.0017218093568090484,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3654660173071784,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0017432384797304093,
+      "return_difference": -0.028436807742134196,
+      "equity_difference": 0.006659316967732698,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0017432384797304073,
+          "ci95_low": -0.004780849074247278,
+          "ci95_high": 0.0074246050622577605,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0017432384797304073,
+          "ci95_low": -0.005123318680945988,
+          "ci95_high": 0.006835813116721254,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3654660173071784,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0069451109498643165,
+      "return_difference": -0.017445675377580017,
+      "equity_difference": -0.010582056257183614,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.00694511094986432,
+          "ci95_low": -0.012561200173455472,
+          "ci95_high": -0.0009807870148084354,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.00694511094986432,
+          "ci95_low": -0.011175653901711909,
+          "ci95_high": -0.0021851986273600807,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36623448684812826,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00046843277540188286,
+      "return_difference": -0.02219515936912475,
+      "equity_difference": 0.006375402599435642,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0004684327754018796,
+          "ci95_low": -0.005917533179905869,
+          "ci95_high": 0.005790341571547864,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0004684327754018796,
+          "ci95_low": -0.0063780595733472795,
+          "ci95_high": 0.005645967510368537,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36623448684812826,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.008115336569968587,
+      "return_difference": -0.010973241706637493,
+      "equity_difference": -0.0100990702869026,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.008115336569968592,
+          "ci95_low": -0.013493593959149713,
+          "ci95_high": -0.0020544166726055493,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.008115336569968592,
+          "ci95_low": -0.012315281135299424,
+          "ci95_high": -0.0032655744901863193,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36136047523424003,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0005102027283539583,
+      "return_difference": -0.02220261417650793,
+      "equity_difference": 0.006996910261140965,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.000510202728353952,
+          "ci95_low": -0.005714035555890003,
+          "ci95_high": 0.005636461837829279,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.000510202728353952,
+          "ci95_low": -0.005892645697031427,
+          "ci95_high": 0.005299574067469208,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36136047523424003,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.008712573382411964,
+      "return_difference": -0.012446022282232683,
+      "equity_difference": -0.014341556162892066,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.00871257338241197,
+          "ci95_low": -0.014111162835208182,
+          "ci95_high": -0.002665328152767966,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.00871257338241197,
+          "ci95_low": -0.013164015774856708,
+          "ci95_high": -0.003713906883775789,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3661541685788449,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.001660775226760957,
+      "return_difference": -0.02781151699891815,
+      "equity_difference": 0.00637713676106666,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0016607752267609546,
+          "ci95_low": -0.004834893996199428,
+          "ci95_high": 0.007301169455599768,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0016607752267609546,
+          "ci95_low": -0.005202551983610484,
+          "ci95_high": 0.006796602293189259,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3661541685788449,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0069339479708790605,
+      "return_difference": -0.016613716016638858,
+      "equity_difference": -0.010177490567636005,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.006933947970879067,
+          "ci95_low": -0.012571389479674793,
+          "ci95_high": -0.0009006765167310261,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.006933947970879067,
+          "ci95_low": -0.011156675172250925,
+          "ci95_high": -0.002189153241150293,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3618880966431473,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0015367878162767697,
+      "return_difference": -0.027974600197680166,
+      "equity_difference": 0.00572790631824055,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0015367878162767742,
+          "ci95_low": -0.004694636006836154,
+          "ci95_high": 0.006833065949199015,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0015367878162767742,
+          "ci95_low": -0.004914363704308829,
+          "ci95_high": 0.006186758578852037,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3618880966431473,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.007619590839162329,
+      "return_difference": -0.018059203935612222,
+      "equity_difference": -0.015084030640763912,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.007619590839162328,
+          "ci95_low": -0.013190826999120981,
+          "ci95_high": -0.0015914352109479165,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.007619590839162328,
+          "ci95_low": -0.011934388567687195,
+          "ci95_high": -0.002719276871707791,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3666108431999608,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00043998964807463736,
+      "return_difference": -0.02180372317575907,
+      "equity_difference": 0.006121499017005982,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0004399896480746405,
+          "ci95_low": -0.0059677190541906995,
+          "ci95_high": 0.005801872067924411,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0004399896480746405,
+          "ci95_low": -0.006434642388914383,
+          "ci95_high": 0.005635561816040826,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3666108431999608,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.008092031122787724,
+      "return_difference": -0.010468812797541194,
+      "equity_difference": -0.009977384614017482,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.008092031122787724,
+          "ci95_low": -0.013501410809296139,
+          "ci95_high": -0.0020250517409027844,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.008092031122787724,
+          "ci95_low": -0.01228376440610811,
+          "ci95_high": -0.0032344134647242033,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3621555329598058,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.000513967367273712,
+      "return_difference": -0.021953361271601857,
+      "equity_difference": 0.007024651956117844,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0005139673672737173,
+          "ci95_low": -0.005705053812647804,
+          "ci95_high": 0.005660513590130132,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0005139673672737173,
+          "ci95_low": -0.0059292771721901755,
+          "ci95_high": 0.005333559702328985,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3621555329598058,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.008608755533180634,
+      "return_difference": -0.01195748824682985,
+      "equity_difference": -0.013520401472439936,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.008608755533180634,
+          "ci95_low": -0.014033780393226591,
+          "ci95_high": -0.002527810740264322,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.008608755533180634,
+          "ci95_low": -0.01303881330202936,
+          "ci95_high": -0.0036388180888961763,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3612537496117035,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00034070561612745826,
+      "return_difference": -0.022232163293113727,
+      "equity_difference": 0.0058233131896421875,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00034070561612745625,
+          "ci95_low": -0.005746133319570446,
+          "ci95_high": 0.005362839775246658,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00034070561612745625,
+          "ci95_low": -0.005970215242888784,
+          "ci95_high": 0.005053138384633632,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3612537496117035,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.008895500921093626,
+      "return_difference": -0.01250769915830685,
+      "equity_difference": -0.015621657762705077,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.008895500921093629,
+          "ci95_low": -0.014355549973729193,
+          "ci95_high": -0.002882296448181143,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.008895500921093629,
+          "ci95_low": -0.0134933961632673,
+          "ci95_high": -0.003800479167514724,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36621780882489424,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0004735002409105085,
+      "return_difference": -0.022209583242180475,
+      "equity_difference": 0.006373804164373054,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00047350024091051,
+          "ci95_low": -0.005911040391863499,
+          "ci95_high": 0.005794178072117141,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00047350024091051,
+          "ci95_low": -0.006370435895973621,
+          "ci95_high": 0.005651450499257374,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "Ridge_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36621780882489424,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.008112558138229035,
+      "return_difference": -0.010992673305184386,
+      "equity_difference": -0.010117312730164862,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.008112558138229036,
+          "ci95_low": -0.013491504070540575,
+          "ci95_high": -0.0020527841773542188,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.008112558138229036,
+          "ci95_low": -0.012313259196526856,
+          "ci95_high": -0.0032628583169435114,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3729315434966285,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0003264994040961394,
+      "return_difference": -0.028352953129910485,
+      "equity_difference": 0.019628511064976595,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00032649940409613937,
+          "ci95_low": -0.006851301195799277,
+          "ci95_high": 0.006972157629086072,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00032649940409613937,
+          "ci95_low": -0.008699726885796896,
+          "ci95_high": 0.007642154305606496,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_market_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3729315434966285,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.007281839073451479,
+      "return_difference": -0.015123729815940568,
+      "equity_difference": 0.009837585152345008,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.007281839073451482,
+          "ci95_low": -0.012347722672733843,
+          "ci95_high": -0.0017132192409054954,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.007281839073451482,
+          "ci95_low": -0.010976017404405744,
+          "ci95_high": -0.003214679777950756,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.37269181826765224,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 3.363343691582463e-05,
+      "return_difference": -0.02547737729551458,
+      "equity_difference": 0.02287444953199963,
+      "intervals": {
+        "20": {
+          "mean_difference": 3.3633436915824586e-05,
+          "ci95_low": -0.006973420323508033,
+          "ci95_high": 0.006429708761160782,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 3.3633436915824586e-05,
+          "ci95_low": -0.008652028819885714,
+          "ci95_high": 0.007261998059850738,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.37269181826765224,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.007611930610304005,
+      "return_difference": -0.01231988440608589,
+      "equity_difference": 0.012844276808547106,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.007611930610304008,
+          "ci95_low": -0.013146714336311462,
+          "ci95_high": -0.0014532998698335714,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.007611930610304008,
+          "ci95_low": -0.011982544205702125,
+          "ci95_high": -0.002713857276917328,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.37378140146081257,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.001995537568010835,
+      "return_difference": -0.026486380516480335,
+      "equity_difference": 0.032577956353027904,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0019955375680108397,
+          "ci95_low": -0.004619365457918856,
+          "ci95_high": 0.00812009628135632,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0019955375680108397,
+          "ci95_low": -0.006240051238742827,
+          "ci95_high": 0.008962150960909127,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.37378140146081257,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.005480003541257654,
+      "return_difference": -0.013002936594979086,
+      "equity_difference": 0.023635195466207126,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.005480003541257655,
+          "ci95_low": -0.011174845231973393,
+          "ci95_high": 0.0012725411663652493,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.005480003541257655,
+          "ci95_low": -0.010335655463235017,
+          "ci95_high": -0.0005082990146235097,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3767389143741213,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00032514232149660066,
+      "return_difference": -0.03224253865316018,
+      "equity_difference": 0.01910577519441925,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00032514232149659887,
+          "ci95_low": -0.006710202179778372,
+          "ci95_high": 0.0070592857118908815,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00032514232149659887,
+          "ci95_low": -0.008655104727706977,
+          "ci95_high": 0.007536356607057895,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3767389143741213,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.006670323496858005,
+      "return_difference": -0.017875297686422043,
+      "equity_difference": 0.013114673864848103,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.00667032349685801,
+          "ci95_low": -0.01174453801730658,
+          "ci95_high": -0.0011280203877758385,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.00667032349685801,
+          "ci95_low": -0.010529954492073494,
+          "ci95_high": -0.0026458538541577242,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.37769096196631285,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.002010810200833227,
+      "return_difference": -0.042041494887780084,
+      "equity_difference": 0.02442044377210212,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0020108102008332264,
+          "ci95_low": -0.004687000528316622,
+          "ci95_high": 0.0085728724210016,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0020108102008332264,
+          "ci95_low": -0.006367861886600989,
+          "ci95_high": 0.008902823155945275,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_text_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.37769096196631285,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0048283200560291124,
+      "return_difference": -0.027390047971850073,
+      "equity_difference": 0.019379518445824473,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.004828320056029116,
+          "ci95_low": -0.010134059838207312,
+          "ci95_high": 0.0010192934156147205,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.004828320056029116,
+          "ci95_low": -0.008880203188621106,
+          "ci95_high": -0.0006740682687814498,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3749898988871962,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0005686412614029149,
+      "return_difference": -0.025991821062059772,
+      "equity_difference": 0.024162141866748532,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0005686412614029185,
+          "ci95_low": -0.006323170645213378,
+          "ci95_high": 0.007521255070822508,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0005686412614029185,
+          "ci95_low": -0.008435749529812193,
+          "ci95_high": 0.00795220206220706,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_metadata_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3749898988871962,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.00671293659674899,
+      "return_difference": -0.012147072743851739,
+      "equity_difference": 0.01642547944606687,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.006712936596748991,
+          "ci95_low": -0.011994709803860455,
+          "ci95_high": -0.0005158480387696026,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.006712936596748991,
+          "ci95_low": -0.01110974644483448,
+          "ci95_high": -0.00197808218277263,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36947490847902337,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.0025667918510660047,
+      "return_difference": -0.029266809724373788,
+      "equity_difference": 0.03488121974650349,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.002566791851066005,
+          "ci95_low": -0.003913635709485386,
+          "ci95_high": 0.008908484454048958,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.002566791851066005,
+          "ci95_low": -0.005475629773504808,
+          "ci95_high": 0.009354480393923737,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_financial_text_control_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.36947490847902337,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.005564009525847409,
+      "return_difference": -0.017072757887607093,
+      "equity_difference": 0.021640594464843566,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.005564009525847411,
+          "ci95_low": -0.011124446454813794,
+          "ci95_high": 0.0010968902925525999,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.005564009525847411,
+          "ci95_low": -0.010202961082663713,
+          "ci95_high": -0.0007287139334257347,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.38362893222854516,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.002348396550709505,
+      "return_difference": -0.03292119135084115,
+      "equity_difference": 0.031436948295063494,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.0023483965507095014,
+          "ci95_low": -0.003968986087210861,
+          "ci95_high": 0.00829430852071007,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0023483965507095014,
+          "ci95_low": -0.006047864030248643,
+          "ci95_high": 0.00906161133183027,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_all_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.38362893222854516,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.0034905758936638956,
+      "return_difference": -0.01650055842439735,
+      "equity_difference": 0.03232246062427796,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.0034905758936639034,
+          "ci95_low": -0.00945765422635453,
+          "ci95_high": 0.0033473832861905025,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0034905758936639034,
+          "ci95_low": -0.008634500394661241,
+          "ci95_high": 0.001563119203158745,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3730396372001126,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "fixed_validation",
+      "risk_error_difference": 0.00015839585594228794,
+      "return_difference": -0.02421425766878471,
+      "equity_difference": 0.02367755941973787,
+      "intervals": {
+        "20": {
+          "mean_difference": 0.00015839585594228683,
+          "ci95_low": -0.006870531547386183,
+          "ci95_high": 0.006598795934078113,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.00015839585594228683,
+          "ci95_low": -0.0087403916318571,
+          "ci95_high": 0.007356408000709087,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "basket": "Transfer technology pair",
+      "model": "LSTM_filing_age_calibrated",
+      "cost_bps": 10,
+      "cash_annual": 0,
+      "fixed_validation_exposure": 0.3730396372001126,
+      "start": "2024-01-03",
+      "end": "2025-12-31",
+      "benchmark": "historical",
+      "risk_error_difference": -0.007433157224346544,
+      "return_difference": -0.010952693605012165,
+      "equity_difference": 0.013994511615145033,
+      "intervals": {
+        "20": {
+          "mean_difference": -0.007433157224346546,
+          "ci95_low": -0.012992637401874648,
+          "ci95_high": -0.0011873838164416421,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.007433157224346546,
+          "ci95_low": -0.011780948945850083,
+          "ci95_high": -0.002415660066649962,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    }
+  ],
+  "strategy_records": 1824,
+  "calibration_source": "Frozen parent80-company validation calibration; new-basket earlier forecasts/prices set fixed equity, no held-label refit",
+  "market_outcomes_2026_accessed": false
+}

@@ -1,0 +1,101 @@
+{
+  "registered_utc": "2026-11-30T03:28:56.281424+00:00",
+  "source_sha256": "10843d504bbf66c0f96e5b21418001ab50f40bf7d9fbcc85c559786fc44c727e",
+  "dataset_manifest_sha256": "29e9621a238e25a7d5688606b2909c279600bf91ee3c5f1d6027848dd28f4b93",
+  "forecast_plan_sha256": "754aafeda3d4c127a86e5a5acaab73b1db7d59eced19587045e944dc20aed9d2",
+  "selection": "Held-role companies with>=400 common512-context origins in each2022-23validation/2024-25evaluation partition; one per nonfinancial sector or all2eligibletechnology companies, fixed issuer SHA rank; no text-availability/forecast-outcome ranking. Basket coverage conditioning remains a limitation.",
+  "baskets": {
+    "Transfer nonfinancial sectors": {
+      "SYK": 0.1,
+      "SLB": 0.1,
+      "WY": 0.1,
+      "IP": 0.1,
+      "RL": 0.1,
+      "CDW": 0.1,
+      "TGT": 0.1,
+      "SO": 0.1,
+      "NOC": 0.1,
+      "TTD": 0.1
+    },
+    "Transfer technology pair": {
+      "CDW": 0.5,
+      "ANET": 0.5
+    }
+  },
+  "models": [
+    "Persistence",
+    "Ridge_market",
+    "Ridge_financial_control",
+    "Ridge_financial",
+    "Ridge_text_control",
+    "Ridge_text",
+    "Ridge_metadata",
+    "Ridge_financial_text_control",
+    "Ridge_all",
+    "Ridge_filing_age",
+    "LSTM_market",
+    "LSTM_financial_control",
+    "LSTM_financial",
+    "LSTM_text_control",
+    "LSTM_text",
+    "LSTM_metadata",
+    "LSTM_financial_text_control",
+    "LSTM_all",
+    "LSTM_filing_age",
+    "Persistence_calibrated",
+    "Ridge_market_calibrated",
+    "Ridge_financial_control_calibrated",
+    "Ridge_financial_calibrated",
+    "Ridge_text_control_calibrated",
+    "Ridge_text_calibrated",
+    "Ridge_metadata_calibrated",
+    "Ridge_financial_text_control_calibrated",
+    "Ridge_all_calibrated",
+    "Ridge_filing_age_calibrated",
+    "LSTM_market_calibrated",
+    "LSTM_financial_control_calibrated",
+    "LSTM_financial_calibrated",
+    "LSTM_text_control_calibrated",
+    "LSTM_text_calibrated",
+    "LSTM_metadata_calibrated",
+    "LSTM_financial_text_control_calibrated",
+    "LSTM_all_calibrated",
+    "LSTM_filing_age_calibrated"
+  ],
+  "cost_bps": [
+    0,
+    10,
+    25
+  ],
+  "cash_annual": [
+    0,
+    0.04
+  ],
+  "target": 0.1,
+  "rebalance_days": 20,
+  "correlation_history": 60,
+  "execution": "After-close origin signal, execute next close, earn following returns; unchanged temporal/portfolio engine. No terminal forced sale.",
+  "fixed_control": "For each model/basket mean scheduled validation equity; never fit forecasts or calibration to held labels. Does not match realized evaluation exposure.",
+  "primary": {
+    "cost_bps": 10,
+    "cash_annual": 0,
+    "metric": "20-session rolling net risk-target absolute error"
+  },
+  "required_metrics": [
+    "risk_target_mae",
+    "total_return",
+    "annualized_return",
+    "realized_volatility",
+    "max_drawdown",
+    "mean_equity_fraction",
+    "turnover",
+    "cost_initial_capital"
+  ],
+  "uncertainty": "Primary dynamic-minus-fixed/historical risk-error differences, whole-date blocks20/60; conditional, not multiplicity-adjusted.",
+  "scope": "Exploratory application in inspected calendar periods; baskets frozen before new-company multimodal transfer scores; parent forecasting procedures unchanged. Not a fresh holdout, alpha claim or historical-index strategy.",
+  "engine_hashes": {
+    "temporal": "8d715a4261bb819e385d465d12a780a0769e62fa8f1ce4f69d5007df7ab0b508",
+    "portfolio": "10d80a5dade9f46538bcd95e2cf0acc0906582354a5a7d0c46d25ddff2268435"
+  },
+  "market_outcomes_2026_accessed": false
+}
