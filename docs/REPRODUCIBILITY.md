@@ -171,6 +171,8 @@ The completed run also cached market/financial controls with `predict_transfer_c
 
 The new quality gate inspects all potentially active 2022+ text and flagged older sections. Older unflagged sections can supply stale age/length metadata but cannot supply valid 550-day text content in 2022+. GE's current-business history is insufficient for the common window, so it remains in the raw selection record without replacement. See [transfer report](../results/MULTIMODAL_TRANSFER_20_V1.md) and [source continuity policy](ENTITY_CONTINUITY.md).
 
+After both completed cohorts exist, `python scripts/analyze_company_date_sensitivity.py` computes the [post-result company/date sensitivity](../results/COMPANY_DATE_SENSITIVITY_V1.md). It refuses to overwrite completed output, requires balanced identical calendars and preserves the model/prediction hashes. Its 10,000 bootstrap draws share dates across cohorts and perturb company weights within cohorts; they do not refit models or establish representative-population inference.
+
 ## Application and historical presentation materials
 
 ```bash

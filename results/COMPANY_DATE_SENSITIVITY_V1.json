@@ -1,0 +1,67 @@
+{
+  "completed_utc": "2026-11-30T04:06:49.309580+00:00",
+  "source_sha256": "5010299508997f2be21780bffb1d5b12c5f665b5af513e66d4d5f703c9cf1a7e",
+  "implementation_sha256": "3b845e2b46e22a333451ca3360fc225034640c3abef1fdba8988d453cbce6cf2",
+  "input_sha256": {
+    "results/financial/multimodal-age-v1/predictions.csv": "a12423bed2e3e1389ecdfc039aaefd97a12b3a11f0fe47b20ae0bb4628c2f5d6",
+    "results/financial/transfer-20-v1/predictions.csv": "2bda64551e36c860c70e38484e68de4824c64fee57527785d4b1630be065d73d"
+  },
+  "checks": {
+    "dates": 481,
+    "companies": {
+      "original19": 19,
+      "additional19": 19
+    },
+    "balanced": true,
+    "same_calendar": true,
+    "replicates": 10000,
+    "seed": 7
+  },
+  "tickers": {
+    "original19": [
+      "ABNB",
+      "AEE",
+      "AWK",
+      "BG",
+      "CAG",
+      "CSGP",
+      "DDOG",
+      "EPAM",
+      "FIX",
+      "LH",
+      "META",
+      "OXY",
+      "PKG",
+      "PODD",
+      "SMCI",
+      "TXT",
+      "UDR",
+      "VRSK",
+      "YUM"
+    ],
+    "additional19": [
+      "ANET",
+      "CDW",
+      "CVS",
+      "EFX",
+      "IP",
+      "KMB",
+      "LEN",
+      "LIN",
+      "NI",
+      "NOC",
+      "RL",
+      "RVTY",
+      "SBAC",
+      "SLB",
+      "SO",
+      "SYK",
+      "TGT",
+      "TTD",
+      "WY"
+    ]
+  },
+  "scope": "Post-result fixed-model sensitivity. Same circular date draw shared across all firms and both cohorts; company draws fixed through time and independent within cohorts. Equal-company within cohort, equal-cohort pooled weighting. Nonrandom reference-cohort selection and prior adaptive development prevent representative-population or confirmatory claims. No refit or 2026 data.",
+  "family_intervals": "97.5% marginal percentile intervals for the two pooled financial-minus-age backbone contrasts provide a Bonferroni-style two-comparison diagnostic. This does not adjust the full exploratory study or make it preregistered.",
+  "market_outcomes_2026_accessed": false
+}

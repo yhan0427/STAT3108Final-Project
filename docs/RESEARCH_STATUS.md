@@ -14,6 +14,10 @@ The additional 20-issuer roster was fixed by sector/hash before its multimodal s
 
 The two multimodal evaluation cohorts comprise 38 distinct companies, but earlier full-market/full-financial studies also inspected these firms and dates. Do not call this a wholly untouched company or temporal holdout. The 2026 market sample remains sealed.
 
+## Company/date sensitivity completed
+
+Post-result company/date resampling uses the two balanced 481-date ×19-company panels without fitting. Date draws remain shared across cohorts; companies are resampled within each cohort with weights fixed through time. Each individual-cohort Ridge financial-minus-age interval crosses zero under this sensitivity. Pooled calibrated Ridge ΔQLIKE is −0.004232, with a company/60-date95% interval [−0.008716,−0.000671]; the limited two-comparison97.5% interval [−0.009733,−0.000119] is close to zero. LSTM's corresponding company/date interval crosses zero, as do embedding increments. These are conditional empirical composition diagnostics, not representative-company inference or new confirmation. See [full report](../results/COMPANY_DATE_SENSITIVITY_V1.md), including both block lengths and all cohorts.
+
 ## Question
 
 Does better marginal volatility forecasting improve portfolio risk decisions beyond simply reducing stock exposure? Generalization across periods and companies, uncertainty and reproducibility are the research priorities. Portfolio Risk Lab supplies the decision application. We do not require a positive model effect.

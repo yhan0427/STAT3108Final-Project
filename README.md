@@ -44,6 +44,8 @@ The [recent Transformer comparison on the same 19 companies](results/MATCHED_TIM
 
 The [prediction-only company transfer](results/MULTIMODAL_TRANSFER_20_V1.md) adds 20 selected firms, of which 19 meet the guarded history rule. It reuses every parameter, preprocessing transform, PCA and calibration factor without fitting. Together the two multimodal cohorts evaluate 38 distinct firms. Ridge's financial increment over filing age persists under this recipe; language increments remain uncertain, and forecast gains still do not establish dynamic allocation value. The transfer application retains 1,824 additional strategy outcomes. These companies and years were also inspected in earlier market/financial studies, so this is not a wholly untouched holdout.
 
+The [company/date weighting sensitivity](results/COMPANY_DATE_SENSITIVITY_V1.md) qualifies generalization: individual-cohort Ridge financial-minus-age intervals cross zero when company composition also varies. Pooling the 38 firms retains a small Ridge gain under this empirical sensitivity; the corresponding LSTM contrast and text increments remain uncertain. This post-result resampling does not refit models or turn a selected reference cohort into a representative company sample.
+
 The [current research poster](output/pdf/portfolio_risk_lab_research_poster.pdf) summarizes the information and decision findings, actual cohort counts and remaining limits. Earlier poster files remain historical exploratory drafts.
 
 ## Timing and validation
