@@ -2,6 +2,10 @@
 
 Updated 2026-11-29. Current evidence is summarized in README.md. Dated stage notes below preserve the development history; their next-step statements are not all current.
 
+## Long-term direction added 2026-11-30
+
+The user wants to ultimately connect earnings prediction or earnings uncertainty with stock-volatility forecasting and the Portfolio Risk Lab application. See the [earnings and volatility roadmap](EARNINGS_VOLATILITY_ROADMAP.md). This is a planned extension, not an implemented earnings model or verified analyst-expectation dataset. Complete the current volatility study and preserve its sealed holdout before developing the new question.
+
 ## Current next stage
 
 Structured SEC coverage is complete on491 retained firms. The earlier81-held-company financial experiment remains preserved. A conservative entity-spell sensitivity now evaluates80 held companies: calibrated LSTM QLIKE0.294007(market),0.260836(filing age),0.285014(combined metadata),0.256343(financial). Financial beats combined metadata in the paired date intervals, but its increment over the simpler age control crosses zero. Do not select only the favorable comparator. See [entity sensitivity](../results/FINANCIAL_ENTITY_V1.md).

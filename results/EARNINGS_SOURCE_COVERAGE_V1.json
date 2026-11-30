@@ -1,0 +1,29 @@
+{
+  "created_utc": "2026-11-30T06:03:40.252413+00:00",
+  "source_sha256": "d4996958e851be78e16fd0968403f182aabeaaa0f253eebe5e1e0649d29b67b0",
+  "roster_sha256": "ad1c87d5a099dd2647aabb5d29a5c13f7853eff2cb97cd927007ff5b6cd5ba82",
+  "firms": 38,
+  "sources_available": 38,
+  "tags": {
+    "net_income": [
+      "NetIncomeLoss",
+      "USD"
+    ],
+    "diluted_eps": [
+      "EarningsPerShareDiluted",
+      "USD/shares"
+    ]
+  },
+  "summary": {
+    "net_income": {
+      "firms_with_any_candidate": 38,
+      "median_unique_periods": 38.0
+    },
+    "diluted_eps": {
+      "firms_with_any_candidate": 37,
+      "median_unique_periods": 38.0
+    }
+  },
+  "cutoff_filed_and_period_end": "2025-12-31",
+  "scope": "Candidate as-filed 70\u2013105 day facts in original SEC caches, not validated quarterly labels. Multiple filings and restatements are counted; unique start/end pairs need not be independent fiscal quarters. No entity-spell adjustment, Q4 derivation, announcement-time inference, estimate data or modeling. No 2026 market data."
+}
