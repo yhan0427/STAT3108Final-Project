@@ -24,11 +24,13 @@ This is a reconstructed **fixed reference-date cohort**, not historical S&P 500 
 
 ## Read the research
 
+Start with the [methods and code guide](docs/METHODS_AND_CODE.md) for target timing, preprocessing, information controls and the allocation rule.
+
 1. [Cohort definition](docs/FULL_COHORT.md) and [actual coverage](results/FULL_COHORT_COVERAGE_V2.md).
 2. [Full-cohort forecast results](results/FULL_TRAINING_V1.md), with [period diagnostics](results/FULL_TRAINING_PERIODS_V1.csv) and [company comparisons](results/FULL_TRAINING_COMPANY_RATIOS_V1.csv).
 3. [Full-cohort portfolio results](results/FULL_PORTFOLIO_V1.md), [tradeoff figure](results/FULL_PORTFOLIO_V1.png) and [complete metric grid](results/FULL_PORTFOLIO_V1.csv).
 4. [Decision protocol](docs/PORTFOLIO_PROTOCOL.md), [method-transfer definitions](docs/ALIGNED_METHOD_TRANSFER.md) and [sealed-holdout policy](docs/HOLDOUT_POLICY.md).
-5. [Next financial/text stage](docs/MULTIMODAL_NEXT_STAGE.md) and [financial coverage audit](results/FINANCIAL_COVERAGE_V1.md). The structured coverage audit is complete; [joint availability and matching diagnostics](results/FINANCIAL_MATCHING_V1.md) define the next design decision. The [ten-company filing metadata pilot](results/FILING_MANIFEST_PILOT_V1.md) is complete; the [multimodal pipeline pilot](results/MULTIMODAL_PIPELINE_PILOT_V1.md) documents original-report checks, extraction failures and 19 completed frozen FinBERT embeddings. No text predictive improvement is established.
+5. [Next financial/text stage](docs/MULTIMODAL_NEXT_STAGE.md) and [financial coverage audit](results/FINANCIAL_COVERAGE_V1.md). The structured coverage audit is complete; [joint availability and matching diagnostics](results/FINANCIAL_MATCHING_V1.md) document the design that preceded the completed matched experiments. The [ten-company filing metadata pilot](results/FILING_MANIFEST_PILOT_V1.md) is complete; the [multimodal pipeline pilot](results/MULTIMODAL_PIPELINE_PILOT_V1.md) documents original-report checks, extraction failures and 19 completed frozen FinBERT embeddings. No text predictive improvement is established.
 
 Completed smaller studies remain available through the [experiment index and reproduction guide](docs/REPRODUCIBILITY.md). They preserve earlier findings and specifications; they are not additional independent confirmations of the current study.
 
@@ -78,7 +80,7 @@ The Research Agent is optional. Configure a local OpenAI API key in its settings
 
 Prices come from [Yahoo Finance via yfinance](https://github.com/ranaroussi/yfinance); structured financials come from [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). Local manifests record resolved identities, retrieval metadata, source hashes and exclusions. Raw vendor data, model weights, per-stock predictions and credentials are excluded from Git. Source rights and pretrained-model licenses are separate from this repository's code license.
 
-Financial information becomes usable strictly after its filing calendar date. Later disclosures must not flow backward; stale content and unsupported tags remain missing. Current SEC Company Facts is not a complete immutable point-in-time archive. Entity continuity, accounting definitions and extraction quality need additional review before full multimodal fitting.
+Financial information becomes usable strictly after its filing calendar date. Later disclosures must not flow backward; stale content and unsupported tags remain missing. Current SEC Company Facts is not a complete immutable point-in-time archive. The completed matched multimodal study applies documented identity guards and sampled extraction review; exhaustive historical identity and filing certification remain limitations.
 
 There are separate core and foundation-model environments, pinned in `requirements-lock.txt` and `requirements-foundation-lock.txt`. Existing run directories are preserved; substantive revisions require new versioned runs. AI coding assistance is disclosed; the author is responsible for understanding, verifying and explaining the implementation and findings.
 
@@ -89,8 +91,8 @@ scripts/         Versioned study runners, audits and report generators
 tests/           Timing, leakage, accounting and numerical invariants
 docs/            Methods, protocols and reproduction guide
 results/         Shareable aggregate evidence and audits
-poster/          Poster source; exported PDFs are historical drafts
-output/pdf/      Earlier poster exports, not the current final findings
+poster/          Current academic poster source and earlier draft source
+output/pdf/      Current research poster and retained historical drafts
 ```
 
 Local ignored artifacts live under `data/raw/`, `data/processed/`, `data/models/` and the run-specific result directories. Only load trusted local pickle/joblib files. The demo is a historical research tool; no live feed, trading reliability or investment-performance benefit has been established.

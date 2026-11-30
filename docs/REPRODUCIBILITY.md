@@ -194,3 +194,11 @@ The [portfolio poster](../output/pdf/portfolio_risk_lab_poster.pdf) and [earlier
 ## Evaluation boundaries
 
 2024–2025 results are inspected development evidence. Several protocols reuse dates or companies and are not independent replications. Date-block intervals are conditional diagnostics. The [2026 holdout](HOLDOUT_POLICY.md) remains sealed until a final frozen protocol and explicit authorization. Do not run new temporal acquisition or scoring as a reproduction shortcut.
+
+The [methods and code guide](METHODS_AND_CODE.md) explains the implementation and the scope of its conclusions. With the completed trusted local artifacts, run the offline readiness inventory:
+
+```bash
+python scripts/audit_final_validation_readiness.py
+```
+
+It checks 40 frozen artifact hashes and reconstructs 144 registered validation-exposure constants using only pre-2026 prices and predictions, with target labels discarded. The [saved inventory](../results/FINAL_VALIDATION_READINESS_V1.json) records the remaining protocol decisions. It neither acquires sealed data nor registers a final test. A fresh checkout without local fitted artifacts cannot run this inventory.

@@ -35,7 +35,7 @@ Does better marginal volatility forecasting improve portfolio risk decisions bey
 | Full-scale market observations | Achieved: 500 reference-cohort candidates, 491 usable histories / 1,428,780 rows; not 500 usable firms or full-scale financial/text fusion |
 | 2026 temporal holdout | SEALED; no acquisition/scoring in this stage; reserved for the final frozen protocol |
 
-The interactive portfolio replay uses labeled preliminary V2/V1 evidence. The About tab now displays the completed full-cohort research summary; it does not change the replay or assistant evidence.
+With completed local artifacts, the interactive replay defaults to the original 19-company matched study and its 17-model menu, including a retrospective Timestral comparator. Preliminary 30-stock windows remain separately selectable. Additional-company transfer results are summarized separately in About. See [methods and code guide](METHODS_AND_CODE.md).
 
 ## One modern-model candidate, not a model sweep
 
