@@ -1,4 +1,4 @@
-"""Build the current Portfolio Risk Lab poster from completed application results."""
+"""Build the historical preliminary Portfolio Risk Lab poster from V2 application results."""
 from pathlib import Path
 import pandas as pd
 from reportlab.pdfgen import canvas

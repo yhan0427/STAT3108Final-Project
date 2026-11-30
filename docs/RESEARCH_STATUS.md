@@ -1,12 +1,18 @@
 # Research status and next decision
 
-Updated 2026-11-18. Current evidence is summarized in README.md. Dated stage notes below preserve the development history; their next-step statements are not all current.
+Updated 2026-11-29. Current evidence is summarized in README.md. Dated stage notes below preserve the development history; their next-step statements are not all current.
 
 ## Current next stage
 
 Structured SEC coverage is complete on491 retained firms. The earlier81-held-company financial experiment remains preserved. A conservative entity-spell sensitivity now evaluates80 held companies: calibrated LSTM QLIKE0.294007(market),0.260836(filing age),0.285014(combined metadata),0.256343(financial). Financial beats combined metadata in the paired date intervals, but its increment over the simpler age control crosses zero. Do not select only the favorable comparator. See [entity sensitivity](../results/FINANCIAL_ENTITY_V1.md).
 
 The fixed100-issuer text cohort is collected and quality-screened:1,206 originals,1,059 candidate sections,44 exclusions. FinBERT vectors and training-document-only PCA are complete. All202 tensors match the original2020 FinBERT checkpoint. The matched eight-group Ridge/LSTM comparison is complete on80 fitting and19 held companies. Ridge financial values improve over simple-age and combined-metadata controls in this cohort; LSTM financial-content gains do not persist against simple age. FinBERT increments are uncertain for Ridge and worsen the financial LSTM. The registered1,632-outcome portfolio grid does not establish reliable dynamic superiority over fixed equity. Forecast,seed,company/year and decision reports are complete. See [text pipeline](../results/TEXT_PIPELINE_100_V1.md).2026 market outcomes remain sealed.
+
+## Frozen company transfer completed
+
+The additional 20-issuer roster was fixed by sector/hash before its multimodal scores. Nineteen provide common guarded contexts: 9,139 evaluation origins, with text on 78.95% of origins. All weights, scalers, the original 475-document PCA and calibration factors were reused without fitting. The 38 forecast procedures and 1,824 decision outcomes reconcile with saved predictions. Ridge financial-minus-age remains below zero in both date-block intervals; LSTM financial-minus-age is above zero in this cohort. Embedding increments remain uncertain. See [transfer results](../results/MULTIMODAL_TRANSFER_20_V1.md).
+
+The two multimodal evaluation cohorts comprise 38 distinct companies, but earlier full-market/full-financial studies also inspected these firms and dates. Do not call this a wholly untouched company or temporal holdout. The 2026 market sample remains sealed.
 
 ## Question
 

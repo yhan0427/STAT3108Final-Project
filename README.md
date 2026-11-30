@@ -40,6 +40,10 @@ The [matched multimodal experiment](results/MULTIMODAL_100_V1.md) compares the f
 
 The [recent Transformer comparison on the same 19 companies](results/MATCHED_TIMESTRAL_V1.md) recalibrates frozen Timestral forecasts on the matched non-held validation set. Its calibrated QLIKE is 0.3199; differences from market-only Ridge/LSTM remain uncertain in both date-block intervals. This is a different-information-set retrospective comparator, not locally trained Transformer fusion. Its unresolved pretraining cutoff also prevents assuming a sealed local2026 sample is unseen by the pretrained model.
 
+The [prediction-only company transfer](results/MULTIMODAL_TRANSFER_20_V1.md) adds 20 selected firms, of which 19 meet the guarded history rule. It reuses every parameter, preprocessing transform, PCA and calibration factor without fitting. Together the two multimodal cohorts evaluate 38 distinct firms. Ridge's financial increment over filing age persists under this recipe; language increments remain uncertain, and forecast gains still do not establish dynamic allocation value. The transfer application retains 1,824 additional strategy outcomes. These companies and years were also inspected in earlier market/financial studies, so this is not a wholly untouched holdout.
+
+The [current research poster](output/pdf/portfolio_risk_lab_research_poster.pdf) summarizes the information and decision findings, actual cohort counts and remaining limits. Earlier poster files remain historical exploratory drafts.
+
 ## Timing and validation
 
 The current execution-aligned forecast is issued after close t, trades at close t+1, and targets the annualized population standard deviation of daily log returns **t+2 through t+21**. The original forecasting pilot instead used t+1 through t+20; compare results only within their declared protocol.

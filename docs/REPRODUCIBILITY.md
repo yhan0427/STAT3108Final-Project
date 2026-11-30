@@ -1,6 +1,6 @@
 # Reproduction guide and experiment index
 
-Updated 2026-11-18. Run commands from the repository root. Completed artifacts and manifests specify the historical code/data contracts; current source plus a fresh vendor download may not reproduce a byte-identical historical snapshot. Inspect each runner's fixed output directory before execution. Do not overwrite existing experiments or use a new run name to disguise repeated inspection of an evaluation set.
+Updated 2026-11-29. Run commands from the repository root. Completed artifacts and manifests specify the historical code/data contracts; current source plus a fresh vendor download may not reproduce a byte-identical historical snapshot. Inspect each runner's fixed output directory before execution. Do not overwrite existing experiments or use a new run name to disguise repeated inspection of an evaluation set.
 
 ## Core environment and acquisition
 
@@ -145,6 +145,32 @@ python scripts/report_matched_timestral.py
 
 The extension reuses hash-verified raw full-market Timestral forecasts for matching origins,recomputes missing held validation predictions with the pinned foundation worker,and recalibrates only on matched non-held validation companies. It does not reuse the broader population's scale or retrain the Transformer. See [matched results](../results/MATCHED_TIMESTRAL_V1.md). The policy was registered after earlier results were inspected,so it remains exploratory. Timestral's unresolved pretraining cutoff affects eligibility for any claimed fresh2026 confirmation.
 
+## Prediction-only transfer to additional companies
+
+The selection and models are locked in `config/multimodal-transfer-20-v1.json`. These commands preserve the frozen parent estimators and do not refit PCA, clipping/scaling or calibration:
+
+```bash
+python scripts/prepare_multimodal_transfer.py
+python scripts/build_transfer_financials.py
+python scripts/check_frozen_transfer.py
+python scripts/predict_transfer_controls.py
+python scripts/collect_transfer_text.py
+python scripts/prepare_transfer_quality.py
+# Inspect the declared sample and record hash-bound decisions in the local ledger.
+python scripts/finalize_transfer_quality.py
+.venv-foundation/bin/python scripts/encode_transfer_text.py
+python scripts/build_multimodal_transfer.py
+python scripts/evaluate_multimodal_transfer.py --register-only
+python scripts/prepare_transfer_portfolio.py
+python scripts/evaluate_multimodal_transfer.py
+python scripts/evaluate_transfer_portfolio.py
+python scripts/report_multimodal_transfer.py
+```
+
+The completed run also cached market/financial controls with `predict_transfer_controls.py` before full text scoring; the final runner verifies that those predictions match. That cache requires the frozen-transfer reconstruction check recorded in `FROZEN_TRANSFER_CHECKS_V1.json`. The check compares 200 existing cases across 36 procedures, not new outcomes. Raw filings, embeddings, per-stock predictions and review excerpts remain local.
+
+The new quality gate inspects all potentially active 2022+ text and flagged older sections. Older unflagged sections can supply stale age/length metadata but cannot supply valid 550-day text content in 2022+. GE's current-business history is insufficient for the common window, so it remains in the raw selection record without replacement. See [transfer report](../results/MULTIMODAL_TRANSFER_20_V1.md) and [source continuity policy](ENTITY_CONTINUITY.md).
+
 ## Application and historical presentation materials
 
 ```bash
@@ -153,6 +179,15 @@ python scripts/update_demo_research.py
 ```
 
 The generator updates About research summaries. The application independently loads the optional completed matched-study forecasts and audit; without them it retains preliminary V2 access. Its matched preset metrics reconcile exactly with the registered application grid. Optional AI access requires a separately configured API key; mock contract tests do not verify live answer quality.
+
+The [current research poster](../output/pdf/portfolio_risk_lab_research_poster.pdf) uses completed cross-company and decision artifacts. Build it after `report_multimodal_transfer.py`:
+
+```bash
+python -m pip install -e '.[poster]'
+python poster/build_research_poster.py
+```
+
+It embeds Arial on macOS or Liberation Sans on Linux; `PORTFOLIO_POSTER_FONT_DIR` can supply Liberation Sans. Render with Poppler and inspect the page before distributing. The saved PNG is a verified preview. The actual 36-by-24-inch PDF is the print artifact.
 
 The [portfolio poster](../output/pdf/portfolio_risk_lab_poster.pdf) and [earlier forecasting poster](../output/pdf/equity_volatility_research_poster.pdf) are historical exploratory drafts. They do not summarize the latest full-cohort findings. UI validation records in `results/COPILOT_VALIDATION.json` and `results/WORKSPACE_TABS_VALIDATION.json` are historical software checks, not current research metrics or live AI evaluation.
 

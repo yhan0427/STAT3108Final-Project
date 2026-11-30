@@ -44,6 +44,17 @@ if multi_scores_path.exists():
         modern=pd.read_csv(modern_path).set_index('model')
         modern_note=f'<h3>A recent Transformer on the same origins</h3><p>The frozen Timestral 5M comparator has calibrated QLIKE {modern.loc["Timestral5M_calibrated","qlike"]:.3f} on these same 19 companies. Its differences from market-only Ridge and LSTM remain uncertain in both date-block interval lengths. It receives 512 trailing volatility values, so this is not an architecture-only comparison. The simulator labels it retrospective transfer: its 2026 release and unresolved pretraining cutoff prevent a historical-trading claim or assuming a sealed local 2026 sample was unseen by the pretrained model.</p>'
         multi_block=multi_block.replace('</section>',modern_note+'</section>')
+    transfer_path=ROOT/'results/MULTIMODAL_TRANSFER_AUDIT_20_V1.json'
+    if transfer_path.exists():
+        transfer=json.loads(transfer_path.read_text())
+        transfer_rows=''
+        for backbone,first,second in [('Ridge','financial','filing_age'),('LSTM','financial','filing_age'),('Ridge','all','financial_text_control'),('LSTM','all','financial_text_control')]:
+            key=f'{backbone}_{first}_calibrated-minus-{backbone}_{second}_calibrated'
+            interval=transfer['paired_intervals'][key]['60']
+            label='Financial values vs age' if first=='financial' else 'Embedding increment given financials'
+            transfer_rows+=f'<tr><td>{backbone} · {label}</td><td>{interval["mean_difference"]:+.4f}</td><td>[{interval["ci95_low"]:+.4f}, {interval["ci95_high"]:+.4f}]</td></tr>'
+        note=f'<h3>Transfer to additional companies without refitting</h3><p>A second fixed selection contributes 19 eligible companies, bringing the two multimodal evaluation cohorts to 38 distinct firms. Model weights, preprocessing, PCA and calibration stay frozen. Text is available for 78.95% of new evaluation origins; companies with missing text stay in the sample.</p><div class="scroll"><table><thead><tr><th>Additional-cohort contrast</th><th>Mean QLIKE difference</th><th>60-session 95% interval</th></tr></thead><tbody>{transfer_rows}</tbody></table></div><p>Ridge financial gains over the age control persist under this recipe. LSTM financial inputs do not show the same advantage; embedding increments remain uncertain. The separate transfer application retains 1,824 outcomes and does not establish reliable dynamic superiority over fixed equity.</p><p class="hint">Negative differences favor added content. These firms and dates were previously inspected in broader market/financial studies; this is not a wholly untouched holdout. The interactive matched-study selection above still uses its original 19-company cohort; these transfer results are a separate research evaluation.</p>'
+        multi_block=multi_block.replace('</section>',note+'</section>')
     if '<section class="glass researchSnapshot" id="multimodalResearch">' in html:
         start=html.index('<section class="glass researchSnapshot" id="multimodalResearch">');end=html.index('</section>',start)+len('</section>');html=html[:start]+multi_block+html[end:]
     else:
