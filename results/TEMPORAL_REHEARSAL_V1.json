@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-12-01T09:07:31.572200+00:00",
+  "source_sha256": "0fcbe833254b71579148672f300b84858108d0f69ae82e9be3b2c51e9510169d",
+  "cohorts": [
+    {
+      "cohort": "multimodal-100-v1",
+      "origins": 9139,
+      "companies": 19,
+      "panel_sha256": "315c9a3330768352f851e9047de46f4b7f0f08bd0b7db624d1404f64f6ed223c",
+      "saved_predictions_sha256": "a12423bed2e3e1389ecdfc039aaefd97a12b3a11f0fe47b20ae0bb4628c2f5d6"
+    },
+    {
+      "cohort": "multimodal-transfer-20-v1",
+      "origins": 9139,
+      "companies": 19,
+      "panel_sha256": "762a8e224a09f25b27955f29848c950f370e851db7de76701230d24271343166",
+      "saved_predictions_sha256": "2bda64551e36c860c70e38484e68de4824c64fee57527785d4b1630be065d73d"
+    }
+  ],
+  "max_prediction_absolute_difference": 0.0,
+  "per_model_errors": {
+    "multimodal-100-v1/Ridge_financial": 0.0,
+    "multimodal-100-v1/LSTM_financial": 0.0,
+    "multimodal-100-v1/Ridge_financial_calibrated": 0.0,
+    "multimodal-100-v1/LSTM_financial_calibrated": 0.0,
+    "multimodal-100-v1/Ridge_filing_age": 0.0,
+    "multimodal-100-v1/LSTM_filing_age": 0.0,
+    "multimodal-100-v1/Ridge_filing_age_calibrated": 0.0,
+    "multimodal-100-v1/LSTM_filing_age_calibrated": 0.0,
+    "multimodal-transfer-20-v1/Ridge_financial": 0.0,
+    "multimodal-transfer-20-v1/LSTM_financial": 0.0,
+    "multimodal-transfer-20-v1/Ridge_financial_calibrated": 0.0,
+    "multimodal-transfer-20-v1/LSTM_financial_calibrated": 0.0,
+    "multimodal-transfer-20-v1/Ridge_filing_age": 0.0,
+    "multimodal-transfer-20-v1/LSTM_filing_age": 0.0,
+    "multimodal-transfer-20-v1/Ridge_filing_age_calibrated": 0.0,
+    "multimodal-transfer-20-v1/LSTM_filing_age_calibrated": 0.0
+  },
+  "score_reconstruction": [
+    {
+      "first": "Ridge_financial_calibrated",
+      "second": "Ridge_filing_age_calibrated",
+      "mean": -0.004232193780975892,
+      "ci95": [
+        -0.006190164715843838,
+        -0.002137411662181597
+      ],
+      "cohort_means": [
+        -0.004528230310823636,
+        -0.003936157251128149
+      ],
+      "family97_5": [
+        -0.006465983722684378,
+        -0.0018672769888054676
+      ]
+    },
+    {
+      "first": "LSTM_financial_calibrated",
+      "second": "LSTM_filing_age_calibrated",
+      "mean": 0.006298124917558213,
+      "ci95": [
+        0.00219621092144156,
+        0.010299527581838205
+      ],
+      "cohort_means": [
+        0.005674723280199602,
+        0.006921526554916824
+      ],
+      "family97_5": [
+        0.0015667726207319837,
+        0.010954838944654597
+      ]
+    }
+  ],
+  "market_outcomes_2026_accessed": false,
+  "scope": "Historical fixed-model replay from cached engineered panels and document vectors; no acquisition, new filing parsing, PCA fitting, portfolio simulation or unseen confirmation. Already-inspected outcomes; not end-to-end 2026 readiness."
+}
