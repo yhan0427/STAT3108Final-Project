@@ -1,0 +1,502 @@
+{
+  "checked_utc": "2026-12-05T05:33:27.384364+00:00",
+  "source_sha256": "f560e7ed312241447acf65ee5794d6bf9654d0c2e8671d57e988d5b6b42b45bd",
+  "cohorts": {
+    "multimodal-100-v1": {
+      "rows_checked": 291119,
+      "companies": 100,
+      "source_snapshots": {
+        "ABBV": {
+          "snapshot_sha256": "0b0a400e9cda49f6d637ccced03b76bab7ce02e1d0aeee6c3315f60ec8348d98",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ABNB": {
+          "snapshot_sha256": "e79618d471718418eb77c9def033ee13dadbce71e6e98eb8a74380a184673fda",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ACN": {
+          "snapshot_sha256": "5e6baa6909618da5510e2ba75d6baaba3f5b0084be5240212aed22bc5d4d8cf0",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ADI": {
+          "snapshot_sha256": "5228370ddcea530f649e48387306e1d77bba8d81ad116d54231954a13c3102e0",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ADP": {
+          "snapshot_sha256": "47740cc82a7a31f4497a2793b27da17163b5b9754e6092483f1d9699f45e0eb6",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ADSK": {
+          "snapshot_sha256": "cd9794891d30731e024806870a6fd6ccbbf5048a27918790b6fd3d4af7fbec12",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "AEE": {
+          "snapshot_sha256": "36621a5da53b74be0d583de02088c42ec999aafefefb2a755b9c2fcc4386237d",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "AEP": {
+          "snapshot_sha256": "30f8b1cbcae27014ba6b1ffdad711182f8c87332970563eb888f7c3edd07ae78",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ALLE": {
+          "snapshot_sha256": "6433b80d5edf7ffa408b3ee3f808fb9d44a3d46ae406e7100c3db3d2bab16e66",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "APTV": {
+          "snapshot_sha256": "93578846dc6b09610ebb36bbe083085aa83de53dc10244c015419231bdbcfa21",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ARE": {
+          "snapshot_sha256": "fd0ad3c7902ea87cd2acc79df331be86072e2a2c8f901a88cf8f2fd695946002",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "AWK": {
+          "snapshot_sha256": "dd6a4fd1f50c6fe1af5dccfab3f47b4e4c821874b31543872b666140c82b57db",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BALL": {
+          "snapshot_sha256": "d107d8fec780114cb53ab248e3f4b759ade7042cc3a5e269d3dad15009e2ba9c",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BAX": {
+          "snapshot_sha256": "336317d7d12a02e415f79b0d22a48f38b12728ce5b6407abc1fd4ca596c53af3",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BBY": {
+          "snapshot_sha256": "98774b78952a723a1a224220768d180dae73ca813f3a1ead8ea4245ad2ac3906",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BF.B": {
+          "snapshot_sha256": "7e8cb5c1e1fd88a57771aa40cbedddca2fa8909ce70bebd790178d124d2d5a6f",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BG": {
+          "snapshot_sha256": "d62819fe74cc1dc1d11564a9c0545046a00b5d1b45be5ce78f28bfdf7d2fc051",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BR": {
+          "snapshot_sha256": "0d906752e8ff9e8d7fe03c77d8542c24c04f1c36969cfceab6dacdccb1f9d79c",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "BSX": {
+          "snapshot_sha256": "26101ddd5302ddb716b40e6b78d8f103bbfb2d6f21b10d4116c4e22c96390a08",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CAG": {
+          "snapshot_sha256": "396ca0ac891e9b7f195bf0999d4b1696ef1e64dadbb241144a18c6f37e6340d9",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CAH": {
+          "snapshot_sha256": "66604dc80f9fb8cc9a1301d96ff00d2faf236c12889fbb8dcc553ba5dd898a27",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CNC": {
+          "snapshot_sha256": "37ab41b4f389378bb804fe105328b4ac9e6c1b78929021a26fa3571d790c4650",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CRH": {
+          "snapshot_sha256": "5578cc1f701e79ebecb57c3b13a29017f5d40980dc6b4054af59552ef26b9706",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CSGP": {
+          "snapshot_sha256": "17e793b3ce502d35787189863f0f05f2459ba177df60b07e3f16932ac8893aac",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CSX": {
+          "snapshot_sha256": "824fed435c17af242f759bd79f6c2c885826adef54eb2c67499cd8aa77d6eb7d",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CTSH": {
+          "snapshot_sha256": "9c76bc49f4a8adae12bd658040eaac3bf698fe2a54c6d765bddeb38aea622a28",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DD": {
+          "snapshot_sha256": "ff4d1633920c9c6f67c83f521a271f2b0def171797d632b24f7770fa71915fe3",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DDOG": {
+          "snapshot_sha256": "ff613a14f0290b95750d16097bd2d5e7d73ab413ce7c4d969185f919a0d880a2",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DG": {
+          "snapshot_sha256": "7d42a4608df21a3c35701edacf103d7a509af3eddfce53bd1fb1d9421597206a",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DLR": {
+          "snapshot_sha256": "28f79e9429068f132d65b52634ac2fbb0fb30e47b7283bc31554438e752d3186",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DOV": {
+          "snapshot_sha256": "c7e827fc62a1e5ecc38a8a6c7ab0beeb69cec99688c3b7685fe7ae4592b72241",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DPZ": {
+          "snapshot_sha256": "424072b95021d4ae1bb8559b2200c07062533598d67996927873c3e981606b83",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "DTE": {
+          "snapshot_sha256": "f6906077fff7d44995c46c6d8e4aadfad587e235c8fed8024df544a99c7641eb",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "EIX": {
+          "snapshot_sha256": "717ddc7e1e749a69f007ddea5e592673042157a4f10cf672c59d441f92a6b391",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "EMR": {
+          "snapshot_sha256": "d4464beee0e335f2e0fc1580021ea05c72b2d03d10b21a7fef922caffc2803fb",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "EPAM": {
+          "snapshot_sha256": "46bcadc5a7398795ced6a5cd9ea81c21473efc4e63eb2a022a2789147fa840f4",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ES": {
+          "snapshot_sha256": "05cd0d02dac28d2d388ca18b5e782a665090cd9c3988e5ff402b90ff20b07eec",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ETR": {
+          "snapshot_sha256": "e5877b050fccd3ca8c542e465f522054624b8b16b18583fe35e7d0f59e9c3443",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "EXE": {
+          "snapshot_sha256": "bb1189a0ccd60fb918270e543f2252c4f6affa9ac27f30d49ac4d863498f4ee2",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "FCX": {
+          "snapshot_sha256": "160ca2c2da33a15a71aadda6b8eb1906d49b33181c2c9eea94a2068157dc1aae",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "FIX": {
+          "snapshot_sha256": "45381e4dd96609bc6a8fddf54ff8925d7b77adbffe2c5c028a2c6fb26f14fc0d",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "FOX": {
+          "snapshot_sha256": "57e0771e760ff04d2cdd14a25f7b6f8daa60d672d8350b53f2f9a5ac9a808495",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "FSLR": {
+          "snapshot_sha256": "2a564da3d20b68eefe9fad4ba4dfc34bda6ce3cbcf103089e4514d9b98a3e905",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "GILD": {
+          "snapshot_sha256": "352374f9b138be43d040e125ef9d168ae7e13dcd50f3a1438ccc8f2ad07092e2",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "GRMN": {
+          "snapshot_sha256": "6795bc9447431612eb7f4ce0b9ce0f2cefb07d67b55c336f584757868088f963",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "HCA": {
+          "snapshot_sha256": "2367d08a451da952b1b085a65853e49e164ccf34a1b124b4eb0dfa4551ba903e",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "HD": {
+          "snapshot_sha256": "728f98abffce195e18739da64fc4bd62c25a1c55546eea0ec9192ec0c3219263",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "HRL": {
+          "snapshot_sha256": "9c641a93f5510d2be40ca93faaa212e2b2846bce842fb4377376b8c2185cb8ee",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "HST": {
+          "snapshot_sha256": "689f75a6dfb88b67305129cf2e8e3409a87b979d5487e9ffc0b8495c08dfa1d2",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "HSY": {
+          "snapshot_sha256": "5f1dbe888a8a0f9af946339340f886b26459ae73cac1241422e4723163650dc3",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "HUM": {
+          "snapshot_sha256": "6693ee6fdf906428d84ac71a255d5cda4003b3ad7c1ec3ee0b1add8c111e3390",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "IBM": {
+          "snapshot_sha256": "8f10d2225f18b0290baff7f9a0a41bbd8737fc137f2a8c8be37b4824de9c003f",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "IDXX": {
+          "snapshot_sha256": "2107a6107550ed88f5ad4c214cdb42cb3fe10c7ac68e64164e1e250079b024bc",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "INVH": {
+          "snapshot_sha256": "15fc7a820f772b6a11ef5f48b6e13fcecba160cb4a74a73e7fa4e17a1aaf1f06",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ITW": {
+          "snapshot_sha256": "87085f2d42f82b1403d4ef019f3a7c06f352cee5a37055b351cec9039ec31c8a",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "JBL": {
+          "snapshot_sha256": "e8f3b38c3d55cd547e2ca52c1b583ea51db59d3dc639cda2c611966ce985d665",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "KEYS": {
+          "snapshot_sha256": "27c6a0fa45562337ff1bd9d29d4dadc66b35b0026b72140d26ccd4641a12d90a",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "KHC": {
+          "snapshot_sha256": "86eab35705384a5e75a2cfd75146bbf90c9c67ac4be5ad84d389e7513949019e",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "LH": {
+          "snapshot_sha256": "b8b9b76eac3aaf5265f273f56c0193d3816153f826b91efa69b806516a0072cf",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "LYV": {
+          "snapshot_sha256": "81c61ff4cc3638f26631b32cb99e3d9d1ab85afe25fcc74d8a20fa027f286695",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "MAS": {
+          "snapshot_sha256": "93370e826b492252783b8cddf379546df01e54114c6ea4567eab5e9b68e9d242",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "META": {
+          "snapshot_sha256": "6c337ea9b4bb92219e10591b8532867fb2ea43cab3f05ca1f2c952ed5b24b039",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "MSI": {
+          "snapshot_sha256": "585b85048059da7364d7af8d0c184bb6bfbfa769c1c235763b83beff650aa23e",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "MTCH": {
+          "snapshot_sha256": "45bf70f45f40a185329385b9d816621f761141850130220d38e643164d17c24f",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "NVDA": {
+          "snapshot_sha256": "14aa969b6de7cf49e5ab0307580ba004bb2a47e0d5a265676237944b96ae70cc",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "NVR": {
+          "snapshot_sha256": "41703f4148cd8a764c92c82d7f6f099ffb40dc39dd33d7b0ecb939a1a31df22e",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ODFL": {
+          "snapshot_sha256": "c37400bbb5fc7af5123411af3f236f62891d6dd3a92b5275432de6ad53bbc081",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "OMC": {
+          "snapshot_sha256": "dbe82d791f9412042a28fe7da8db89ae1b1ea79beef3ff4df2374e484ed16c45",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "OXY": {
+          "snapshot_sha256": "a7fd3f6d9690801263ee96e734c817475596b7bba75ca1851d90982363629b20",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PEP": {
+          "snapshot_sha256": "a7e81de20b9d4eef13d6e4614d58cd965f72a704c25aedd853b8ad56f6c5c378",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PHM": {
+          "snapshot_sha256": "7268a48f69508ae606b5044061a50e82296e2f045de81711e372f68572f3e6cb",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PKG": {
+          "snapshot_sha256": "a60f38dfa500c9ff535b7d103b64f50f3daefb3842deff8aed78c777797f7f1b",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PLTR": {
+          "snapshot_sha256": "382d0810b4d152fee3ebeaf5432c3b9f982c253c5d006a0874385bffe1f0fc99",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PODD": {
+          "snapshot_sha256": "68aab3fc962e0d55d55c658bdfbf02a5650a8e1a0d1eb3069e19a3a9da97c055",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "POOL": {
+          "snapshot_sha256": "ee87e247d97fe4739ef11c39201afff979dd49f7e8de25d511ea5e29926f57dd",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PPG": {
+          "snapshot_sha256": "a02ffc9e45a4f4fe7b0a0bc7b11011513164e04c55df09f240d04cf89b4e6d81",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PSA": {
+          "snapshot_sha256": "679ab66c463995eb74f85c8c48b520c3353e67cfda87f0b7703aa66b678d2165",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PSX": {
+          "snapshot_sha256": "c1f28a31dd0ca6595f87dcf305fb1738cce911aadcfffe500f3fdc99b5546f21",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "PWR": {
+          "snapshot_sha256": "3bed86a8e1317097e17c2a19cff5a6edb9259cfbc28e95b52c52ac48725fa162",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "QCOM": {
+          "snapshot_sha256": "3528c45f884c0c37156c6b08aa5422d57a299f3955d1e3e642d13aebc215324e",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SBUX": {
+          "snapshot_sha256": "c261a270e64874dc420f94f1bac3edee859e9c4d908a6b3684d29c5138091f58",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SMCI": {
+          "snapshot_sha256": "e601ab7d57fdfdf95da86b30fd99475a3f2e057bf12fc4e9f3a4f310cb047f60",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SNA": {
+          "snapshot_sha256": "131b07242668654547f55daa8feb799b1122df6c28e78715f5464a0ebed5ac56",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SPG": {
+          "snapshot_sha256": "5c9e13cb62dfbb811f380ae81e2e575af14476ab2d2c1aee72495338ad238821",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SW": {
+          "snapshot_sha256": "ba620e7ad113444cb0a2d02af02dcc320c90abeb897655eab6b6366b9d59e828",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SWK": {
+          "snapshot_sha256": "1cec21484a654d359e182063010adc7082e3b27c0f8b5f0731b94d855c0fd1d8",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "TDY": {
+          "snapshot_sha256": "54e014457c763d6d4b19dfd6a58a490fdc1288238685154a24d1bdaee66f9f24",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "TPL": {
+          "snapshot_sha256": "3d0b1fabaf8f5036d85bc3c08f51bcb37d9bd39538f637381c3e4034b1ff4f85",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "TXT": {
+          "snapshot_sha256": "08157a198315a370fbbaebee3fa429a1fc70bb9f779d1f4bdc4e61ff96acae28",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "UBER": {
+          "snapshot_sha256": "38d161eceaf008dbaa4a8341f560e02e85e45e4a6131891d2f6c69837cf3f8fd",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "UDR": {
+          "snapshot_sha256": "299d64f98e056d341809e5262a16e789fe81c67aa74f6311b5fac674b72e2036",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "URI": {
+          "snapshot_sha256": "915f840ed9fa2831563bb14572784675e664d852a53aa4002d2903b4daad7bbc",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "VLO": {
+          "snapshot_sha256": "f66b5f99ae114e07b092413d37b10fd8781ffc5461fa0fa2782850da3cc5d1b6",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "VRSK": {
+          "snapshot_sha256": "f02b5aaf0de6e5a429228562a837c4f1c9b13110f837dc1b2bdf8a62d01b1789",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "VRTX": {
+          "snapshot_sha256": "052fe9c8f7df880f5dd79e5e41c4e8e596aeaf8c98b590523b2fd8543315fe5b",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "WEC": {
+          "snapshot_sha256": "e329428f72d94d40d743d8a205063e00e5e7a9d4de62866e459c627bf9b253a3",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "WMT": {
+          "snapshot_sha256": "ba55706351e46bfec47c427d494fc39a5b90afcecef90f0e911c6899cd38dddc",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "XOM": {
+          "snapshot_sha256": "fbbe0c83dde0f2af50a2c04bc406b07e8d8c3d8ce509f55c41fc312d795dcdd2",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "YUM": {
+          "snapshot_sha256": "1a425192ac7493e86ddc2d8420f1042749f7e562532e43ad5f0fa6fb2a2c5400",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "ZTS": {
+          "snapshot_sha256": "a47f4c374de827a811d0c670a07d504b204fbb619b9f8fe6683ee64adde5d4ba",
+          "preexisting_snapshot_hash_verified": true
+        }
+      },
+      "panel_manifest_sha256": "28c3609b572aa02bfce567f7c1aaa387af72dbd32afa7b33a17021a4c2371593"
+    },
+    "multimodal-transfer-20-v1": {
+      "rows_checked": 59568,
+      "companies": 20,
+      "source_snapshots": {
+        "ANET": {
+          "snapshot_sha256": "d59e4b9720e1ed5278d0cbaa8a3749bf4772cabb986b39aaf3132737b7e992a7",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CDW": {
+          "snapshot_sha256": "d46f0ba90c7488fab461a19ba45cad5ab9876761d006d1a8774a8370f3166a48",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "CVS": {
+          "snapshot_sha256": "b44c7c2d4e29160c9b6296f9d146a793733495dadaec02105d6c324dc2d22b1a",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "EFX": {
+          "snapshot_sha256": "b702ea2777affeef1548a8f39ff458b9b7078bd582de370416f88b9b4ebd05c1",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "GE": {
+          "snapshot_sha256": "edac31d72143a37ca8dd39605624b535a5bdd9d5c80c58542511bf1019dd0074",
+          "preexisting_snapshot_hash_verified": false
+        },
+        "IP": {
+          "snapshot_sha256": "e87e3111f5b9f55414b1bd4527aaf4dde6a1f01bb93b9f91f91850f321d60326",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "KMB": {
+          "snapshot_sha256": "5d33cc0be667358ab47c933c87b5373a5532f5445f79108ebf31002d5deac71b",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "LEN": {
+          "snapshot_sha256": "aa4ede9dfda347076babc7501351f4759f22064e0b87d35ee4b5020926a73fac",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "LIN": {
+          "snapshot_sha256": "2188788680ecad4503462c450424702fb96fb34e151cef7802ff9280d2f333c6",
+          "preexisting_snapshot_hash_verified": false
+        },
+        "NI": {
+          "snapshot_sha256": "134a38da759641657650b3ea92c9ff932037e8617c649c801e9714887cb65a3d",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "NOC": {
+          "snapshot_sha256": "76f6a44596608eab75f45d551c7e5a8595f443e01d9442dfe1ac91093241fa16",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "RL": {
+          "snapshot_sha256": "fb52cbb056f0cc5ad75dd7cee65f0a2f385f8f8f9a4c62547acd2ef47c0345a8",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "RVTY": {
+          "snapshot_sha256": "7b0be1f3a0ade6cafaf084a53ae10046830839ed6ea891fa1d1d3a7dbffb7127",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SBAC": {
+          "snapshot_sha256": "f8b2b5cbff07436f7c5aeaddb81d888a122ab7893b086d4c51c87a25a3118e15",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SLB": {
+          "snapshot_sha256": "31ea99071988bc106bae99b7a25fe49e20cfd0d918b0a4aee826af3eef5372c3",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SO": {
+          "snapshot_sha256": "21832096c0fd7a0c9e8c310bc2afeb5eaeb9d836ed797f73fb352f26ac5da829",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "SYK": {
+          "snapshot_sha256": "d98aef727b191468d8c6e51a2c2465c3404b975a1015cace12ed3b63ba4e5ef1",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "TGT": {
+          "snapshot_sha256": "fa52c026d8c72f345a294aed69a708cd818bbb8a93f5cbfb8275d19df6c222d5",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "TTD": {
+          "snapshot_sha256": "1e3081b855946696ebc880219d750c321ba5f3a8ffd22e86bd3cb2eb0a2cbfa3",
+          "preexisting_snapshot_hash_verified": true
+        },
+        "WY": {
+          "snapshot_sha256": "5105fa22df13c66870adc6e2e930711090c35ae889433e081d73768c8ffe94f4",
+          "preexisting_snapshot_hash_verified": true
+        }
+      },
+      "panel_manifest_sha256": "29e9621a238e25a7d5688606b2909c279600bf91ee3c5f1d6027848dd28f4b93"
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Reconstructs stored financial values, age and filing date from ticker-linked local snapshots for all rows of both historical panels. GE/LIN transfer snapshot hashes are first recorded here rather than independently pinned in their original manifest. Does not independently establish SEC original facts, validity of accounting definitions, complete entity histories or 2026 pipeline readiness."
+}
