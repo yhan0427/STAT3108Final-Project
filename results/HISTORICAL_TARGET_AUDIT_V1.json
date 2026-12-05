@@ -1,0 +1,62 @@
+{
+  "checked_utc": "2026-12-05T05:30:57.451808+00:00",
+  "source_sha256": "98aa7397644720c21847e2bf083956d411ec64e46535c2419ec40b98dec862aa",
+  "cohorts": {
+    "multimodal-100-v1": {
+      "origins": 9139,
+      "firms": 19,
+      "max_absolute_error": 0.0,
+      "panel_sha256": "315c9a3330768352f851e9047de46f4b7f0f08bd0b7db624d1404f64f6ed223c",
+      "price_sha256": {
+        "ABNB": "5c4c3aa7af53329bec0bb4ecda90d168142741ca5abfa7a06c2029f1d6083469",
+        "AEE": "cc9fd5c187c805136fd168bba159ce74970d9f2e11bf1fc2a7d3c40b39bf8b51",
+        "AWK": "6a9976d8f23de272a1fa8568e6bfc17c722ae6e8fe464e9b3be43cb3c292061c",
+        "BG": "fe68c852ee56871c0d4cd2bf12bcdc6d3dd22dbab9da49888dad7e1217183f72",
+        "CAG": "b5f18325da1eb37aef4af95f6b230471612e8b6fe35a762a309ea08b17ea5fda",
+        "CSGP": "ba282273160a1c0fd2642c302963041650c7764fe641be50d60625dd0381644f",
+        "DDOG": "3965fcb3d47ad3334507467baedc88a5c200d2461936f7454c10e98ea526c9d3",
+        "EPAM": "85a905b8ac9b743191365b3255a62a8fe122c73d3bcd36ab646480d77350de7a",
+        "FIX": "be73dd04b0c55835b34d45288d4cc0ec114444a01ca60891c2316c178c8c2cd7",
+        "LH": "fd5fff71fae329bbcab180f001199ca2ef823f6b421d6ed48eb368cc9117fe10",
+        "META": "0abb4e0ddfb6d68837a6ed7328357019b7590509e42e6295f37f904c69d9577b",
+        "OXY": "b6cd973723d32d4d11c5721afb6a3151b0ec4daabaacd8c055efce08c918ce74",
+        "PKG": "1050e386e2f85b81ab3d06f26d65bd13719f72b07badcd46b07ce3620a270911",
+        "PODD": "6ad9427164acda87e1d92be771360eaff9162d0bdd80e74a8e6e6fab496914ff",
+        "SMCI": "6aa1a0d23b731edd91bd95e2c0cef8c69e01372f41461d7df6e94c159edc9104",
+        "TXT": "a104116ed5c7034700e3b447e865b4b58fe410b31aad2e24559f0541e2b7f26b",
+        "UDR": "723506e095939b52f2f353e0291030d2600debc2296d964760725d9aa403cb96",
+        "VRSK": "0c7eaabe00984a8f80f4473e3e139b11bf26f20e1f5de519d785762f6036d265",
+        "YUM": "2a78d53dff7b6693fe9e48027a8036caf1f4e019abfa76380d6704f8502731c1"
+      }
+    },
+    "multimodal-transfer-20-v1": {
+      "origins": 9139,
+      "firms": 19,
+      "max_absolute_error": 0.0,
+      "panel_sha256": "762a8e224a09f25b27955f29848c950f370e851db7de76701230d24271343166",
+      "price_sha256": {
+        "ANET": "918be035e537ecf54b81c0a5638a8be9845fe7d4275ede9888922068b5d96d9a",
+        "CDW": "f866f47d89e8204b22c20be0a060f2d3e0c5d9e9059e5e8f86b55f59be6e5642",
+        "CVS": "558e5d2b4e64b240121b8ebf949da18a43daed46f857e33cc9451c2faca71769",
+        "EFX": "89230675c961e14a955448109e855439437e99841b42bcf372059f568460e695",
+        "IP": "c2dec215aa8b597db7f290f437ea4294850439e7335fafe2f1f8d5290b1cbe7d",
+        "KMB": "31c18eb42788820b430ecf3eaafcc053bc99b3e0867cf06f33f0d536a5355423",
+        "LEN": "e7ebd47f859a65fedb1417b40918f4e4a174704cf7d37f4bd115b2972d73a4a0",
+        "LIN": "46cf236b21519fa7025afa99fdc1c15e349dbcb4a6c8d0bd18fcd38f295a12af",
+        "NI": "a00db72e5b65a5fe098e913b9851362d7281c758c366c35cafc5921bc7239e8f",
+        "NOC": "821c5164359a165bae95b9c0314136efc94ec0ffabe1f88bab327b4cd1ee10ed",
+        "RL": "da82b0063519ef1d40640a509a3cfbfdb47d5b5251d53460443e6e1d3c20a622",
+        "RVTY": "8764776486025191afe08cffcece85ded77f00459572410f69570f79d093a1e2",
+        "SBAC": "d112aa054e04d2a82f818fa582a703b9e0e62c338f415827fe21e814b1c523d7",
+        "SLB": "0ef0fb9a3b13f0e72a02b3093660e166174f659f83e1312d44e89441386ecf1c",
+        "SO": "6ece7b5d462e4c409bb0d9e67bf230e4a7ad94a008b66dcb9832f741f8402085",
+        "SYK": "728461492e103809311a8ddb84041b6a6bd83e61f6bc98363dfda3020f482b47",
+        "TGT": "bac72bad7f3917ab40a2f1c413611dd3cfb6b1c13642ce7555934da45286d967",
+        "TTD": "01d22adc18eb8a5835295ecd8bf55b3fc19253c773ccf61a9f58a08080d0555d",
+        "WY": "78b3b23d88327e96ec70a84627abc879e4cfc95f84253c51d4679067afc43127"
+      }
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Recompute historical 2024\u201325 held-company targets from cached adjusted-close prices; same vendor may have revisions and no raw source point-in-time guarantee. No new acquisition, 2026, or portfolio scoring."
+}

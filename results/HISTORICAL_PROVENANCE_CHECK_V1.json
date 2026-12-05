@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-05T05:29:56.525099+00:00",
+  "source_sha256": "9372e91d0e5441bef81d03c557ed83c1039ce1a1c24890d95213d720d6e65aaa",
+  "validator_sha256": "5335f78c5097ed32f27fd454298adedd538cc0b2bf6f67c65d4bd8b06c58cb00",
+  "calendar_sha256": "6b9720f6a728af66d41acdc603bdd0af80b00b9ed741e6a90f4044bafc698e89",
+  "cohorts": {
+    "multimodal-100-v1": {
+      "rows": 9139,
+      "financial_dates_checked": 9103,
+      "usable_text_checked": 8622,
+      "target_windows_checked": 9139
+    },
+    "multimodal-transfer-20-v1": {
+      "rows": 9139,
+      "financial_dates_checked": 9139,
+      "usable_text_checked": 7215,
+      "target_windows_checked": 9139
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Historical held-company rows from two cached, hash-verified panels; compare disclosure dates, usable text issuer/staleness and declared target windows against SPY calendar. Does not prove fact vintage, extraction quality, actual prices or 2026 readiness."
+}

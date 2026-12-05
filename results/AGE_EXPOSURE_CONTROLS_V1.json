@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-12-05T05:29:04.972109+00:00",
+  "source_sha256": "8d858adf92a0b587bbe0f247e39fa3864c192d9ddbe195e9bdebb91e0ec719c2",
+  "predictions_sha256": "a12423bed2e3e1389ecdfc039aaefd97a12b3a11f0fe47b20ae0bb4628c2f5d6",
+  "age_audit_sha256": "181a4f6fc4aab8a15cf170598467bd41748d909b54c8903ad88b229b721274a9",
+  "original_portfolio_audit_sha256": "4a41f07415ae61c0e279c15f630cbf13c0de8457149f0d14b50e263f76ff9ba9",
+  "price_sha256": {
+    "AEE": "cc9fd5c187c805136fd168bba159ce74970d9f2e11bf1fc2a7d3c40b39bf8b51",
+    "CAG": "b5f18325da1eb37aef4af95f6b230471612e8b6fe35a762a309ea08b17ea5fda",
+    "DDOG": "3965fcb3d47ad3334507467baedc88a5c200d2461936f7454c10e98ea526c9d3",
+    "EPAM": "85a905b8ac9b743191365b3255a62a8fe122c73d3bcd36ab646480d77350de7a",
+    "LH": "fd5fff71fae329bbcab180f001199ca2ef823f6b421d6ed48eb368cc9117fe10",
+    "META": "0abb4e0ddfb6d68837a6ed7328357019b7590509e42e6295f37f904c69d9577b",
+    "OXY": "b6cd973723d32d4d11c5721afb6a3151b0ec4daabaacd8c055efce08c918ce74",
+    "PKG": "1050e386e2f85b81ab3d06f26d65bd13719f72b07badcd46b07ce3620a270911",
+    "SMCI": "6aa1a0d23b731edd91bd95e2c0cef8c69e01372f41461d7df6e94c159edc9104",
+    "TXT": "a104116ed5c7034700e3b447e865b4b58fe410b31aad2e24559f0541e2b7f26b",
+    "UDR": "723506e095939b52f2f353e0291030d2600debc2296d964760725d9aa403cb96",
+    "YUM": "2a78d53dff7b6693fe9e48027a8036caf1f4e019abfa76380d6704f8502731c1"
+  },
+  "exposures": {
+    "Held nonfinancial sectors": {
+      "Ridge_filing_age": 0.7460383147775994,
+      "LSTM_filing_age": 0.7532271725430814,
+      "Ridge_filing_age_calibrated": 0.6491957084726656,
+      "LSTM_filing_age_calibrated": 0.6717787776670873
+    },
+    "Held technology trio": {
+      "Ridge_filing_age": 0.24233276268574896,
+      "LSTM_filing_age": 0.30054505515436186,
+      "Ridge_filing_age_calibrated": 0.20304094787665994,
+      "LSTM_filing_age_calibrated": 0.2604750019694709
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Supplementary 2022\u201323 held-company validation price/prediction controls for original baskets; target columns not read, no training or calibration, no 2026 data. The input file is read before date slicing; only prices through 2023 enter the calculation. Not an untouched study or final protocol registration."
+}
