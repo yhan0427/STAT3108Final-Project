@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-05T05:45:46.190776+00:00",
+  "script_sha256": "068d24515b04843740106cdb754292a71da22f8f8c21d25b430e871d4523857b",
+  "cohorts": {
+    "original": {
+      "archived_records_matched": 96,
+      "supplemental_records_exercised": 96
+    },
+    "transfer": {
+      "archived_records_matched": 192,
+      "supplemental_records_exercised": 0
+    }
+  },
+  "maximum_archived_metric_error": 0.0,
+  "market_outcomes_2026_accessed": false,
+  "scope": "Historical calibrated financial/age procedures across four baskets and six cost/cash settings. Original age records exercise supplementary controls without an archived comparison. No new data, fit, or holdout registration."
+}

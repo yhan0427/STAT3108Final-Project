@@ -1,0 +1,21 @@
+{
+  "checked_utc": "2026-12-05T05:47:55.573431+00:00",
+  "script_sha256": "a09c2cc472dea695717b29def0de39020a4fcbad44388fd8c7ba3620485d7add",
+  "builder_sha256": "9e9f4885b7f0e089b570e8256a4e796b5af4eef0b22f437908c7ba652560f629",
+  "cohorts": {
+    "multimodal-100-v1": {
+      "companies": 19,
+      "origins": 9139,
+      "max_feature_difference": 0.0,
+      "max_target_difference": 0.0
+    },
+    "multimodal-transfer-20-v1": {
+      "companies": 19,
+      "origins": 9139,
+      "max_feature_difference": 0.0,
+      "max_target_difference": 0.0
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Historical adjusted-price feature and target replay using existing market caches. No new source, vintage verification or experiment registration."
+}

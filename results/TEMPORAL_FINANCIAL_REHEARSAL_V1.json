@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-12-05T05:48:00.406774+00:00",
+  "script_sha256": "49734cfe28fd85350b8a0b5bdd83eb17871011b9875d0fba76018ea6a7ac3a08",
+  "builder_sha256": "6c91c7ed4fc09b73b62792dd6a0913e49a794491954c66faf3793245eb49bbd8",
+  "cohorts": {
+    "original": {
+      "firms": 19,
+      "rows": 54156
+    },
+    "transfer": {
+      "firms": 19,
+      "rows": 56550
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Rebuild V3 accounting feature values and filing dates from cached Company Facts with a pre-2026 cutoff. Source payloads may carry later facts, which are discarded before snapshot construction. This rehearses computational alignment without certifying vendor vintages or final holdout readiness."
+}
