@@ -1,0 +1,20 @@
+{
+  "checked_utc": "2026-12-05T05:32:17.434368+00:00",
+  "source_sha256": "753ba368df5e7f45064fcce2bf197f38aef50d505cb4b505931e6c426d884551",
+  "cohorts": {
+    "multimodal-100-v1": {
+      "rows_checked": 291119,
+      "companies": 100,
+      "manifest_sha256": "28c3609b572aa02bfce567f7c1aaa387af72dbd32afa7b33a17021a4c2371593",
+      "corpus_manifest_sha256": "25fbb7ef531b13fd080e1067628e9d20142622ef3104acacf8461fd777237821"
+    },
+    "multimodal-transfer-20-v1": {
+      "rows_checked": 59568,
+      "companies": 20,
+      "manifest_sha256": "29e9621a238e25a7d5688606b2909c279600bf91ee3c5f1d6027848dd28f4b93",
+      "corpus_manifest_sha256": "5704e57deadbb761587277bb2c85efa6ec94a10c3a5cb9d4f5e4f4cfac54eb13"
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Reconstructs historical panel text source IDs, age, token length, staleness and newer-original-unavailable flag from hash-bound local accepted-document and original-filing registries. Checks internal joins, not completeness/authenticity of source filings, extraction correctness, PCA vector mapping, training leakage elsewhere or 2026 readiness."
+}
