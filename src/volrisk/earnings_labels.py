@@ -42,3 +42,66 @@ def first_reported_quarters(payload, concept, unit, cutoff, *, min_days=70, max_
             raise ValueError('Conflicting values on earliest filing date; inspect originals')
         output.append(earliest.iloc[0].to_dict())
     return pd.DataFrame(output, columns=columns).reset_index(drop=True)
+
+
+def add_derived_net_income_q4(payload, direct, cutoff):
+    """Derive a missing fourth quarter from same-start annual and nine-month facts.
+
+    The annual filing and eligible nine-month filing must be original forms.
+    Availability is the annual filing date. Use the latest unambiguous nine-month
+    value disclosed strictly earlier. Preserve both accession IDs for review.
+    """
+    cutoff = pd.Timestamp(cutoff)
+    data = payload.get('facts', {}).get('us-gaap', {}).get('NetIncomeLoss', {}).get('units', {}).get('USD', [])
+    fiscal_years, nine_months = [], []
+    for row in data:
+        if row.get('form') not in {'10-K', '10-Q'} or not all(row.get(k) for k in ['start', 'end', 'filed', 'accn']):
+            continue
+        value = row.get('val')
+        if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
+            continue
+        start, end, filed = (pd.Timestamp(row[k]) for k in ['start', 'end', 'filed'])
+        if not start < end <= filed <= cutoff:
+            continue
+        days = (end - start).days + 1
+        fact = {'start': start, 'end': end, 'filed': filed, 'value': value, 'accession': row['accn']}
+        if row['form'] == '10-K' and 350 <= days <= 380 and (filed - end).days <= 120:
+            fiscal_years.append(fact)
+        elif row['form'] == '10-Q' and 255 <= days <= 290:
+            nine_months.append(fact)
+    existing = direct.copy()
+    existing['construction'] = 'direct'
+    existing['supporting_accession'] = None
+    generated = []
+    used = set()
+    for annual in sorted(fiscal_years, key=lambda row: (row['filed'], row['accession'])):
+        key = annual['start'], annual['end']
+        if key in used:
+            continue
+        if any((other['start'], other['end'], other['filed']) == (*key, annual['filed'])
+               and other['value'] != annual['value'] for other in fiscal_years):
+            continue
+        predecessors = [row for row in nine_months if row['start'] == annual['start']
+                        and row['filed'] < annual['filed'] and 70 <= (annual['end'] - row['end']).days <= 105]
+        if len({row['end'] for row in predecessors}) != 1:
+            continue
+        latest = max(row['filed'] for row in predecessors)
+        candidates = [row for row in predecessors if row['filed'] == latest]
+        if len({row['value'] for row in candidates}) != 1:
+            continue
+        prior = min(candidates, key=lambda row: row['accession'])
+        start = prior['end'] + pd.Timedelta(days=1)
+        exact = existing.start.eq(start) & existing.end.eq(annual['end'])
+        if (exact & existing.filed.le(annual['filed'])).any():
+            continue
+        if (existing.start.le(annual['end']) & existing.end.ge(start) & ~exact).any():
+            continue
+        existing = existing.loc[~exact]
+        generated.append({'start': start, 'end': annual['end'], 'filed': annual['filed'],
+            'accession': annual['accession'], 'value': float(annual['value'] - prior['value']),
+            'form': '10-K', 'construction': 'annual_minus_nine_months',
+            'supporting_accession': prior['accession']})
+        used.add(key)
+    if generated:
+        existing = pd.concat([existing, pd.DataFrame(generated)], ignore_index=True)
+    return existing.sort_values(['start', 'end']).reset_index(drop=True)

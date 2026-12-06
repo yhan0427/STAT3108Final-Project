@@ -1,0 +1,333 @@
+{
+  "checked_utc": "2026-12-06T22:29:00.251053+00:00",
+  "source_sha256": "c208aa3f9ffcddf6154ee28f3d8ec70162fbbed89426a2accfa2291ce6a4358b",
+  "engine_sha256": "53148f5441ab59454a072c03efc46c8c3d6a9959dcf02ce5defa0ea85c081622",
+  "roster_inventory_sha256": "ad1c87d5a099dd2647aabb5d29a5c13f7853eff2cb97cd927007ff5b6cd5ba82",
+  "total_candidate_examples": 624,
+  "derived_q4_enabled": false,
+  "candidate_counts": {
+    "ABNB": {
+      "exact_periods": 18,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "AEE": {
+      "exact_periods": 35,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "ANET": {
+      "exact_periods": 45,
+      "eligible_examples": 23,
+      "status": "ready"
+    },
+    "AWK": {
+      "exact_periods": 63,
+      "eligible_examples": 54,
+      "status": "ready"
+    },
+    "BG": {
+      "exact_periods": 15,
+      "eligible_examples": 7,
+      "status": "ready"
+    },
+    "CAG": {
+      "exact_periods": 65,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "CDW": {
+      "exact_periods": 57,
+      "eligible_examples": 35,
+      "status": "ready"
+    },
+    "CSGP": {
+      "exact_periods": 52,
+      "eligible_examples": 15,
+      "status": "ready"
+    },
+    "CVS": {
+      "exact_periods": 44,
+      "eligible_examples": 14,
+      "status": "ready"
+    },
+    "DDOG": {
+      "exact_periods": 22,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "EFX": {
+      "exact_periods": 59,
+      "eligible_examples": 39,
+      "status": "ready"
+    },
+    "EPAM": {
+      "exact_periods": 55,
+      "eligible_examples": 35,
+      "status": "ready"
+    },
+    "FIX": {
+      "exact_periods": 42,
+      "eligible_examples": 14,
+      "status": "ready"
+    },
+    "IP": {
+      "exact_periods": 58,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "KMB": {
+      "exact_periods": 50,
+      "eligible_examples": 7,
+      "status": "ready"
+    },
+    "LEN": {
+      "exact_periods": 62,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "LH": {
+      "exact_periods": 58,
+      "eligible_examples": 39,
+      "status": "ready"
+    },
+    "LIN": {
+      "exact_periods": 22,
+      "eligible_examples": 3,
+      "status": "ready"
+    },
+    "META": {
+      "exact_periods": 44,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "NI": {
+      "exact_periods": 59,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "NOC": {
+      "exact_periods": 59,
+      "eligible_examples": 43,
+      "status": "ready"
+    },
+    "OXY": {
+      "exact_periods": 41,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "PKG": {
+      "exact_periods": 59,
+      "eligible_examples": 39,
+      "status": "ready"
+    },
+    "PODD": {
+      "exact_periods": 58,
+      "eligible_examples": 35,
+      "status": "ready"
+    },
+    "RL": {
+      "exact_periods": 47,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "RVTY": {
+      "exact_periods": 61,
+      "eligible_examples": 43,
+      "status": "ready"
+    },
+    "SBAC": {
+      "exact_periods": 63,
+      "eligible_examples": 55,
+      "status": "ready"
+    },
+    "SLB": {
+      "exact_periods": 48,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "SMCI": {
+      "exact_periods": 53,
+      "eligible_examples": 20,
+      "status": "ready"
+    },
+    "SO": {
+      "exact_periods": 22,
+      "eligible_examples": 1,
+      "status": "ready"
+    },
+    "SYK": {
+      "exact_periods": 63,
+      "eligible_examples": 59,
+      "status": "ready"
+    },
+    "TGT": {
+      "exact_periods": 31,
+      "eligible_examples": 18,
+      "status": "ready"
+    },
+    "TTD": {
+      "exact_periods": 31,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "TXT": {
+      "exact_periods": 58,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "UDR": {
+      "exact_periods": 48,
+      "eligible_examples": 0,
+      "status": "no_consecutive_examples"
+    },
+    "VRSK": {
+      "exact_periods": 49,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    },
+    "WY": {
+      "exact_periods": 56,
+      "eligible_examples": 26,
+      "status": "ready"
+    },
+    "YUM": {
+      "exact_periods": 55,
+      "eligible_examples": 0,
+      "status": "overlapping_periods_require_review"
+    }
+  },
+  "metrics": {
+    "all": {
+      "origins": 66,
+      "issuers": 6,
+      "models": {
+        "latest": {
+          "mae_scaled": 0.4858630130106084,
+          "rmse_scaled": 0.7394363242354358,
+          "mae_usd": 173186651.5151515
+        },
+        "year_ago": {
+          "mae_scaled": 0.46470142378876056,
+          "rmse_scaled": 0.7361180167138207,
+          "mae_usd": 190738378.78787878
+        },
+        "trailing_mean": {
+          "mae_scaled": 0.380747391112229,
+          "rmse_scaled": 0.6099685259551443,
+          "mae_usd": 141622022.72727272
+        },
+        "ridge": {
+          "mae_scaled": 0.3940816781301741,
+          "rmse_scaled": 0.607908825428351,
+          "mae_usd": 154597713.9236149
+        }
+      }
+    },
+    "2022": {
+      "origins": 15,
+      "issuers": 4,
+      "models": {
+        "latest": {
+          "mae_scaled": 0.6231499200158479,
+          "rmse_scaled": 0.8299700782199663,
+          "mae_usd": 244839533.33333334
+        },
+        "year_ago": {
+          "mae_scaled": 0.6878760257208807,
+          "rmse_scaled": 1.0290263340945676,
+          "mae_usd": 305540733.3333333
+        },
+        "trailing_mean": {
+          "mae_scaled": 0.43157092464028224,
+          "rmse_scaled": 0.6405879666379893,
+          "mae_usd": 197917783.33333334
+        },
+        "ridge": {
+          "mae_scaled": 0.46418740489913213,
+          "rmse_scaled": 0.6375619828225559,
+          "mae_usd": 227743120.89026478
+        }
+      }
+    },
+    "2023": {
+      "origins": 18,
+      "issuers": 5,
+      "models": {
+        "latest": {
+          "mae_scaled": 0.6096890134075671,
+          "rmse_scaled": 1.0062803319367255,
+          "mae_usd": 161479333.33333334
+        },
+        "year_ago": {
+          "mae_scaled": 0.5628041423808335,
+          "rmse_scaled": 0.8579977837483019,
+          "mae_usd": 191577277.7777778
+        },
+        "trailing_mean": {
+          "mae_scaled": 0.5318919654582862,
+          "rmse_scaled": 0.8669195195037769,
+          "mae_usd": 145698472.2222222
+        },
+        "ridge": {
+          "mae_scaled": 0.5306452078796587,
+          "rmse_scaled": 0.8512755825212254,
+          "mae_usd": 132950187.54047616
+        }
+      }
+    },
+    "2024": {
+      "origins": 19,
+      "issuers": 5,
+      "models": {
+        "latest": {
+          "mae_scaled": 0.3831630491885694,
+          "rmse_scaled": 0.4832170022823865,
+          "mae_usd": 164626894.7368421
+        },
+        "year_ago": {
+          "mae_scaled": 0.37757407322756975,
+          "rmse_scaled": 0.5193460274883079,
+          "mae_usd": 174913684.21052632
+        },
+        "trailing_mean": {
+          "mae_scaled": 0.3141680653487055,
+          "rmse_scaled": 0.4567911069477964,
+          "mae_usd": 124032092.10526316
+        },
+        "ridge": {
+          "mae_scaled": 0.34414080811483444,
+          "rmse_scaled": 0.4707845985444253,
+          "mae_usd": 151971535.8170778
+        }
+      }
+    },
+    "2025": {
+      "origins": 14,
+      "issuers": 5,
+      "models": {
+        "latest": {
+          "mae_scaled": 0.318943563038815,
+          "rmse_scaled": 0.46984264005893245,
+          "mae_usd": 123084785.7142857
+        },
+        "year_ago": {
+          "mae_scaled": 0.21769797357615417,
+          "rmse_scaled": 0.32780714730376875,
+          "mae_usd": 88133642.85714285
+        },
+        "trailing_mean": {
+          "mae_scaled": 0.22232252313773732,
+          "rmse_scaled": 0.25472355864219276,
+          "mae_usd": 99936035.71428572
+        },
+        "ridge": {
+          "mae_scaled": 0.2111636133634854,
+          "rmse_scaled": 0.27229727369495305,
+          "mae_usd": 107624267.81082575
+        }
+      }
+    }
+  },
+  "scope": "Exploratory next-quarter GAAP NetIncomeLoss using directly tagged consecutive 70\u2013105-day periods, earliest cached disclosures, 2022\u201325 expanding inference and a fixed Ridge penalty. The optional Q4 sensitivity uses annual minus nine-month facts. No analyst consensus, verified earliest press release, equity price input, original filing review or independent temporal confirmation. Sparse coverage and first-observed Company Facts vintage limit interpretation."
+}
