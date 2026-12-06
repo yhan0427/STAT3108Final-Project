@@ -7,7 +7,9 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse,parse_qs
+import pandas as pd
 from .copilot import RiskEvidence,explain
+from .demo_earnings import EarningsReplay
 from .portfolio import PortfolioLab
 
 
@@ -16,11 +18,54 @@ class Workspace(ThreadingHTTPServer):
     def __init__(self,address,root):
         self.evidence=RiskEvidence(root)
         self.portfolio=PortfolioLab(root,self.evidence)
+        self.earnings=EarningsReplay(root)
+        full_path=root/'results/aligned/full-cohort-v1/predictions.csv'
+        self.company_risk=pd.DataFrame()
+        if full_path.exists():
+            saved=pd.read_csv(full_path,usecols=['date','ticker','role','split','Ridge60_calibrated','rv20'])
+            self.company_risk=saved.loc[saved.split.eq('test') & saved.role.eq('held_company')]
+            self.company_risk=self.company_risk.set_index(['ticker','date'])
+            if not self.company_risk.index.is_unique:
+                raise ValueError('Duplicate saved company volatility forecast')
         self.token=secrets.token_urlsafe(32)
         self.api_key=os.environ.get('OPENAI_API_KEY','')
         self.model=os.environ.get('OPENAI_MODEL','gpt-4.1-mini')
         self.busy=threading.Semaphore(1)
         super().__init__(address,Handler)
+
+    def evaluate_portfolio(self,body):
+        result=self.portfolio.evaluate(body)
+        decision=result['decision']
+        earnings=self.earnings.portfolio(decision['holdings'],decision['date'])
+        result['earnings']=earnings
+        result['context']['evidence'].append({'id':'E8','label':'Next-quarter earnings outlook','data':earnings})
+        return result
+
+    def company_context(self,ticker,day):
+        earnings=self.earnings.company(ticker,day)
+        risk={'status':'unavailable','date':day,'reason':'No saved volatility forecast for this ticker and date'}
+        key=(ticker,day)
+        if key in self.company_risk.index:
+            row=self.company_risk.loc[key]
+            risk={'status':'available','date':day,'forecast':float(row.Ridge60_calibrated),
+                  'trailing':float(row.rv20),'model':'Sequence Ridge · full-cohort held-company study'}
+        else:
+            for protocol, model in [('multimodal_matched','MM_Ridge_market'), ('static_matched','Ridge_sequence_market')]:
+                frame=self.portfolio.frames.get(protocol)
+                if frame is None:
+                    continue
+                found=frame.loc[frame.ticker.eq(ticker) & frame.date.eq(day)]
+                if not found.empty:
+                    risk={'status':'available','date':day,'forecast':float(found.iloc[0][model]),
+                          'trailing':float(found.iloc[0].rv20),'model':
+                          'Sequence Ridge · matched study' if protocol=='multimodal_matched' else
+                          'Sequence Ridge · preliminary study'}
+                    break
+        return {'earnings':earnings,'risk':risk,'context':{'evidence':[
+            {'id':'E3','label':'Selected company volatility · 20 trading days, annualized','data':risk},
+            {'id':'E8','label':'Selected company next-quarter earnings','data':earnings}],
+            'provenance':{'context_policy':'Historical forecasts as of the selected date. No realized outcomes.',
+                          'earnings':'SEC EDGAR Company Facts'}}}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -50,6 +95,10 @@ class Handler(BaseHTTPRequestHandler):
             if path.path=='/api/status': return self.send(200,{'configured':bool(self.server.api_key),'model':self.server.model,'provider':'OpenAI','verified':False})
             if path.path=='/api/catalogue': return self.send(200,self.server.evidence.catalogue())
             if path.path=='/api/portfolio/catalogue': return self.send(200,self.server.portfolio.catalogue())
+            if path.path=='/api/earnings/catalogue': return self.send(200,self.server.earnings.catalogue())
+            if path.path=='/api/earnings/company':
+                q=parse_qs(path.query)
+                return self.send(200,self.server.company_context(q['ticker'][0],q['date'][0]))
             if path.path=='/api/day':
                 q=parse_qs(path.query)
                 return self.send(200,self.server.evidence.day_payload(q['protocol'][0],q['date'][0],q['model'][0]))
@@ -67,11 +116,14 @@ class Handler(BaseHTTPRequestHandler):
                 self.server.api_key=key.strip();self.server.model=model.strip()
                 return self.send(200,{'configured':bool(self.server.api_key),'model':self.server.model,'verified':False})
             if self.path=='/api/portfolio/evaluate':
-                return self.send(200,self.server.portfolio.evaluate(body))
-            if self.path not in ['/api/evidence','/api/chat','/api/portfolio/chat']: return self.send(404,{'error':'Not found'})
+                return self.send(200,self.server.evaluate_portfolio(body))
+            if self.path not in ['/api/evidence','/api/chat','/api/portfolio/chat','/api/earnings/chat']:
+                return self.send(404,{'error':'Not found'})
             if not isinstance(body.get('reveal',False),bool): raise ValueError('Reveal must be boolean')
             if self.path=='/api/portfolio/chat':
-                context=self.server.portfolio.evaluate(body)['context']
+                context=self.server.evaluate_portfolio(body)['context']
+            elif self.path=='/api/earnings/chat':
+                context=self.server.company_context(body['ticker'],body['date'])['context']
             else:
                 context=self.server.evidence.context(body['protocol'],body['date'],body['model'],body['ticker'],body.get('reveal',False))
             if self.path=='/api/evidence': return self.send(200,context)
