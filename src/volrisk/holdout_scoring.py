@@ -5,7 +5,7 @@ from .metrics import qlike
 from .panel_bootstrap import panel_draws
 
 
-def score_paired_cohorts(cohorts, comparisons, block=60, repetitions=10000, seed=7):
+def score_paired_cohorts(cohorts, comparisons, block=60, repetitions=10000, seed=7, *, resample_companies=False):
     """Calculate equal-cohort means and paired date-block percentile intervals.
 
     Callers must independently verify provenance, authorization, label maturity,
@@ -36,7 +36,7 @@ def score_paired_cohorts(cohorts, comparisons, block=60, repetitions=10000, seed
         matrices.append(np.stack(arrays, axis=-1))
     if not dates[0].equals(dates[1]):
         raise ValueError('Cohort calendars differ')
-    samples, pooled = panel_draws(matrices, block, repetitions, seed, resample_companies=False)
+    _, pooled = panel_draws(matrices, block, repetitions, seed, resample_companies=resample_companies)
     means = [p.mean(axis=(0, 1)) for p in matrices]
     result = []
     for idx, (first, second) in enumerate(comparisons):
