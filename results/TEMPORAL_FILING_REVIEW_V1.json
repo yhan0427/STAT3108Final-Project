@@ -1,0 +1,274 @@
+{
+  "reviewed_utc": "2026-12-06T22:31:35.019732+00:00",
+  "manifest_sha256": "2a9ba092575e37adfe4507b63ad708b990c71e33907f3dbaf14c7f217fff1c0a",
+  "review_complete": true,
+  "decisions": [
+    {
+      "ticker": "ABNB",
+      "accession": "0001559720-26-000004",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "78636d6560932ec00fa20e745f746e9091763f3da91fb21469cf959f8b391652"
+    },
+    {
+      "ticker": "AEE",
+      "accession": "0001002910-26-000009",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "3303c4f6f47cd39e7ab0504a353f983b40e7d62ec40d93656c46ef8ce34cf4a6"
+    },
+    {
+      "ticker": "AWK",
+      "accession": "0001410636-26-000034",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "e3c6999c6c700abfcb644a1f807e3b3b0df3db15e4e3aa75c6e7d56000c33210"
+    },
+    {
+      "ticker": "BG",
+      "accession": "0001628280-26-009842",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "f5205842bea1a6318ba30ce6cecbd0ee2237aa3bd0d1f91fbf242635bdab57b1"
+    },
+    {
+      "ticker": "CAG",
+      "accession": "0001104659-26-083905",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "0e38db6220413f7b9573e8f7564a7c37d72ab35cd38234748a11e8b85910e301"
+    },
+    {
+      "ticker": "CSGP",
+      "accession": "0001057352-26-000020",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "790816f53ec23819342371de097ba8615f76a38ebecc0620b5e4e799f0798988"
+    },
+    {
+      "ticker": "DDOG",
+      "accession": "0001628280-26-008819",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "b0080bca4439c7a7a035e4c8dc9e4ac1901b3404305e27e384c757187a94cee4"
+    },
+    {
+      "ticker": "EPAM",
+      "accession": "0001352010-26-000015",
+      "decision": "accept",
+      "reason": "Item 7A phrase is a cross-reference.",
+      "text_sha256": "41ad4f256ed8d4f1f8756e43839bd6c6a720f56d1b354d17c9a3a0b0d4b66529"
+    },
+    {
+      "ticker": "FIX",
+      "accession": "0001104659-26-017530",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "554e0c50063911674a55f84ae46e99eb45c31f13452ef89ac1ad3c5b2d4055b9"
+    },
+    {
+      "ticker": "LH",
+      "accession": "0000920148-26-000111",
+      "decision": "exclude",
+      "reason": "Independent Item 7A body follows an unrecognized singular disclosure heading.",
+      "text_sha256": "881dfc53fe0a4a52bc49e046ef5a690ea637926f1b93377aed68a88f33d7ab29"
+    },
+    {
+      "ticker": "META",
+      "accession": "0001628280-26-003942",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "544971ca758ecb2cba1de39c23bd0b12e4d2ac52e2445e5930dfce3e37047f21"
+    },
+    {
+      "ticker": "OXY",
+      "accession": "0001628280-26-009059",
+      "decision": "accept",
+      "reason": "Short isolated market-risk heading fragment at the end, without an independent Item 7A body.",
+      "text_sha256": "af25c743fe0b4652a5dfa562986de235a0dbf6d01cc7a55f2fe38717f0a9ff77"
+    },
+    {
+      "ticker": "PKG",
+      "accession": "0001193125-26-074129",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "8f54a650a8cff8214378f42590091a023530b54a539b8d3ff0677b716145f545"
+    },
+    {
+      "ticker": "PODD",
+      "accession": "0001145197-26-000028",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "1ba7fdf01d544bd8b572686098dfbafcb5ad6a41df22d1f45376b999f17b7b68"
+    },
+    {
+      "ticker": "SMCI",
+      "accession": "0001375365-26-000022",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "4f27d25448ccda3077b7c3eaf99817142343622d62518091418217d49a1d50df"
+    },
+    {
+      "ticker": "TXT",
+      "accession": "0000217346-26-000006",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "28c25e9a51a0e1da9da9905660ede17d09cc174963134d7765015d537a1b294b"
+    },
+    {
+      "ticker": "UDR",
+      "accession": "0000074208-26-000013",
+      "decision": "accept",
+      "reason": "Market-risk discussion belongs to Item 7 and is incorporated by reference in Item 7A.",
+      "text_sha256": "8472d04dcdb4b97aa4f139a1ff5a40db02f991a49d9001f41d76b6b43cea85ab"
+    },
+    {
+      "ticker": "VRSK",
+      "accession": "0001437749-26-004452",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "7d17a64efe9b6711af7e4f736bb63ee6cb5fc63041315792c2e5d9030e1e52f0"
+    },
+    {
+      "ticker": "YUM",
+      "accession": "0001041061-26-000084",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "8035ed13b9366579d74dd5a793e8c588756a4ebf4e88e4638936ab9066f185a1"
+    },
+    {
+      "ticker": "ANET",
+      "accession": "0001596532-26-000013",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "2a870cd0e852b1a9f957bf5fcd30d7dec72524f8361bc862d96d3b7170e9697e"
+    },
+    {
+      "ticker": "CDW",
+      "accession": "0001402057-26-000011",
+      "decision": "exclude",
+      "reason": "Independent Item 7A body follows an unrecognized disclosures-of-market-risks heading.",
+      "text_sha256": "f26ccaf505191b4b81533afbdfeef4215ea068b2d49d43a250782f779602d879"
+    },
+    {
+      "ticker": "CVS",
+      "accession": "0000064803-26-000010",
+      "decision": "abstain",
+      "reason": "Frozen extractor produced no candidate.",
+      "text_sha256": null
+    },
+    {
+      "ticker": "EFX",
+      "accession": "0000033185-26-000010",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "90b75482ee56ff22445740784171da7440592c0d9247fd50d01e6e8fbe929cfb"
+    },
+    {
+      "ticker": "IP",
+      "accession": "0000051434-26-000055",
+      "decision": "exclude",
+      "reason": "Extraction starts at a cross-reference and includes preceding report items and market-risk material.",
+      "text_sha256": "b3ce4dd4a676de1fc0c5efbaa5f9e5a7dcff35f394016849284fb0d1ee01fc18"
+    },
+    {
+      "ticker": "KMB",
+      "accession": "0001628280-26-007567",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "ea96798bef61e951d0950fc83986e41410559fd5f2b62769dfe752467f8f526f"
+    },
+    {
+      "ticker": "LEN",
+      "accession": "0001628280-26-003870",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "554be432650dd89884600ea0c719882738cb87d48cb5d1daea0d00eb6391151d"
+    },
+    {
+      "ticker": "LIN",
+      "accession": "0001628280-26-011430",
+      "decision": "accept",
+      "reason": "Item 7A phrase is a cross-reference.",
+      "text_sha256": "5205bf6506cc82367ea971c7734f676498f7b93d3f44540f3cdb615ed2595b5a"
+    },
+    {
+      "ticker": "NI",
+      "accession": "0001111711-26-000027",
+      "decision": "abstain",
+      "reason": "Frozen extractor produced no candidate.",
+      "text_sha256": null
+    },
+    {
+      "ticker": "NOC",
+      "accession": "0001133421-26-000003",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "04040c16dfd0b617c4f2115acf771553faf91f302f81d4206ec062a8024d9924"
+    },
+    {
+      "ticker": "RL",
+      "accession": "0001628280-26-037074",
+      "decision": "accept",
+      "reason": "Market-risk discussion belongs to Item 7 and is incorporated by reference in Item 7A.",
+      "text_sha256": "95391947892d66884e7afac917a228e022b90c8875d889d9702c9ea3cc54159d"
+    },
+    {
+      "ticker": "RVTY",
+      "accession": "0000031791-26-000012",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "fef06569db0d356f8d693fbd28c0fa0e5ee9ee2c7726c40f24b49a56a6a0c75d"
+    },
+    {
+      "ticker": "SBAC",
+      "accession": "0001034054-26-000002",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "36a28df48b1d9608c6b8e18cdd40f1cb144436e3f3aaaa3e9ea12ca5d889692a"
+    },
+    {
+      "ticker": "SLB",
+      "accession": "0001193125-26-021017",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "b5763d52a56250638e0ce1793343176f91b9ec0064ce015a3c9d59a42ed6e359"
+    },
+    {
+      "ticker": "SO",
+      "accession": "0000092122-26-000006",
+      "decision": "abstain",
+      "reason": "Frozen extractor produced no candidate.",
+      "text_sha256": null
+    },
+    {
+      "ticker": "SYK",
+      "accession": "0000310764-26-000010",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "c366251d62b1edff62f5b82ab0ffd4c79f321dca2d6fe6823b157e0849da80b7"
+    },
+    {
+      "ticker": "TGT",
+      "accession": "0000027419-26-000016",
+      "decision": "accept",
+      "reason": "Item 7A phrase is a cross-reference.",
+      "text_sha256": "a42c2f33dc8ec249b07e656a9bef85fabe1cb7d4e502be26392759030d8848e6"
+    },
+    {
+      "ticker": "TTD",
+      "accession": "0001671933-26-000014",
+      "decision": "accept",
+      "reason": "Opening, closing and structural markers passed screening.",
+      "text_sha256": "4b0d89aaa1dbce21cb6e8cfefeaf075bb6bdd3e35c08035b30804eee8d657706"
+    },
+    {
+      "ticker": "WY",
+      "accession": "0001193125-26-051422",
+      "decision": "abstain",
+      "reason": "Frozen extractor produced no candidate.",
+      "text_sha256": null
+    }
+  ],
+  "scope": "Independent structural screening of all 38 candidates or abstentions, including openings, endings, section markers and auditor contamination. No paragraph-level economic validation or market outcome access."
+}
