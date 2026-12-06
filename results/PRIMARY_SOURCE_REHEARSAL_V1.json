@@ -1,0 +1,54 @@
+{
+  "checked_utc": "2026-12-06T11:43:03.426320+00:00",
+  "script_sha256": "182fa6d7dc1d054d60cbf807353ae8563ed26e26bd755e1f7d6685a915dffa79",
+  "cohorts": {
+    "original": {
+      "origins": 9139,
+      "firms": 19,
+      "maximum_absolute_difference": 0.0
+    },
+    "transfer": {
+      "origins": 9139,
+      "firms": 19,
+      "maximum_absolute_difference": 0.0
+    }
+  },
+  "scores": [
+    {
+      "first": "Ridge_financial_calibrated",
+      "second": "Ridge_filing_age_calibrated",
+      "mean": -0.004232193780975892,
+      "ci95": [
+        -0.006190164715843838,
+        -0.002137411662181597
+      ],
+      "cohort_means": [
+        -0.004528230310823636,
+        -0.003936157251128149
+      ],
+      "family97_5": [
+        -0.006465983722684378,
+        -0.0018672769888054676
+      ]
+    },
+    {
+      "first": "LSTM_financial_calibrated",
+      "second": "LSTM_filing_age_calibrated",
+      "mean": 0.006298124917558213,
+      "ci95": [
+        0.00219621092144156,
+        0.010299527581838205
+      ],
+      "cohort_means": [
+        0.005674723280199602,
+        0.006921526554916824
+      ],
+      "family97_5": [
+        0.0015667726207319837,
+        0.010954838944654597
+      ]
+    }
+  ],
+  "market_outcomes_2026_accessed": false,
+  "scope": "Primary historical pipeline from existing adjusted-price and SEC caches, with fixed transforms and weights. Archived evaluation labels and forecasts are used after prediction for reconciliation only. No fitting, new source acquisition, text branch or 2026 access."
+}

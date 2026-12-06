@@ -1,0 +1,55 @@
+{
+  "status": "candidate",
+  "study": "portfolio-risk-lab-2026-temporal",
+  "evaluation_start": "2026-01-02",
+  "outcome_cutoff_inclusive": "2026-10-30",
+  "target_horizon_sessions": 20,
+  "execution_lag_sessions": 1,
+  "annualization": 252,
+  "model_fit": "none",
+  "model_approval": "reuse frozen parent Ridge/LSTM parameters, scalers, masks, PCA and calibration",
+  "roster_source": "results/FINAL_VALIDATION_READINESS_V1.json",
+  "roster_key": "candidate_existing_evaluation_universes",
+  "model_inventory": "config/multimodal-transfer-20-v1.json",
+  "entity_policies": {
+    "original": "config/entity-spells-v1.json",
+    "transfer": "config/entity-spells-transfer-v1.json"
+  },
+  "forecast_contrasts": {
+    "primary": [
+      ["Ridge_financial_calibrated", "Ridge_filing_age_calibrated"],
+      ["LSTM_financial_calibrated", "LSTM_filing_age_calibrated"]
+    ],
+    "secondary": [
+      ["Ridge_all_calibrated", "Ridge_financial_text_control_calibrated"],
+      ["LSTM_all_calibrated", "LSTM_financial_text_control_calibrated"],
+      ["Ridge_text_calibrated", "Ridge_text_control_calibrated"],
+      ["LSTM_text_calibrated", "LSTM_text_control_calibrated"],
+      ["Ridge_financial_calibrated", "Ridge_market_calibrated"],
+      ["LSTM_financial_calibrated", "LSTM_market_calibrated"]
+    ]
+  },
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 7,
+    "block_sessions_primary": 60,
+    "block_sessions_sensitivity": 20,
+    "primary_family_marginal_interval": 0.975
+  },
+  "portfolio": {
+    "original_audit": "results/MULTIMODAL_PORTFOLIO_AUDIT_V1.json",
+    "transfer_audit": "results/TRANSFER_PORTFOLIO_20_AUDIT_V1.json",
+    "supplemental_age_controls": "results/AGE_EXPOSURE_CONTROLS_V1.json",
+    "risk_target": 0.1,
+    "rebalance_sessions": 20,
+    "correlation_lookback_sessions": 60,
+    "primary_cost_bps": 10,
+    "primary_cash_yield": 0.0,
+    "cost_bps_grid": [0, 10, 25],
+    "cash_yield_grid": [0.0, 0.04]
+  },
+  "overlapping_adjusted_return_tolerance": 0.000001,
+  "financial_staleness_days": 180,
+  "text_staleness_days": 550,
+  "historical_foundation_model_allowed": false
+}
