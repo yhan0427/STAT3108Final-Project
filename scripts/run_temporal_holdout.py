@@ -18,8 +18,7 @@ from volrisk.temporal_covariates import candidate_calendar, load_candidate_covar
 from volrisk.temporal_inference import attach_temporal_targets, predict_temporal_cohorts
 from volrisk.temporal_snapshot import verify_market_snapshot
 
-CONFIG = 'config/temporal-2026-candidate-v2.json'
-REGISTRATION = 'config/temporal-2026-registration.json'
+from volrisk.temporal_registration import load_frozen_registration
 GROUPS = ['market', 'filing_age', 'financial', 'text_control', 'text', 'financial_text_control', 'all']
 
 
@@ -65,22 +64,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('market_snapshot', type=Path)
     args = parser.parse_args()
-    registration_path = ROOT / REGISTRATION
-    registration = read_json(registration_path)
-    if registration['status'] != 'frozen' or registration['planned_configuration'] != CONFIG:
-        raise ValueError('Final procedure needs a frozen registration before accessing the snapshot')
-    pinned = registration['sha256']
-    required = {CONFIG, 'scripts/run_temporal_holdout.py', 'src/volrisk/temporal_inference.py',
-                'src/volrisk/temporal_snapshot.py', 'src/volrisk/temporal_covariates.py'}
-    if not required.issubset(pinned):
-        raise ValueError('Registration is missing executable sources')
-    for path, expected in pinned.items():
-        if sha256(ROOT / path) != expected:
-            raise ValueError(f'Frozen input changed: {path}')
+    registration_path, registration, settings = load_frozen_registration(ROOT)
     output = ROOT / 'results/TEMPORAL_2026_RESULTS_V1.json'
     if output.exists():
         raise FileExistsError('Preserve completed temporal result')
-    settings = read_json(ROOT / CONFIG)
     if (settings['target_horizon_sessions'], settings['execution_lag_sessions'], settings['annualization']) != (20, 1, 252):
         raise ValueError('Configuration disagrees with frozen model target')
     inventory = read_json(ROOT / settings['roster_source'])

@@ -9,7 +9,7 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
-from run_temporal_holdout import CONFIG, REGISTRATION
+from volrisk.temporal_registration import load_frozen_registration
 from volrisk.io import read_json, sha256, utc_now, write_json
 from volrisk.temporal_covariates import candidate_calendar
 from volrisk.temporal_snapshot import verify_market_snapshot
@@ -19,17 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path)
     args = parser.parse_args()
-    registration_path = ROOT / REGISTRATION
-    registration = read_json(registration_path)
-    if registration['status'] != 'frozen' or registration['planned_configuration'] != CONFIG:
-        raise ValueError('Final procedure needs a frozen registration before acquisition')
-    pinned = registration['sha256']
-    if not {CONFIG, 'scripts/acquire_temporal_market.py', 'src/volrisk/temporal_snapshot.py'}.issubset(pinned):
-        raise ValueError('Acquisition sources are missing from the frozen registration')
-    for name, digest in pinned.items():
-        if sha256(ROOT / name) != digest:
-            raise ValueError(f'Frozen input changed: {name}')
-    settings = read_json(ROOT / CONFIG)
+    registration_path, registration, settings = load_frozen_registration(ROOT)
     roster = read_json(ROOT / settings['roster_source'])[settings['roster_key']]
     symbols = {symbol for tickers in roster.values() for symbol in tickers} | {'SPY'}
     providers = registration['market_provider_symbols']
