@@ -1,0 +1,324 @@
+{
+  "checked_utc": "2026-12-06T22:44:45.612655+00:00",
+  "source_sha256": "5b16634d9a14ef9fee66151efe4ab890f5a924dbf207039f17686d7466d8ce71",
+  "stop_audit_sha256": "fa36587deea4eb122779ff0a9d70f677fcbbca4c3d7c9c7e95c0e7e63fff5793",
+  "symbols": 39,
+  "symbols_outside_single_rounding_bound": 31,
+  "max_scaled_residual": 1.112361281595927e-06,
+  "per_symbol": {
+    "ABNB": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "AEE": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.253387634698461e-07,
+      "days_outside_single_rounding_bound": 1353,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "ANET": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "AWK": {
+      "median_new_old_price_ratio": 0.994019805949762,
+      "max_relative_residual_after_constant_scaling": 8.02204891242319e-07,
+      "days_outside_single_rounding_bound": 1819,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "BG": {
+      "median_new_old_price_ratio": 0.9927287680840887,
+      "max_relative_residual_after_constant_scaling": 7.292469099006737e-07,
+      "days_outside_single_rounding_bound": 1841,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "CAG": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 7.212497485929448e-07,
+      "days_outside_single_rounding_bound": 1390,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "CDW": {
+      "median_new_old_price_ratio": 0.9958577153896448,
+      "max_relative_residual_after_constant_scaling": 9.034371435657815e-07,
+      "days_outside_single_rounding_bound": 1773,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "CSGP": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "CVS": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.331842681222866e-07,
+      "days_outside_single_rounding_bound": 1380,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "DDOG": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "EFX": {
+      "median_new_old_price_ratio": 0.9969343576449371,
+      "max_relative_residual_after_constant_scaling": 8.234139286510224e-07,
+      "days_outside_single_rounding_bound": 1819,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "EPAM": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "FIX": {
+      "median_new_old_price_ratio": 0.9991391273546583,
+      "max_relative_residual_after_constant_scaling": 8.282659957553887e-07,
+      "days_outside_single_rounding_bound": 1821,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "IP": {
+      "median_new_old_price_ratio": 0.986552413697057,
+      "max_relative_residual_after_constant_scaling": 7.155272772687147e-07,
+      "days_outside_single_rounding_bound": 1873,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "KMB": {
+      "median_new_old_price_ratio": 0.9883168933981901,
+      "max_relative_residual_after_constant_scaling": 7.292475578476824e-07,
+      "days_outside_single_rounding_bound": 1821,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "LEN": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 1.112361281595927e-06,
+      "days_outside_single_rounding_bound": 1305,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "LH": {
+      "median_new_old_price_ratio": 0.9980674427082405,
+      "max_relative_residual_after_constant_scaling": 5.677848903336856e-07,
+      "days_outside_single_rounding_bound": 1579,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "LIN": {
+      "median_new_old_price_ratio": 0.9969416928275825,
+      "max_relative_residual_after_constant_scaling": 7.63156939827147e-07,
+      "days_outside_single_rounding_bound": 1762,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "META": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 4.3145017198143167e-07,
+      "days_outside_single_rounding_bound": 750,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "NI": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 7.379521471240437e-07,
+      "days_outside_single_rounding_bound": 1274,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "NOC": {
+      "median_new_old_price_ratio": 0.9956008166561929,
+      "max_relative_residual_after_constant_scaling": 8.144570289749848e-07,
+      "days_outside_single_rounding_bound": 1744,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "OXY": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.672509143354119e-07,
+      "days_outside_single_rounding_bound": 1325,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "PKG": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 7.731274505240954e-07,
+      "days_outside_single_rounding_bound": 1318,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "PODD": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "RL": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.849388169894537e-07,
+      "days_outside_single_rounding_bound": 1247,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "RVTY": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.855475213026758e-07,
+      "days_outside_single_rounding_bound": 1270,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "SBAC": {
+      "median_new_old_price_ratio": 0.9934220893403269,
+      "max_relative_residual_after_constant_scaling": 5.935142520073751e-07,
+      "days_outside_single_rounding_bound": 1679,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "SLB": {
+      "median_new_old_price_ratio": 0.9940500252618742,
+      "max_relative_residual_after_constant_scaling": 9.205251526479086e-07,
+      "days_outside_single_rounding_bound": 1934,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "SMCI": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "SO": {
+      "median_new_old_price_ratio": 0.9918794637906478,
+      "max_relative_residual_after_constant_scaling": 9.392625090757328e-07,
+      "days_outside_single_rounding_bound": 1835,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "SPY": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 7.828015371090983e-07,
+      "days_outside_single_rounding_bound": 1307,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "SYK": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.136283208675789e-07,
+      "days_outside_single_rounding_bound": 1294,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "TGT": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.974675964516439e-07,
+      "days_outside_single_rounding_bound": 1329,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "TTD": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 0.0,
+      "days_outside_single_rounding_bound": 0,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "TXT": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 8.407010269583395e-07,
+      "days_outside_single_rounding_bound": 1281,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "UDR": {
+      "median_new_old_price_ratio": 0.9960208532644071,
+      "max_relative_residual_after_constant_scaling": 9.025245485129442e-07,
+      "days_outside_single_rounding_bound": 1881,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "VRSK": {
+      "median_new_old_price_ratio": 1.0,
+      "max_relative_residual_after_constant_scaling": 5.93376728951444e-07,
+      "days_outside_single_rounding_bound": 1186,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "WY": {
+      "median_new_old_price_ratio": 0.9898892623417765,
+      "max_relative_residual_after_constant_scaling": 9.172236077550691e-07,
+      "days_outside_single_rounding_bound": 1831,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    },
+    "YUM": {
+      "median_new_old_price_ratio": 0.9955121819972688,
+      "max_relative_residual_after_constant_scaling": 7.606932300143587e-07,
+      "days_outside_single_rounding_bound": 1759,
+      "old_high_identical": true,
+      "old_low_identical": true,
+      "old_volume_identical": true
+    }
+  },
+  "market_outcomes_2026_scored": false,
+  "scope": "Only samples through 2025 are converted to numerical values. Median scaling is a diagnostic, not recovery of pricing observations or a source repair. It cannot identify the true vendor adjustment history or prove a precision-only cause."
+}
