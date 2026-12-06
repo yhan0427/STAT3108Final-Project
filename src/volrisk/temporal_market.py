@@ -43,12 +43,17 @@ def build_market_inputs(stock, benchmark, origins, *, entity_start=None):
     return data[['date', *MARKET_FEATURES]], positions
 
 
-def build_market_targets(adjusted_close, origins, cutoff):
+def build_market_targets(adjusted_close, origins, cutoff, *, reference_calendar):
     """Construct 20-session targets once the execution window has matured."""
     cutoff = pd.Timestamp(cutoff)
     if not adjusted_close.index.is_monotonic_increasing or adjusted_close.index.has_duplicates or cutoff not in adjusted_close.index:
         raise ValueError('Outcome history requires unique ordered sessions through cutoff')
     prices = adjusted_close.loc[:cutoff].astype(float)
+    calendar = pd.DatetimeIndex(reference_calendar)
+    if calendar.hasnans or calendar.has_duplicates or not calendar.is_monotonic_increasing or cutoff not in calendar:
+        raise ValueError('Invalid reference calendar through cutoff')
+    if not prices.index.equals(calendar[(calendar >= prices.index[0]) & (calendar <= cutoff)]):
+        raise ValueError('Outcome sessions differ from the reference calendar')
     if not np.isfinite(prices).all() or (prices <= 0).any():
         raise ValueError('Nonfinite or nonpositive adjusted prices')
     origins = pd.DatetimeIndex(origins)

@@ -20,7 +20,7 @@ def read_prices(symbol):
 
 
 def main():
-    result_path = ROOT / 'results/TEMPORAL_MARKET_REHEARSAL_V1.json'
+    result_path = ROOT / 'results/TEMPORAL_MARKET_REHEARSAL_V2.json'
     if result_path.exists():
         raise FileExistsError('Preserve completed rehearsal')
     benchmark = read_prices('SPY')
@@ -43,7 +43,7 @@ def main():
             stock = read_prices(ticker)
             features, positions = build_market_inputs(stock, benchmark, group.date,
                 entity_start=spells.get(ticker, {}).get('start'))
-            targets = build_market_targets(stock.adj_close, group.date, '2025-12-31')
+            targets = build_market_targets(stock.adj_close, group.date, '2025-12-31', reference_calendar=benchmark.index)
             dates = ['target_start', 'target_end']
             if not np.array_equal(targets[dates].to_numpy(dtype='datetime64[D]'),
                                   group[dates].to_numpy(dtype='datetime64[D]')):

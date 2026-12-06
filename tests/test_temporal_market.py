@@ -17,7 +17,10 @@ def test_post_origin_prices_affect_targets_but_do_not_enter_features():
     second, _ = build_market_inputs(altered, stock, origins)
     pd.testing.assert_frame_equal(first, second)
     assert first.date.iloc[idx[-1]] == origins[-1]
-    assert not np.allclose(build_market_targets(stock.adj_close, origins, dates[-1]).target,
-                           build_market_targets(altered.adj_close, origins, dates[-1]).target)
+    assert not np.allclose(build_market_targets(stock.adj_close, origins, dates[-1], reference_calendar=dates).target,
+                           build_market_targets(altered.adj_close, origins, dates[-1], reference_calendar=dates).target)
     with pytest.raises(ValueError, match='immature'):
-        build_market_targets(stock.adj_close, origins, dates[561])
+        build_market_targets(stock.adj_close, origins, dates[561], reference_calendar=dates)
+
+    with pytest.raises(ValueError, match='reference calendar'):
+        build_market_targets(stock.adj_close.drop(dates[565]), origins, dates[-1], reference_calendar=dates)
