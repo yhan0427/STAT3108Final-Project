@@ -1,0 +1,1149 @@
+{
+  "checked_utc": "2026-12-06T17:04:31.784214+00:00",
+  "script_sha256": "61dff451806708f527f32ee60e64c7d5ca7b4a13365e90617e569954c37fdadd",
+  "candidate_config_sha256": "95a199a23b328833eaa8a8c11436c34063243264f368b5cf91d9ea2286ae3261",
+  "reference_roster_sha256": "0eca3c9fdb8abee8e60be9a9a3cbd05efa7f9c199ebe812e30521cbdbec34459",
+  "issuers_checked": 38,
+  "candidates_found": 38,
+  "listing_notice_leads": 2,
+  "issuer_metadata": [
+    {
+      "cohort": "original",
+      "symbol": "ABNB",
+      "cik": 1559720,
+      "provider_symbol_candidate": "ABNB",
+      "sec_tickers": [
+        "ABNB"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "4fabeb95e971f1f3e954410382cf5f6e15064af5352fc941199fab30989b7abf",
+      "original_10k_metadata": [
+        {
+          "cik": 1559720,
+          "accession": "0001559720-26-000004",
+          "form": "10-K",
+          "filing_date": "2026-02-12",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-12T21:04:39.000Z",
+          "primary_document": "abnb-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/abnb-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1559720/000155972026000004/0001559720-26-000004-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "AEE",
+      "cik": 1002910,
+      "provider_symbol_candidate": "AEE",
+      "sec_tickers": [
+        "AEE"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "3f9a041028d9853730615d6febc72fa37105da3163303a3c65798a116e759fd9",
+      "original_10k_metadata": [
+        {
+          "cik": 1002910,
+          "accession": "0001002910-26-000009",
+          "form": "10-K",
+          "filing_date": "2026-02-18",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T21:15:10.000Z",
+          "primary_document": "aee-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1002910/000100291026000009/aee-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1002910/000100291026000009/0001002910-26-000009-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "AWK",
+      "cik": 1410636,
+      "provider_symbol_candidate": "AWK",
+      "sec_tickers": [
+        "AWK"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "9a8bbef46a22b6a560694db1070455f3cfc350c9abacbe760c4160ff641a2939",
+      "original_10k_metadata": [
+        {
+          "cik": 1410636,
+          "accession": "0001410636-26-000034",
+          "form": "10-K",
+          "filing_date": "2026-02-18",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T21:29:02.000Z",
+          "primary_document": "awk-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/awk-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/0001410636-26-000034-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "BG",
+      "cik": 1996862,
+      "provider_symbol_candidate": "BG",
+      "sec_tickers": [
+        "BG"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "bfe850ef85fda716a8f2709ce09170522574f78931943aa25808e997ce155237",
+      "original_10k_metadata": [
+        {
+          "cik": 1996862,
+          "accession": "0001628280-26-009842",
+          "form": "10-K",
+          "filing_date": "2026-02-19",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-19T21:53:36.000Z",
+          "primary_document": "bg-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/bg-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026009842/0001628280-26-009842-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "CAG",
+      "cik": 23217,
+      "provider_symbol_candidate": "CAG",
+      "sec_tickers": [
+        "CAG"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "b7e0fa8562d4a95d3def9ad625d102f95f5f0a220814116ee53c4b865458243c",
+      "original_10k_metadata": [
+        {
+          "cik": 23217,
+          "accession": "0001104659-26-083905",
+          "form": "10-K",
+          "filing_date": "2026-07-15",
+          "report_period": "2026-05-31",
+          "acceptance_timestamp_raw": "2026-07-15T20:31:09.000Z",
+          "primary_document": "tmb-20260531x10k.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/23217/000110465926083905/tmb-20260531x10k.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/23217/000110465926083905/0001104659-26-083905-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "CSGP",
+      "cik": 1057352,
+      "provider_symbol_candidate": "CSGP",
+      "sec_tickers": [
+        "CSGP"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "e69c5ca3417694a73f8793feccaeacd00ebd93c4256a32996dcd3b1b58f0e23e",
+      "original_10k_metadata": [
+        {
+          "cik": 1057352,
+          "accession": "0001057352-26-000020",
+          "form": "10-K",
+          "filing_date": "2026-02-26",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-25T23:14:36.000Z",
+          "primary_document": "csgp-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1057352/000105735226000020/csgp-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1057352/000105735226000020/0001057352-26-000020-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "DDOG",
+      "cik": 1561550,
+      "provider_symbol_candidate": "DDOG",
+      "sec_tickers": [
+        "DDOG"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "07465d204179acd7d7fc8f2df84cc8b8ee36a78ab4feebedf45e35f896a665e0",
+      "original_10k_metadata": [
+        {
+          "cik": 1561550,
+          "accession": "0001628280-26-008819",
+          "form": "10-K",
+          "filing_date": "2026-02-18",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T14:09:12.000Z",
+          "primary_document": "ddog-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/ddog-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1561550/000162828026008819/0001628280-26-008819-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "EPAM",
+      "cik": 1352010,
+      "provider_symbol_candidate": "EPAM",
+      "sec_tickers": [
+        "EPAM"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "8bf22cacf3c5723f67cf284c4d199dd54fa05a4a76875dc8d1b784cd73fa1a99",
+      "original_10k_metadata": [
+        {
+          "cik": 1352010,
+          "accession": "0001352010-26-000015",
+          "form": "10-K",
+          "filing_date": "2026-02-26",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-26T21:08:12.000Z",
+          "primary_document": "epam-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1352010/000135201026000015/epam-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1352010/000135201026000015/0001352010-26-000015-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "FIX",
+      "cik": 1035983,
+      "provider_symbol_candidate": "FIX",
+      "sec_tickers": [
+        "FIX"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "780aff868b88cd9e603a5c28e1e256c122e5c2ff150c429a7799f246a79a631d",
+      "original_10k_metadata": [
+        {
+          "cik": 1035983,
+          "accession": "0001104659-26-017530",
+          "form": "10-K",
+          "filing_date": "2026-02-19",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-19T21:04:27.000Z",
+          "primary_document": "fix-20251231x10k.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926017530/fix-20251231x10k.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926017530/0001104659-26-017530-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "LH",
+      "cik": 920148,
+      "provider_symbol_candidate": "LH",
+      "sec_tickers": [
+        "LH"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "00db836a7e4a8a7433cf61248039dc2a5f1ce8860ac18692f32ebaf50234371e",
+      "original_10k_metadata": [
+        {
+          "cik": 920148,
+          "accession": "0000920148-26-000111",
+          "form": "10-K",
+          "filing_date": "2026-02-24",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-24T18:51:36.000Z",
+          "primary_document": "lh-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/920148/000092014826000111/lh-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/920148/000092014826000111/0000920148-26-000111-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "META",
+      "cik": 1326801,
+      "provider_symbol_candidate": "META",
+      "sec_tickers": [
+        "META",
+        "METAM"
+      ],
+      "sec_exchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "source_sha256": "b5251968dff0be3d809b1fc7aecc2a1d770cb1c06d79410420bd3a6292244d22",
+      "original_10k_metadata": [
+        {
+          "cik": 1326801,
+          "accession": "0001628280-26-003942",
+          "form": "10-K",
+          "filing_date": "2026-01-29",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-01-29T00:13:46.000Z",
+          "primary_document": "meta-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/0001628280-26-003942-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "OXY",
+      "cik": 797468,
+      "provider_symbol_candidate": "OXY",
+      "sec_tickers": [
+        "OXY",
+        "OXY-WT"
+      ],
+      "sec_exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "source_sha256": "1121cd7526097d3c1182853b643807aa77edad2db724753be881982ecdac8d3f",
+      "original_10k_metadata": [
+        {
+          "cik": 797468,
+          "accession": "0001628280-26-009059",
+          "form": "10-K",
+          "filing_date": "2026-02-18",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T21:17:36.000Z",
+          "primary_document": "oxy-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/oxy-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/797468/000162828026009059/0001628280-26-009059-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "PKG",
+      "cik": 75677,
+      "provider_symbol_candidate": "PKG",
+      "sec_tickers": [
+        "PKG"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "c5f0ce0a064119669b79be15dc602e8dfb71ee211cc866ddec33957dd5b6dbf1",
+      "original_10k_metadata": [
+        {
+          "cik": 75677,
+          "accession": "0001193125-26-074129",
+          "form": "10-K",
+          "filing_date": "2026-02-26",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-26T15:15:20.000Z",
+          "primary_document": "pkg-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/75677/000119312526074129/pkg-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/75677/000119312526074129/0001193125-26-074129-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "PODD",
+      "cik": 1145197,
+      "provider_symbol_candidate": "PODD",
+      "sec_tickers": [
+        "PODD"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "7739d59514b2a9b17fb941a5d431a35f730bbf89d6743462831653efc1bb6d81",
+      "original_10k_metadata": [
+        {
+          "cik": 1145197,
+          "accession": "0001145197-26-000028",
+          "form": "10-K",
+          "filing_date": "2026-02-18",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T21:03:03.000Z",
+          "primary_document": "podd-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/podd-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000028/0001145197-26-000028-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "SMCI",
+      "cik": 1375365,
+      "provider_symbol_candidate": "SMCI",
+      "sec_tickers": [
+        "SMCI",
+        "SMCIP"
+      ],
+      "sec_exchanges": [
+        "Nasdaq",
+        "Nasdaq"
+      ],
+      "source_sha256": "485858f00aa32c67befca04076deb7ed477dc868105ecba3aff2bbfad3a2fb18",
+      "original_10k_metadata": [
+        {
+          "cik": 1375365,
+          "accession": "0001375365-26-000022",
+          "form": "10-K",
+          "filing_date": "2026-08-31",
+          "report_period": "2026-06-30",
+          "acceptance_timestamp_raw": "2026-08-31T18:21:23.000Z",
+          "primary_document": "smci-20260630.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/smci-20260630.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536526000022/0001375365-26-000022-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "TXT",
+      "cik": 217346,
+      "provider_symbol_candidate": "TXT",
+      "sec_tickers": [
+        "TXT"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "9142d7f6f7eb3bb84551461898888a3846017b8e392efb31f7c2beedf600b4fe",
+      "original_10k_metadata": [
+        {
+          "cik": 217346,
+          "accession": "0000217346-26-000006",
+          "form": "10-K",
+          "filing_date": "2026-02-11",
+          "report_period": "2026-01-03",
+          "acceptance_timestamp_raw": "2026-02-11T19:32:54.000Z",
+          "primary_document": "txt-20260103.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/217346/000021734626000006/txt-20260103.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/217346/000021734626000006/0000217346-26-000006-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "UDR",
+      "cik": 74208,
+      "provider_symbol_candidate": "UDR",
+      "sec_tickers": [
+        "UDR"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "12ea4926aa95ffb4075e46fbbfb66ed413b7eb8454722d88f788d2a1f666db74",
+      "original_10k_metadata": [
+        {
+          "cik": 74208,
+          "accession": "0000074208-26-000013",
+          "form": "10-K",
+          "filing_date": "2026-02-17",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-17T20:06:14.000Z",
+          "primary_document": "udr-20251231x10k.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/74208/000007420826000013/udr-20251231x10k.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/74208/000007420826000013/0000074208-26-000013-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "VRSK",
+      "cik": 1442145,
+      "provider_symbol_candidate": "VRSK",
+      "sec_tickers": [
+        "VRSK"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "28c0be6eac53068ddd65984078e34457378368317d7de3714b92b50b71a3aec9",
+      "original_10k_metadata": [
+        {
+          "cik": 1442145,
+          "accession": "0001437749-26-004452",
+          "form": "10-K",
+          "filing_date": "2026-02-18",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T12:18:39.000Z",
+          "primary_document": "vrsk20251231_10k.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1442145/000143774926004452/vrsk20251231_10k.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1442145/000143774926004452/0001437749-26-004452-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "original",
+      "symbol": "YUM",
+      "cik": 1041061,
+      "provider_symbol_candidate": "YUM",
+      "sec_tickers": [
+        "YUM"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "88d7109b15ea0cfc481f7a7f169502e85b7c93a476057fa8197ea8feda62234e",
+      "original_10k_metadata": [
+        {
+          "cik": 1041061,
+          "accession": "0001041061-26-000084",
+          "form": "10-K",
+          "filing_date": "2026-02-20",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-20T21:54:25.000Z",
+          "primary_document": "yum-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000084/yum-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000084/0001041061-26-000084-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "ANET",
+      "cik": 1596532,
+      "provider_symbol_candidate": "ANET",
+      "sec_tickers": [
+        "ANET"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "6ab5b5da55921c06ef8c34fbcf698155edeaa1c39c220d219b1f6797a797c020",
+      "original_10k_metadata": [
+        {
+          "cik": 1596532,
+          "accession": "0001596532-26-000013",
+          "form": "10-K",
+          "filing_date": "2026-02-17",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-14T00:12:46.000Z",
+          "primary_document": "anet-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/anet-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000013/0001596532-26-000013-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "CDW",
+      "cik": 1402057,
+      "provider_symbol_candidate": "CDW",
+      "sec_tickers": [
+        "CDW"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "aa29e11b7737b91754e0477c0c30258abd39b5e329287970f222bc1adf0c0bda",
+      "original_10k_metadata": [
+        {
+          "cik": 1402057,
+          "accession": "0001402057-26-000011",
+          "form": "10-K",
+          "filing_date": "2026-02-20",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-20T21:05:58.000Z",
+          "primary_document": "cdw-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/cdw-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1402057/000140205726000011/0001402057-26-000011-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "CVS",
+      "cik": 64803,
+      "provider_symbol_candidate": "CVS",
+      "sec_tickers": [
+        "CVS"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "587651cbfcd8da43c277fa592a8107d330cba02f9e6e99605599322e20716bc7",
+      "original_10k_metadata": [
+        {
+          "cik": 64803,
+          "accession": "0000064803-26-000010",
+          "form": "10-K",
+          "filing_date": "2026-02-10",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-10T11:36:59.000Z",
+          "primary_document": "cvs-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000010/cvs-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/64803/000006480326000010/0000064803-26-000010-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "EFX",
+      "cik": 33185,
+      "provider_symbol_candidate": "EFX",
+      "sec_tickers": [
+        "EFX"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "965a0f42839f67ad956e9d4bfb3a1e417f7971fc786c9de132d1f01cd444b884",
+      "original_10k_metadata": [
+        {
+          "cik": 33185,
+          "accession": "0000033185-26-000010",
+          "form": "10-K",
+          "filing_date": "2026-02-19",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-19T21:37:30.000Z",
+          "primary_document": "efx-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000010/efx-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/33185/000003318526000010/0000033185-26-000010-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "IP",
+      "cik": 51434,
+      "provider_symbol_candidate": "IP",
+      "sec_tickers": [
+        "IP",
+        "INPAP"
+      ],
+      "sec_exchanges": [
+        "NYSE",
+        "OTC"
+      ],
+      "source_sha256": "4cd0e4d6a6a8903771f8ea77488b9b029324f717745237d7b10df2d89ea3b4bc",
+      "original_10k_metadata": [
+        {
+          "cik": 51434,
+          "accession": "0000051434-26-000055",
+          "form": "10-K",
+          "filing_date": "2026-02-27",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-27T21:25:22.000Z",
+          "primary_document": "ip-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000055/ip-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/51434/000005143426000055/0000051434-26-000055-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "KMB",
+      "cik": 55785,
+      "provider_symbol_candidate": "KMB",
+      "sec_tickers": [
+        "KMB"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "dca14d7fae6910b84122e81d98bae6f05ddba739ad45e87c2c8fc7c72d2b3756",
+      "original_10k_metadata": [
+        {
+          "cik": 55785,
+          "accession": "0001628280-26-007567",
+          "form": "10-K",
+          "filing_date": "2026-02-12",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-12T18:06:05.000Z",
+          "primary_document": "kmb-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/55785/000162828026007567/kmb-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/55785/000162828026007567/0001628280-26-007567-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "LEN",
+      "cik": 920760,
+      "provider_symbol_candidate": "LEN",
+      "sec_tickers": [
+        "LEN",
+        "LEN-B"
+      ],
+      "sec_exchanges": [
+        "NYSE",
+        "NYSE"
+      ],
+      "source_sha256": "645cd363c19c64346cf4ffb34e8633f0c9b8c1d00c2fa78c1bcd7452220780b5",
+      "original_10k_metadata": [
+        {
+          "cik": 920760,
+          "accession": "0001628280-26-003870",
+          "form": "10-K",
+          "filing_date": "2026-01-28",
+          "report_period": "2025-11-30",
+          "acceptance_timestamp_raw": "2026-01-28T21:54:24.000Z",
+          "primary_document": "len-20251130.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026003870/len-20251130.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026003870/0001628280-26-003870-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "LIN",
+      "cik": 1707925,
+      "provider_symbol_candidate": "LIN",
+      "sec_tickers": [
+        "LIN"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "e97a127c7d9936d790611f2583715c46300ffc24a0ce7f969e9bcc9d319f234f",
+      "original_10k_metadata": [
+        {
+          "cik": 1707925,
+          "accession": "0001628280-26-011430",
+          "form": "10-K",
+          "filing_date": "2026-02-25",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-25T15:13:21.000Z",
+          "primary_document": "lin-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/lin-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1707925/000162828026011430/0001628280-26-011430-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "NI",
+      "cik": 1111711,
+      "provider_symbol_candidate": "NI",
+      "sec_tickers": [
+        "NI"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "9577b6ab9c3d5f3ec95429f2f23064b4fd07eca3d48c0139c1d7096b63771431",
+      "original_10k_metadata": [
+        {
+          "cik": 1111711,
+          "accession": "0001111711-26-000027",
+          "form": "10-K",
+          "filing_date": "2026-02-11",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-11T11:37:59.000Z",
+          "primary_document": "nix-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000027/nix-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000027/0001111711-26-000027-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "NOC",
+      "cik": 1133421,
+      "provider_symbol_candidate": "NOC",
+      "sec_tickers": [
+        "NOC"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "94dbc7b38c39c4803327955db2aecdeb2d00c50f30a526adac1e17d219b06b01",
+      "original_10k_metadata": [
+        {
+          "cik": 1133421,
+          "accession": "0001133421-26-000003",
+          "form": "10-K",
+          "filing_date": "2026-01-27",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-01-27T21:02:49.000Z",
+          "primary_document": "noc-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/noc-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1133421/000113342126000003/0001133421-26-000003-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "RL",
+      "cik": 1037038,
+      "provider_symbol_candidate": "RL",
+      "sec_tickers": [
+        "RL"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "9a854c56fa317e3a61e918cd15bfa0feb8685cf1f799e0fc1111a5aa7a2143f6",
+      "original_10k_metadata": [
+        {
+          "cik": 1037038,
+          "accession": "0001628280-26-037074",
+          "form": "10-K",
+          "filing_date": "2026-05-21",
+          "report_period": "2026-03-28",
+          "acceptance_timestamp_raw": "2026-05-21T14:07:12.000Z",
+          "primary_document": "rl-20260328.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1037038/000162828026037074/rl-20260328.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1037038/000162828026037074/0001628280-26-037074-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "RVTY",
+      "cik": 31791,
+      "provider_symbol_candidate": "RVTY",
+      "sec_tickers": [
+        "RVTY"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "77cf802e5b0a35d0fc4edeed3d9d6dd1e4543b985d2c0b58a3216f9782763969",
+      "original_10k_metadata": [
+        {
+          "cik": 31791,
+          "accession": "0000031791-26-000012",
+          "form": "10-K",
+          "filing_date": "2026-02-24",
+          "report_period": "2025-12-28",
+          "acceptance_timestamp_raw": "2026-02-24T21:10:08.000Z",
+          "primary_document": "revv-20251228.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000012/revv-20251228.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/31791/000003179126000012/0000031791-26-000012-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": [
+        {
+          "accession": "0000876661-26-000629",
+          "filed": "2026-07-20",
+          "form": "25-NSE",
+          "items": ""
+        }
+      ]
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "SBAC",
+      "cik": 1034054,
+      "provider_symbol_candidate": "SBAC",
+      "sec_tickers": [
+        "SBAC"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "6da48ba754b3c80f7a10506529913a4b9d4d13f841dca76ae62d2e741998571c",
+      "original_10k_metadata": [
+        {
+          "cik": 1034054,
+          "accession": "0001034054-26-000002",
+          "form": "10-K",
+          "filing_date": "2026-02-27",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-27T17:59:51.000Z",
+          "primary_document": "sbac-20251231x10k.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1034054/000103405426000002/sbac-20251231x10k.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1034054/000103405426000002/0001034054-26-000002-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "SLB",
+      "cik": 87347,
+      "provider_symbol_candidate": "SLB",
+      "sec_tickers": [
+        "SLB"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "7f745eae1ba037487f8d5602079964f10c0797e7a1c08ea2b933228d80b7768b",
+      "original_10k_metadata": [
+        {
+          "cik": 87347,
+          "accession": "0001193125-26-021017",
+          "form": "10-K",
+          "filing_date": "2026-01-23",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-01-23T21:01:25.000Z",
+          "primary_document": "slb-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/slb-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526021017/0001193125-26-021017-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "SO",
+      "cik": 92122,
+      "provider_symbol_candidate": "SO",
+      "sec_tickers": [
+        "SO",
+        "SOJC",
+        "SOJD",
+        "SOJE",
+        "SOJF",
+        "SOMN"
+      ],
+      "sec_exchanges": [
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE",
+        "NYSE"
+      ],
+      "source_sha256": "06a8c0d62dfa0fc203e68a0ee6c6be423098a7812010cedb6f7dfdbb2e089027",
+      "original_10k_metadata": [
+        {
+          "cik": 92122,
+          "accession": "0000092122-26-000006",
+          "form": "10-K",
+          "filing_date": "2026-02-19",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-18T22:46:14.000Z",
+          "primary_document": "so-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000006/so-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/92122/000009212226000006/0000092122-26-000006-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "SYK",
+      "cik": 310764,
+      "provider_symbol_candidate": "SYK",
+      "sec_tickers": [
+        "SYK"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "5f7fb20706afbf705d39045189519398b2522b519e1ab4702ba9865dccd95d7b",
+      "original_10k_metadata": [
+        {
+          "cik": 310764,
+          "accession": "0000310764-26-000010",
+          "form": "10-K",
+          "filing_date": "2026-02-11",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-11T16:43:02.000Z",
+          "primary_document": "syk-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/310764/000031076426000010/syk-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/310764/000031076426000010/0000310764-26-000010-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "TGT",
+      "cik": 27419,
+      "provider_symbol_candidate": "TGT",
+      "sec_tickers": [
+        "TGT"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "51664a8ce1c8450d2ec30994d2b4515541f34297df615d2a0f33f1be6f129f2d",
+      "original_10k_metadata": [
+        {
+          "cik": 27419,
+          "accession": "0000027419-26-000016",
+          "form": "10-K",
+          "filing_date": "2026-03-11",
+          "report_period": "2026-01-31",
+          "acceptance_timestamp_raw": "2026-03-11T20:42:00.000Z",
+          "primary_document": "tgt-20260131.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/tgt-20260131.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000016/0000027419-26-000016-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "TTD",
+      "cik": 1671933,
+      "provider_symbol_candidate": "TTD",
+      "sec_tickers": [
+        "TTD"
+      ],
+      "sec_exchanges": [
+        "Nasdaq"
+      ],
+      "source_sha256": "d0a24bca384e68b49658abcd0a04d1ac20e7dcee170640891ed3aa35cd7b2568",
+      "original_10k_metadata": [
+        {
+          "cik": 1671933,
+          "accession": "0001671933-26-000014",
+          "form": "10-K",
+          "filing_date": "2026-02-27",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-27T21:13:39.000Z",
+          "primary_document": "ttd-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/1671933/000167193326000014/ttd-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/1671933/000167193326000014/0001671933-26-000014-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": [
+        {
+          "accession": "0001671933-26-000025",
+          "filed": "2026-03-25",
+          "form": "8-K",
+          "items": "3.01,5.02,9.01"
+        }
+      ]
+    },
+    {
+      "cohort": "transfer",
+      "symbol": "WY",
+      "cik": 106535,
+      "provider_symbol_candidate": "WY",
+      "sec_tickers": [
+        "WY"
+      ],
+      "sec_exchanges": [
+        "NYSE"
+      ],
+      "source_sha256": "0180d2d190b3b40f3bbb21b215ca6b416c2ed9eb415ba2c4bac190201310f148",
+      "original_10k_metadata": [
+        {
+          "cik": 106535,
+          "accession": "0001193125-26-051422",
+          "form": "10-K",
+          "filing_date": "2026-02-13",
+          "report_period": "2025-12-31",
+          "acceptance_timestamp_raw": "2026-02-13T21:17:22.000Z",
+          "primary_document": "wy-20251231.htm",
+          "document_url": "https://www.sec.gov/Archives/edgar/data/106535/000119312526051422/wy-20251231.htm",
+          "index_url": "https://www.sec.gov/Archives/edgar/data/106535/000119312526051422/0001193125-26-051422-index.htm",
+          "primary_text_candidate": true,
+          "status": "original_10k_metadata_only"
+        }
+      ],
+      "selected_listing_notice_leads": []
+    }
+  ],
+  "market_outcomes_2026_accessed": false,
+  "scope": "Inventory of original 10-K metadata and selected listing-notice leads in hash-verified cached SEC recent submissions. A current ticker match is insufficient to establish continuous security identity during the window. No filing extraction, source completeness certification, forecast scoring or market data access."
+}

@@ -1,0 +1,12 @@
+{
+  "checked_utc": "2026-12-06T17:03:26.717981+00:00",
+  "script_sha256": "46b017146ed1de988fb687de0a702ea928e2da2d48845dcdd0556e169105bc4c",
+  "validator_sha256": "9cc5ce5fd9152c11ff4be0c31ca1a8b1e8a3f50491906541c22977e71a0aaede",
+  "candidate_config_sha256": "95a199a23b328833eaa8a8c11436c34063243264f368b5cf91d9ea2286ae3261",
+  "symbols_checked": 39,
+  "compared_returns": 113685,
+  "max_absolute_return_difference": 0.0,
+  "max_absolute_market_feature_difference": 0.0,
+  "market_outcomes_2026_accessed": false,
+  "scope": "Pre-2026 cache-copy rehearsal using historical SPY dates. Tests distinct input directories and roster coverage; it is not a test of an independent provider snapshot, exchange calendar or security identity."
+}

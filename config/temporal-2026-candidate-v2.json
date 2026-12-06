@@ -17,16 +17,40 @@
   },
   "forecast_contrasts": {
     "primary": [
-      ["Ridge_financial_calibrated", "Ridge_filing_age_calibrated"],
-      ["LSTM_financial_calibrated", "LSTM_filing_age_calibrated"]
+      [
+        "Ridge_financial_calibrated",
+        "Ridge_filing_age_calibrated"
+      ],
+      [
+        "LSTM_financial_calibrated",
+        "LSTM_filing_age_calibrated"
+      ]
     ],
     "secondary": [
-      ["Ridge_all_calibrated", "Ridge_financial_text_control_calibrated"],
-      ["LSTM_all_calibrated", "LSTM_financial_text_control_calibrated"],
-      ["Ridge_text_calibrated", "Ridge_text_control_calibrated"],
-      ["LSTM_text_calibrated", "LSTM_text_control_calibrated"],
-      ["Ridge_financial_calibrated", "Ridge_market_calibrated"],
-      ["LSTM_financial_calibrated", "LSTM_market_calibrated"]
+      [
+        "Ridge_all_calibrated",
+        "Ridge_financial_text_control_calibrated"
+      ],
+      [
+        "LSTM_all_calibrated",
+        "LSTM_financial_text_control_calibrated"
+      ],
+      [
+        "Ridge_text_calibrated",
+        "Ridge_text_control_calibrated"
+      ],
+      [
+        "LSTM_text_calibrated",
+        "LSTM_text_control_calibrated"
+      ],
+      [
+        "Ridge_financial_calibrated",
+        "Ridge_market_calibrated"
+      ],
+      [
+        "LSTM_financial_calibrated",
+        "LSTM_market_calibrated"
+      ]
     ]
   },
   "bootstrap": {
@@ -45,11 +69,39 @@
     "correlation_lookback_sessions": 60,
     "primary_cost_bps": 10,
     "primary_cash_yield": 0.0,
-    "cost_bps_grid": [0, 10, 25],
-    "cash_yield_grid": [0.0, 0.04]
+    "cost_bps_grid": [
+      0,
+      10,
+      25
+    ],
+    "cash_yield_grid": [
+      0.0,
+      0.04
+    ]
   },
-  "overlapping_adjusted_return_tolerance": 0.000001,
+  "overlapping_adjusted_return_tolerance": 1e-06,
   "financial_staleness_days": 180,
   "text_staleness_days": 550,
-  "historical_foundation_model_allowed": false
+  "historical_foundation_model_allowed": false,
+  "reference_calendar": {
+    "timezone": "America/New_York",
+    "expected_closed_dates_through_cutoff": [
+      "2026-01-01",
+      "2026-01-19",
+      "2026-02-16",
+      "2026-04-03",
+      "2026-05-25",
+      "2026-06-19",
+      "2026-07-03",
+      "2026-09-07"
+    ],
+    "scheduled_sessions_through_cutoff": 209,
+    "last_scheduled_origin": "2026-10-01",
+    "sources": [
+      "https://www.nyse.com/trade/hours-calendars",
+      "https://www.nasdaq.com/market-activity/stock-market-holiday-schedule"
+    ],
+    "interpretation": "Published regular session calendar. Any extraordinary closing or security-specific gap requires documented review."
+  },
+  "overlapping_market_feature_tolerance": 1e-06
 }
