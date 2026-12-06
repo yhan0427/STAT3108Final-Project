@@ -1,0 +1,237 @@
+{
+  "checked_utc": "2026-12-06T22:42:39.112961+00:00",
+  "source_sha256": "c47b7ebccec46f2ecd7856f0410e5e78cb3d3af6d95385a7dcb9b68f6403e5b9",
+  "fitting_origins": 37730,
+  "fitting_issuers": 80,
+  "eligible_signal_rows": 1301,
+  "skipped_earnings_issuers": {
+    "ACN": "overlapping tagged fiscal periods",
+    "AEE": "overlapping tagged fiscal periods",
+    "BALL": "overlapping tagged fiscal periods",
+    "BAX": "overlapping tagged fiscal periods",
+    "BBY": "overlapping tagged fiscal periods",
+    "BR": "overlapping tagged fiscal periods",
+    "CAG": "overlapping tagged fiscal periods",
+    "CAH": "overlapping tagged fiscal periods",
+    "CSX": "overlapping tagged fiscal periods",
+    "DPZ": "overlapping tagged fiscal periods",
+    "EIX": "overlapping tagged fiscal periods",
+    "GRMN": "overlapping tagged fiscal periods",
+    "HD": "overlapping tagged fiscal periods",
+    "HSY": "overlapping tagged fiscal periods",
+    "IP": "overlapping tagged fiscal periods",
+    "LEN": "overlapping tagged fiscal periods",
+    "MSI": "overlapping tagged fiscal periods",
+    "NI": "overlapping tagged fiscal periods",
+    "NVDA": "overlapping tagged fiscal periods",
+    "POOL": "overlapping tagged fiscal periods",
+    "SBUX": "overlapping tagged fiscal periods",
+    "SNA": "overlapping tagged fiscal periods",
+    "SWK": "overlapping tagged fiscal periods",
+    "TXT": "overlapping tagged fiscal periods",
+    "VRSK": "overlapping tagged fiscal periods",
+    "YUM": "overlapping tagged fiscal periods"
+  },
+  "results": {
+    "original": {
+      "origins": 9139,
+      "firms": 19,
+      "earnings_coverage": 0.6288434183171026,
+      "contrasts": {
+        "earnings_forecast_minus_earnings_availability": {
+          "20": {
+            "mean_difference": -0.0008399985162278721,
+            "ci95_low": -0.00203532511714726,
+            "ci95_high": 0.0002896776348135124,
+            "block_days": 20,
+            "replicates": 1000
+          },
+          "60": {
+            "mean_difference": -0.0008399985162278721,
+            "ci95_low": -0.002170255448466433,
+            "ci95_high": 0.0005540835895098999,
+            "block_days": 60,
+            "replicates": 1000
+          }
+        },
+        "earnings_forecast_minus_earnings_naive": {
+          "20": {
+            "mean_difference": 0.0008121765465101788,
+            "ci95_low": -0.00010178119484925435,
+            "ci95_high": 0.0018004660813643403,
+            "block_days": 20,
+            "replicates": 1000
+          },
+          "60": {
+            "mean_difference": 0.0008121765465101788,
+            "ci95_low": 9.580667036140195e-05,
+            "ci95_high": 0.0015446341394360465,
+            "block_days": 60,
+            "replicates": 1000
+          }
+        },
+        "earnings_and_dispersion_minus_earnings_forecast": {
+          "20": {
+            "mean_difference": 0.008259919591804816,
+            "ci95_low": 0.0019214720569539377,
+            "ci95_high": 0.016332053972249922,
+            "block_days": 20,
+            "replicates": 1000
+          },
+          "60": {
+            "mean_difference": 0.008259919591804816,
+            "ci95_low": 0.002661802058535472,
+            "ci95_high": 0.01600232456262616,
+            "block_days": 60,
+            "replicates": 1000
+          }
+        }
+      },
+      "scores": {
+        "Ridge_financial_calibrated": {
+          "n": 9139,
+          "mae": 0.1117277368713647,
+          "rmse": 0.19575135635794838,
+          "qlike": 0.28709549117347727,
+          "r2_vs_persistence": -0.010689931895800697
+        },
+        "recalibrated_financial": {
+          "n": 9139,
+          "mae": 0.0978129822488003,
+          "rmse": 0.16689936762610566,
+          "qlike": 0.3042085834482155,
+          "r2_vs_persistence": 0.26528693649528723
+        },
+        "earnings_availability": {
+          "n": 9139,
+          "mae": 0.09678692638341051,
+          "rmse": 0.16496157162706016,
+          "qlike": 0.29651194879836684,
+          "r2_vs_persistence": 0.28224876127187715
+        },
+        "earnings_naive": {
+          "n": 9139,
+          "mae": 0.0980862611795719,
+          "rmse": 0.16866353971224318,
+          "qlike": 0.2948597737356288,
+          "r2_vs_persistence": 0.24967260935568347
+        },
+        "earnings_forecast": {
+          "n": 9139,
+          "mae": 0.09743777187657839,
+          "rmse": 0.1669057199905017,
+          "qlike": 0.295671950282139,
+          "r2_vs_persistence": 0.2652310075365273
+        },
+        "earnings_and_dispersion": {
+          "n": 9139,
+          "mae": 0.09706020841756988,
+          "rmse": 0.16874562945227134,
+          "qlike": 0.3039318698739438,
+          "r2_vs_persistence": 0.24894205229870292
+        }
+      }
+    },
+    "transfer": {
+      "origins": 9139,
+      "firms": 19,
+      "earnings_coverage": 0.7475653791443265,
+      "contrasts": {
+        "earnings_forecast_minus_earnings_availability": {
+          "20": {
+            "mean_difference": -0.0019048342299556576,
+            "ci95_low": -0.003810023839810346,
+            "ci95_high": -0.0005217387914308625,
+            "block_days": 20,
+            "replicates": 1000
+          },
+          "60": {
+            "mean_difference": -0.0019048342299556576,
+            "ci95_low": -0.003938744332167421,
+            "ci95_high": -0.00026691292394464704,
+            "block_days": 60,
+            "replicates": 1000
+          }
+        },
+        "earnings_forecast_minus_earnings_naive": {
+          "20": {
+            "mean_difference": 0.0023864558297369606,
+            "ci95_low": 0.0007467288177173515,
+            "ci95_high": 0.004557706353170445,
+            "block_days": 20,
+            "replicates": 1000
+          },
+          "60": {
+            "mean_difference": 0.0023864558297369606,
+            "ci95_low": 0.0006785313819099138,
+            "ci95_high": 0.0043596690162880595,
+            "block_days": 60,
+            "replicates": 1000
+          }
+        },
+        "earnings_and_dispersion_minus_earnings_forecast": {
+          "20": {
+            "mean_difference": 0.009735507852173184,
+            "ci95_low": 0.003026082536329893,
+            "ci95_high": 0.01807856909754246,
+            "block_days": 20,
+            "replicates": 1000
+          },
+          "60": {
+            "mean_difference": 0.009735507852173184,
+            "ci95_low": 0.0030655311173260116,
+            "ci95_high": 0.018031001099998254,
+            "block_days": 60,
+            "replicates": 1000
+          }
+        }
+      },
+      "scores": {
+        "Ridge_financial_calibrated": {
+          "n": 9139,
+          "mae": 0.08664695267745262,
+          "rmse": 0.13991003417744033,
+          "qlike": 0.3083182559466049,
+          "r2_vs_persistence": 0.40009429470896096
+        },
+        "recalibrated_financial": {
+          "n": 9139,
+          "mae": 0.08080299012314184,
+          "rmse": 0.13882270481546466,
+          "qlike": 0.34372175027344615,
+          "r2_vs_persistence": 0.40938255473639207
+        },
+        "earnings_availability": {
+          "n": 9139,
+          "mae": 0.08043056810638347,
+          "rmse": 0.13797520154565224,
+          "qlike": 0.3332599711658654,
+          "r2_vs_persistence": 0.4165719018110231
+        },
+        "earnings_naive": {
+          "n": 9139,
+          "mae": 0.08066525236681539,
+          "rmse": 0.13795019140322257,
+          "qlike": 0.32896868110617283,
+          "r2_vs_persistence": 0.41678339340068793
+        },
+        "earnings_forecast": {
+          "n": 9139,
+          "mae": 0.08053445528514273,
+          "rmse": 0.13797360619614385,
+          "qlike": 0.3313551369359098,
+          "r2_vs_persistence": 0.4165853936028543
+        },
+        "earnings_and_dispersion": {
+          "n": 9139,
+          "mae": 0.08004412549520408,
+          "rmse": 0.1385595778656024,
+          "qlike": 0.341090644788083,
+          "r2_vs_persistence": 0.4116193658720313
+        }
+      }
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Exploratory fixed-penalty stacking on the original non-held 2022\u201323 volatility validation data. Earnings forecasts use only previously filed non-held issuer labels; held issuer prior public financial facts can supply inputs. The archived financial model is shared across stacks. Same evaluation rows for all models and no 2026 access. Forecast scale/dispersion use SEC net income, not analyst expectation or calibrated prediction uncertainty. Study does not establish trading value or independent temporal confirmation."
+}

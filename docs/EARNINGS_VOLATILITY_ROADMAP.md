@@ -65,3 +65,5 @@ If data and validation support it, extend Portfolio Risk Lab with an earnings-ev
 - New research choices made after inspecting a test set require a later unseen evaluation period for fresh confirmation.
 
 This roadmap is a planned extension, not a commitment to positive findings or to a particular model architecture. Its final size and timing depend on data access and the course deadline.
+
+The first joint predictive comparison is recorded in the [earnings and volatility pilot](../results/EARNINGS_VOLATILITY_PILOT_V1.md). It uses the same historical evaluation rows for every stack, with strong controls for signal availability, age and a trailing earnings mean. The Ridge earnings forecast did not beat the simple earnings value or the archived financial-volatility model. The application stage has yet to be evaluated for this signal.
