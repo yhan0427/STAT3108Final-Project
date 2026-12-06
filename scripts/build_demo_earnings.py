@@ -1,6 +1,7 @@
 """Build the reference-universe historical earnings replay from SEC filing facts."""
 import argparse
 from collections import Counter, defaultdict
+from datetime import date
 import gzip
 import json
 from pathlib import Path
@@ -22,13 +23,10 @@ from volrisk.earnings_labels import add_derived_net_income_q4, first_reported_qu
 from volrisk.demo_earnings import ARCHIVE, CATALOGUE, FIRST_DATE, METRICS, REFERENCE_DATE
 from volrisk.io import read_json, sha256
 
-CUTOFF = REFERENCE_DATE
-
-
-def quarters_from_source(payload, lower):
-    direct = first_reported_quarters(payload, 'NetIncomeLoss', 'USD', CUTOFF,
+def quarters_from_source(payload, lower, cutoff):
+    direct = first_reported_quarters(payload, 'NetIncomeLoss', 'USD', cutoff,
                                      max_filing_lag_days=120, skip_conflicts=True)
-    quarters = add_derived_net_income_q4(payload, direct, CUTOFF, as_of_overlap=True,
+    quarters = add_derived_net_income_q4(payload, direct, cutoff, as_of_overlap=True,
                                          source_start=lower)
     return quarters.loc[quarters.start.ge(pd.Timestamp(lower))].sort_values(['filed', 'end', 'start'])
 
@@ -56,20 +54,20 @@ def observed_history(quarters):
         yield filed, pd.DataFrame(chain[::-1])
 
 
-def fallback_records(payload, lower, ticker):
+def fallback_records(payload, lower, ticker, cutoff):
     """Keep alternate accounting targets explicit and outside the model's training panel."""
     concepts = {'common': 'NetIncomeLossAvailableToCommonStockholdersBasic',
                 'consolidated': 'ProfitLoss'}
     rows = []
     for key, tag in concepts.items():
-        facts = first_reported_quarters(payload, tag, 'USD', CUTOFF, max_filing_lag_days=120,
+        facts = first_reported_quarters(payload, tag, 'USD', cutoff, max_filing_lag_days=120,
                                        skip_conflicts=True)
         for row in facts.loc[facts.start.ge(pd.Timestamp(lower))].itertuples(index=False):
             rows.append((row, key, 'alternate_metric_persistence', 1))
     if ticker == 'PSKY':
         # The original November 2025 filing separates the post-merger successor period.
         # Extend its observed 54-day rate to 91 days without crossing the merger.
-        rows_source = first_reported_quarters(payload, 'NetIncomeLoss', 'USD', CUTOFF,
+        rows_source = first_reported_quarters(payload, 'NetIncomeLoss', 'USD', cutoff,
                                               min_days=54, max_days=54, max_filing_lag_days=120,
                                               skip_conflicts=True)
         successor = rows_source.loc[rows_source.start.eq(pd.Timestamp('2025-08-08')) &
@@ -78,7 +76,7 @@ def fallback_records(payload, lower, ticker):
                     for row in successor.itertuples(index=False))
     for row, key, method, multiplier in rows:
         issued = row.filed + pd.Timedelta(days=1)
-        if pd.Timestamp(FIRST_DATE) <= issued <= pd.Timestamp(CUTOFF):
+        if pd.Timestamp(FIRST_DATE) <= issued <= pd.Timestamp(cutoff):
             yield issued, {
                 'issued_on': str(issued.date()), 'latest_fiscal_end': str(row.end.date()),
                 'latest_filing_date': str(row.filed.date()), 'accession': row.accession,
@@ -89,9 +87,19 @@ def fallback_records(payload, lower, ticker):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--fetch-missing', action='store_true',
-                        help='Acquire SEC Company Facts absent from the existing financial audit')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--fetch-missing', action='store_true',
+                      help='Acquire SEC Company Facts absent from the existing financial audit')
+    mode.add_argument('--audit-cutoff', metavar='YYYY-MM-DD',
+                      help='Rebuild through an earlier cutoff and compare with the published archive')
     args = parser.parse_args()
+    cutoff = args.audit_cutoff or REFERENCE_DATE
+    try:
+        canonical = date.fromisoformat(cutoff).isoformat()
+    except ValueError:
+        parser.error('Cutoff must be an ISO date within the earnings replay')
+    if not FIRST_DATE <= cutoff <= REFERENCE_DATE or cutoff != canonical:
+        parser.error('Cutoff must be an ISO date within the earnings replay')
     user_agent = ''
     if args.fetch_missing:
         user_agent = read_json(ROOT / '.local.json')['sec_user_agent']
@@ -126,19 +134,19 @@ def main():
         lower = max('2010-01-01', spells.get(ticker, {}).get('start', '2010-01-01'))
         if ticker == 'PSKY':
             lower = '2025-08-07'
-        alternatives[issuer].extend(fallback_records(payload, lower, ticker))
-        quarters = quarters_from_source(payload, lower)
+        alternatives[issuer].extend(fallback_records(payload, lower, ticker, cutoff))
+        quarters = quarters_from_source(payload, lower, cutoff)
         for filed, chain in observed_history(quarters):
             issued = filed + pd.Timedelta(days=1)
             if chain is None:
-                if pd.Timestamp(FIRST_DATE) <= issued <= pd.Timestamp(CUTOFF):
+                if pd.Timestamp(FIRST_DATE) <= issued <= pd.Timestamp(cutoff):
                     forecasts[(issuer, issued)] = {'issued_on': str(issued.date()), 'method': 'unavailable'}
                 continue
             latest = chain.iloc[-1]
             previous = consecutive_examples(chain, issuer) if len(chain) == 5 and ticker in training else None
             if previous is not None and not previous.empty:
                 labels.extend(previous.to_dict('records'))
-            if not pd.Timestamp(FIRST_DATE) <= issued <= pd.Timestamp(CUTOFF):
+            if not pd.Timestamp(FIRST_DATE) <= issued <= pd.Timestamp(cutoff):
                 continue
             values = chain.value.tail(4).to_numpy(dtype=float)
             forecasts[(issuer, issued)] = {
@@ -191,13 +199,28 @@ def main():
                 current = best
         if emitted:
             by_issuer[issuer] = emitted
-    output = {'reference_date': CUTOFF, 'roster_sha256': sha256(ROOT / CATALOGUE),
+    path = ROOT / ARCHIVE
+    if args.audit_cutoff:
+        with gzip.open(path, 'rt', encoding='utf-8') as baseline:
+            full = json.load(baseline)
+        if full['source_sha256'] != hashes or full['roster_sha256'] != sha256(ROOT / CATALOGUE):
+            raise ValueError('Audit inputs differ from the published archive')
+        expected = {issuer: subset for issuer, rows in full['forecasts'].items()
+                    if (subset := [row for row in rows if row['issued_on'] <= cutoff])}
+        if expected != by_issuer:
+            changed = sorted(issuer for issuer in set(expected) | set(by_issuer)
+                             if expected.get(issuer) != by_issuer.get(issuer))
+            raise ValueError(f'Cutoff audit changed predictions for {len(changed)} issuers: {changed}')
+        print(cutoff, sum(map(len, by_issuer.values())), 'archived rows matched across',
+              len(by_issuer), 'issuers')
+        return
+    output = {'reference_date': cutoff, 'roster_sha256': sha256(ROOT / CATALOGUE),
               'builder_sha256': sha256(Path(__file__)), 'source_sha256': hashes,
               'unavailable': unavailable, 'forecasts': by_issuer}
     content = json.dumps(output, separators=(',', ':'), allow_nan=False).encode()
-    (ROOT / ARCHIVE).write_bytes(gzip.compress(content, mtime=0))
+    path.write_bytes(gzip.compress(content, mtime=0))
     print(len(roster), 'securities;', len(primary), 'issuers;', len(hashes), 'sources;')
-    print(len(forecasts), 'forecast origins across', len(by_issuer), 'issuers;',
+    print(sum(map(len, by_issuer.values())), 'archived rows across', len(by_issuer), 'issuers;',
           Counter(rows[-1]['method'] for rows in by_issuer.values()))
 
 
