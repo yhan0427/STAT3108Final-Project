@@ -1,0 +1,583 @@
+{
+  "checked_utc": "2026-12-06T22:32:10.995073+00:00",
+  "script_sha256": "fbd2cde6d6f9659b98a13bae4a656e69c2ed48620a1c92142634ae3f56e3a890",
+  "candidate_config_sha256": "95a199a23b328833eaa8a8c11436c34063243264f368b5cf91d9ea2286ae3261",
+  "receipt_sha256": "343761d7ab5c8da394570b5cd6fd9ad68c5386c718764bdb53b9b538693f109a",
+  "structured_features_sha256": "f21ffe2a924988e5e14604da0d1e7fe57529878453f5a8049898f9f01bb05b2a",
+  "issuers": 38,
+  "origins_per_issuer": 188,
+  "coverage": {
+    "ABNB": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "AEE": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "AWK": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 156,
+        "filing_age_days": 188
+      }
+    },
+    "BG": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "CAG": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 0,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "CSGP": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "DDOG": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "EPAM": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "FIX": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "LH": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "META": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "OXY": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "PKG": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "PODD": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 0,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "SMCI": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "TXT": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 0,
+        "current_ratio": 0,
+        "current_liabilities_to_assets": 0,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "UDR": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 0,
+        "current_liabilities_to_assets": 0,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "VRSK": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "YUM": {
+      "cohort": "original",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 136,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "ANET": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "CDW": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "CVS": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "EFX": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "IP": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "KMB": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "LEN": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 49,
+        "current_ratio": 0,
+        "current_liabilities_to_assets": 0,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "LIN": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "NI": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "NOC": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "RL": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "RVTY": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "SBAC": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "SLB": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 0,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "SO": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 49,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "SYK": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 0,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "TGT": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 0,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "TTD": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    },
+    "WY": {
+      "cohort": "transfer",
+      "origins": 188,
+      "origins_with_filing": 188,
+      "available_by_feature": {
+        "parent_equity_to_assets": 188,
+        "cash_to_assets": 188,
+        "current_ratio": 188,
+        "current_liabilities_to_assets": 188,
+        "income_to_assets": 188,
+        "cfo_to_assets": 188,
+        "revenue_growth": 188,
+        "filing_age_days": 188
+      }
+    }
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Calendar-based accounting inputs only. No market session or security continuity certification, 2026 price, label, model fitting or forecast evaluation."
+}

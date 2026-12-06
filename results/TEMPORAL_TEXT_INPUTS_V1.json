@@ -1,0 +1,22 @@
+{
+  "checked_utc": "2026-12-06T22:32:45.136771+00:00",
+  "script_sha256": "76d56cfb9d631c5f9a69756a0bce9c5acae4ad5a385f7b6dfd0720f6d7c0acfa",
+  "encoder_receipt_sha256": "776b958b75c3a9278a15bf5093de0110c895f049ba3f233d66fac1a74611a637",
+  "pca_sha256": "aacee8322527a5ff1aa8849a15684bf0aa29867df1be64f901406bab1d984453",
+  "cohorts": {
+    "original": {
+      "count": 3572,
+      "sum": 3384
+    },
+    "transfer": {
+      "count": 3572,
+      "sum": 2761
+    }
+  },
+  "output_sha256": {
+    "origins.csv": "f127919c0f099aee12456ad29cc8aeab5c3e6a75e62efdebba328ed8a010b782",
+    "reduced.npy": "c08b7f7b8312b7af7e28a9bfd4d65a3e7f4dd78c69ca742d6842f2f35fa26bc5"
+  },
+  "market_outcomes_2026_accessed": false,
+  "scope": "Candidate text inputs on scheduled dates, assembled from review-bound filings with frozen encoding and PCA. No fit, price, realized target or forecast score."
+}
