@@ -35,6 +35,7 @@ def issuance_rows(quarters, ticker):
         latest, year_ago = values[-1] / scale, values[0] / scale
         rows.append({'ticker': ticker, 'earnings_origin': origin, 'latest': latest, 'year_ago': year_ago,
             'trailing_mean': values.mean() / scale, 'annual_change': latest - year_ago,
+            'scale_usd': float(scale), 'latest_fiscal_end': history.end.iloc[-1],
             'earnings_dispersion': float(np.std(values / scale))})
     return rows
 

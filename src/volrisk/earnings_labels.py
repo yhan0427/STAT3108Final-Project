@@ -3,7 +3,8 @@ import math
 import pandas as pd
 
 
-def first_reported_quarters(payload, concept, unit, cutoff, *, min_days=70, max_days=105):
+def first_reported_quarters(payload, concept, unit, cutoff, *, min_days=70, max_days=105,
+                            max_filing_lag_days=None, skip_conflicts=False):
     """Return earliest unambiguous filed facts per exact start/end pair.
 
     This is a candidate extraction primitive, not a validated fiscal-quarter
@@ -29,6 +30,8 @@ def first_reported_quarters(payload, concept, unit, cutoff, *, min_days=70, max_
                 not min_days <= (end - start).days + 1 <= max_days or
                 filed < end or filed > cutoff or end > cutoff):
             continue
+        if max_filing_lag_days is not None and (filed - end).days > max_filing_lag_days:
+            continue
         records.append({'start': start, 'end': end, 'filed': filed,
                         'accession': accession, 'value': float(value), 'form': fact['form']})
     columns = ['start', 'end', 'filed', 'accession', 'value', 'form']
@@ -39,12 +42,14 @@ def first_reported_quarters(payload, concept, unit, cutoff, *, min_days=70, max_
     for _, group in frame.groupby(['start', 'end'], sort=True):
         earliest = group.loc[group.filed.eq(group.filed.min())]
         if earliest.value.nunique() != 1:
+            if skip_conflicts:
+                continue
             raise ValueError('Conflicting values on earliest filing date; inspect originals')
         output.append(earliest.iloc[0].to_dict())
     return pd.DataFrame(output, columns=columns).reset_index(drop=True)
 
 
-def add_derived_net_income_q4(payload, direct, cutoff):
+def add_derived_net_income_q4(payload, direct, cutoff, *, as_of_overlap=False, source_start=None):
     """Derive a missing fourth quarter from same-start annual and nine-month facts.
 
     The annual filing and eligible nine-month filing must be original forms.
@@ -52,6 +57,7 @@ def add_derived_net_income_q4(payload, direct, cutoff):
     value disclosed strictly earlier. Preserve both accession IDs for review.
     """
     cutoff = pd.Timestamp(cutoff)
+    source_start = pd.Timestamp(source_start) if source_start else None
     data = payload.get('facts', {}).get('us-gaap', {}).get('NetIncomeLoss', {}).get('units', {}).get('USD', [])
     fiscal_years, nine_months = [], []
     for row in data:
@@ -61,7 +67,7 @@ def add_derived_net_income_q4(payload, direct, cutoff):
         if not isinstance(value, (int, float)) or isinstance(value, bool) or not math.isfinite(value):
             continue
         start, end, filed = (pd.Timestamp(row[k]) for k in ['start', 'end', 'filed'])
-        if not start < end <= filed <= cutoff:
+        if not start < end <= filed <= cutoff or (source_start is not None and start < source_start):
             continue
         days = (end - start).days + 1
         fact = {'start': start, 'end': end, 'filed': filed, 'value': value, 'accession': row['accn']}
@@ -94,7 +100,10 @@ def add_derived_net_income_q4(payload, direct, cutoff):
         exact = existing.start.eq(start) & existing.end.eq(annual['end'])
         if (exact & existing.filed.le(annual['filed'])).any():
             continue
-        if (existing.start.le(annual['end']) & existing.end.ge(start) & ~exact).any():
+        overlap = existing.start.le(annual['end']) & existing.end.ge(start) & ~exact
+        if as_of_overlap:
+            overlap &= existing.filed.le(annual['filed'])
+        if overlap.any():
             continue
         existing = existing.loc[~exact]
         generated.append({'start': start, 'end': annual['end'], 'filed': annual['filed'],
