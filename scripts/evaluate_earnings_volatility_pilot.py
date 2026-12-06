@@ -106,6 +106,34 @@ def load_predictions(inventory, cohort, directory):
     return data
 
 
+def fit_earnings_stacks(fit, tests):
+    training = set(fit.ticker)
+    held = set().union(*(set(test.ticker) for test in tests.values()))
+    if training & held:
+        raise ValueError('Held issuers present in earnings or volatility training')
+    signals, skipped = earnings_signals(training | held, training)
+    fit = fit.assign(log_vol=np.log(fit.Ridge_financial_calibrated))
+    aligned_fit = align_signals(fit, signals)
+    specs = {'recalibrated_financial': ['log_vol'],
+        'earnings_availability': ['log_vol', 'signal_available', 'signal_age'],
+        'earnings_naive': ['log_vol', 'signal_available', 'signal_age', 'trailing_mean'],
+        'earnings_forecast': ['log_vol', 'signal_available', 'signal_age', 'earnings_forecast'],
+        'earnings_and_dispersion': ['log_vol', 'signal_available', 'signal_age', 'earnings_forecast', 'earnings_dispersion']}
+    models = {}
+    for name, fields in specs.items():
+        model = make_pipeline(SimpleImputer(strategy='median'), StandardScaler(), Ridge(alpha=100.0))
+        model.fit(aligned_fit[fields], np.log(aligned_fit.target))
+        models[name] = model
+    return models, specs, signals, skipped
+
+
+def apply_earnings_stacks(rows, models, specs, signals):
+    test = align_signals(rows.assign(log_vol=np.log(rows.Ridge_financial_calibrated)), signals)
+    for name, fields in specs.items():
+        test[name] = np.exp(models[name].predict(test[fields]))
+    return test
+
+
 def main():
     out = ROOT / 'results/EARNINGS_VOLATILITY_PILOT_V1.json'
     if out.exists():
@@ -119,29 +147,10 @@ def main():
         raise ValueError('Second-stage fit differs from the declared training dates')
     tests = {'original': original.loc[original.role.eq('held_company') & original.split.eq('test')].copy(),
              'transfer': other.loc[other.role.eq('held_company') & other.split.eq('test')].copy()}
-    training = set(fit.ticker)
-    held = set().union(*(set(test.ticker) for test in tests.values()))
-    if training & held:
-        raise ValueError('Held issuers present in earnings or volatility training')
-    signals, skipped = earnings_signals(training | held, training)
-    for part in [fit, *tests.values()]:
-        part['log_vol'] = np.log(part.Ridge_financial_calibrated)
-    aligned_fit = align_signals(fit, signals)
-    specs = {'recalibrated_financial': ['log_vol'],
-        'earnings_availability': ['log_vol', 'signal_available', 'signal_age'],
-        'earnings_naive': ['log_vol', 'signal_available', 'signal_age', 'trailing_mean'],
-        'earnings_forecast': ['log_vol', 'signal_available', 'signal_age', 'earnings_forecast'],
-        'earnings_and_dispersion': ['log_vol', 'signal_available', 'signal_age', 'earnings_forecast', 'earnings_dispersion']}
-    models = {}
-    for name, fields in specs.items():
-        model = make_pipeline(SimpleImputer(strategy='median'), StandardScaler(), Ridge(alpha=100.0))
-        model.fit(aligned_fit[fields], np.log(aligned_fit.target))
-        models[name] = model
+    models, specs, signals, skipped = fit_earnings_stacks(fit, tests)
     results = {}
     for name, rows in tests.items():
-        test = align_signals(rows, signals)
-        for model, fields in specs.items():
-            test[model] = np.exp(models[model].predict(test[fields]))
+        test = apply_earnings_stacks(rows, models, specs, signals)
         comparisons = [('earnings_forecast', 'earnings_availability'),
                        ('earnings_forecast', 'earnings_naive'),
                        ('earnings_and_dispersion', 'earnings_forecast')]
@@ -156,7 +165,7 @@ def main():
             'scores': {model: forecast_metrics(test.target, test[model], test.rv20)
                        for model in ['Ridge_financial_calibrated', *specs]}}
     write_json(out, {'checked_utc': utc_now(), 'source_sha256': sha256(Path(__file__)),
-        'fitting_origins': len(aligned_fit), 'fitting_issuers': len(training), 'eligible_signal_rows': len(signals),
+        'fitting_origins': len(fit), 'fitting_issuers': fit.ticker.nunique(), 'eligible_signal_rows': len(signals),
         'skipped_earnings_issuers': skipped, 'results': results, 'market_outcomes_2026_accessed': False,
         'scope': 'Exploratory fixed-penalty stacking on the original non-held 2022–23 volatility validation data. Earnings forecasts use only previously filed non-held issuer labels; held issuer prior public financial facts can supply inputs. The archived financial model is shared across stacks. Same evaluation rows for all models and no 2026 access. Forecast scale/dispersion use SEC net income, not analyst expectation or calibrated prediction uncertainty. Study does not establish trading value or independent temporal confirmation.'})
     print({name: (r['origins'], r['earnings_coverage']) for name, r in results.items()})

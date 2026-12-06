@@ -1,0 +1,186 @@
+{
+  "checked_utc": "2026-12-06T22:44:35.989751+00:00",
+  "source_sha256": "6300e9f3c854f98701d74beb941b29a3144f50c2bc591b108a14ec1cc4965f0e",
+  "csv_sha256": "4ac38c5a83694b1409f0d6f9d087974cdea579629660eb46cad2eb4f96c06a96",
+  "strategy_records": 576,
+  "primary_comparisons": [
+    {
+      "cohort": "original",
+      "basket": "Held nonfinancial sectors",
+      "comparator": "Ridge_financial_calibrated",
+      "net_return_difference": -0.0019051194737622623,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": 0.0027575053214315827,
+          "ci95_low": 0.0001808276123047443,
+          "ci95_high": 0.005877119894108908,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0027575053214315827,
+          "ci95_low": -4.583684764150158e-05,
+          "ci95_high": 0.006067423865059035,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "original",
+      "basket": "Held nonfinancial sectors",
+      "comparator": "earnings_naive",
+      "net_return_difference": 6.767768019355636e-05,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": 6.643007121979503e-05,
+          "ci95_low": -6.857904229964031e-07,
+          "ci95_high": 0.00014948070217572215,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 6.643007121979503e-05,
+          "ci95_low": 7.2837639097219405e-06,
+          "ci95_high": 0.00012779001978558124,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "original",
+      "basket": "Held technology trio",
+      "comparator": "Ridge_financial_calibrated",
+      "net_return_difference": 0.016225742516566832,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": -0.0007633856268971284,
+          "ci95_low": -0.005246727801766561,
+          "ci95_high": 0.004410403549776475,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.0007633856268971284,
+          "ci95_low": -0.006247676755751701,
+          "ci95_high": 0.005103066006556873,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "original",
+      "basket": "Held technology trio",
+      "comparator": "earnings_naive",
+      "net_return_difference": -0.0003145429245750009,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": -0.00010015509082601521,
+          "ci95_low": -0.0004486450122469533,
+          "ci95_high": 0.00029374930710098575,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": -0.00010015509082601521,
+          "ci95_low": -0.0005235272068928654,
+          "ci95_high": 0.00040129120215531367,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "transfer",
+      "basket": "Transfer nonfinancial sectors",
+      "comparator": "Ridge_financial_calibrated",
+      "net_return_difference": 0.009479525203155426,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": 0.003943946163461355,
+          "ci95_low": 0.0007849967874804369,
+          "ci95_high": 0.007692655151478708,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.003943946163461355,
+          "ci95_low": 0.001097851050026791,
+          "ci95_high": 0.007310232951472269,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "transfer",
+      "basket": "Transfer nonfinancial sectors",
+      "comparator": "earnings_naive",
+      "net_return_difference": 0.0003309536455329276,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": 0.0001503715394419736,
+          "ci95_low": 1.5082189801914718e-06,
+          "ci95_high": 0.0003206188066920609,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0001503715394419736,
+          "ci95_low": 1.4052460902452941e-05,
+          "ci95_high": 0.00028969125432347733,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "transfer",
+      "basket": "Transfer technology pair",
+      "comparator": "Ridge_financial_calibrated",
+      "net_return_difference": 0.00905844934710398,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": 0.005182740122349506,
+          "ci95_low": 0.002415062530352048,
+          "ci95_high": 0.007873074719375357,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.005182740122349506,
+          "ci95_low": 0.002348894634911356,
+          "ci95_high": 0.007983863751506249,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    },
+    {
+      "cohort": "transfer",
+      "basket": "Transfer technology pair",
+      "comparator": "earnings_naive",
+      "net_return_difference": 0.00039118880132704703,
+      "volatility_target_error_intervals": {
+        "20": {
+          "mean_difference": 0.0002995271435357866,
+          "ci95_low": 0.00012986923629263548,
+          "ci95_high": 0.0004738056017747965,
+          "block_days": 20,
+          "replicates": 1000
+        },
+        "60": {
+          "mean_difference": 0.0002995271435357866,
+          "ci95_low": 0.00013489145994127698,
+          "ci95_high": 0.00046127054959824794,
+          "block_days": 60,
+          "replicates": 1000
+        }
+      }
+    }
+  ],
+  "market_outcomes_2026_accessed": false,
+  "scope": "Exploratory portfolio extension of the matched historical earnings stacks. Four original baskets, validation-only constant exposures, next-close execution and fixed cost/cash settings. These periods were previously inspected and do not establish live value."
+}
