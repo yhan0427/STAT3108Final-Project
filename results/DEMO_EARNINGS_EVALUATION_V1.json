@@ -1,0 +1,86 @@
+{
+  "evaluation": "Historical reference-roster exposures to earnings; paired issuer-quarter error",
+  "archive_sha256": "8c23b7e1f46f8938c3ddbf22987ede1d1d24317bbb399d8491c68f0b8764bf42",
+  "runner_sha256": "d119ccc82597eec6273710dba61e3f38ff0a7bd130bba8e2db01857638932660",
+  "first_issue_date": "2024-01-01",
+  "last_label_filing_date": "2025-12-31",
+  "excluded_fitting_issuers": 80,
+  "unmatched_ridge_predictions": {
+    "no unique next quarter within cutoff": 377
+  },
+  "all": {
+    "origins": 2521,
+    "issuers": 372,
+    "models": {
+      "ridge": {
+        "mean_absolute_error_scaled": 0.4538641826675737,
+        "mean_absolute_error_scaled_equal_issuer": 0.4584926382157686,
+        "root_mean_squared_error_scaled": 1.052807646768343,
+        "mean_absolute_error_usd": 382475479.4591095
+      },
+      "last_quarter": {
+        "mean_absolute_error_scaled": 0.5426168549911103,
+        "mean_absolute_error_scaled_equal_issuer": 0.5435256379872176,
+        "root_mean_squared_error_scaled": 1.1458136927136038,
+        "mean_absolute_error_usd": 469037701.30900437
+      },
+      "trailing_mean": {
+        "mean_absolute_error_scaled": 0.4713335575941036,
+        "mean_absolute_error_scaled_equal_issuer": 0.4767535257443745,
+        "root_mean_squared_error_scaled": 1.0668305309173876,
+        "mean_absolute_error_usd": 401987808.60769534
+      }
+    }
+  },
+  "by_issuance_year": {
+    "2024": {
+      "origins": 1431,
+      "issuers": 362,
+      "models": {
+        "ridge": {
+          "mean_absolute_error_scaled": 0.47245706210285715,
+          "mean_absolute_error_scaled_equal_issuer": 0.47355943519566723,
+          "root_mean_squared_error_scaled": 1.0754381264310813,
+          "mean_absolute_error_usd": 395001056.98442084
+        },
+        "last_quarter": {
+          "mean_absolute_error_scaled": 0.5635347778791777,
+          "mean_absolute_error_scaled_equal_issuer": 0.5637255196271029,
+          "root_mean_squared_error_scaled": 1.1591781551342697,
+          "mean_absolute_error_usd": 482378705.8001398
+        },
+        "trailing_mean": {
+          "mean_absolute_error_scaled": 0.490335374045613,
+          "mean_absolute_error_scaled_equal_issuer": 0.4927677148134029,
+          "root_mean_squared_error_scaled": 1.0947952819487452,
+          "mean_absolute_error_usd": 412769042.8022362
+        }
+      }
+    },
+    "2025": {
+      "origins": 1090,
+      "issuers": 367,
+      "models": {
+        "ridge": {
+          "mean_absolute_error_scaled": 0.42945463177593096,
+          "mean_absolute_error_scaled_equal_issuer": 0.4278237307267628,
+          "root_mean_squared_error_scaled": 1.0223370977325577,
+          "mean_absolute_error_usd": 366031349.6988154
+        },
+        "last_quarter": {
+          "mean_absolute_error_scaled": 0.5151548846674183,
+          "mean_absolute_error_scaled_equal_issuer": 0.5120215619042788,
+          "root_mean_squared_error_scaled": 1.1280278756068827,
+          "mean_absolute_error_usd": 451523043.11926603
+        },
+        "trailing_mean": {
+          "mean_absolute_error_scaled": 0.4463871361793239,
+          "mean_absolute_error_scaled_equal_issuer": 0.44536486959105387,
+          "root_mean_squared_error_scaled": 1.0289639655161633,
+          "mean_absolute_error_usd": 387833729.58715594
+        }
+      }
+    }
+  },
+  "scope": "Scores published parent-net-income Ridge forecasts for reference-roster issuers outside the fitting set. Requires one contiguous future 70\u2013105-day target quarter with a filing by the cutoff. All methods share issuer-quarters and are scaled by mean absolute net income in the four input quarters. Proxy, run-rate and late/unmatched forecasts are excluded. Uses the same SEC snapshot vintage and extraction rules as the application; issuer selection conditions on the 2025 reference roster and longer filing histories. Results are descriptive historical replay, not an independent time holdout. No 2026 market data used."
+}
