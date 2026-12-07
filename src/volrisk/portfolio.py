@@ -158,7 +158,7 @@ class PortfolioLab:
 
     def catalogue(self):
         protocols=[{**p,'models':MODELS,'default_model':'Ridge_sequence_market','presets':PRESETS,
-                    'tickers':sorted(self.frames[p['id']].ticker.unique()),'source_note':'Preliminary thirty-company V2 forecasts; fixed-half equity comparator.'}
+                    'tickers':sorted(self.frames[p['id']].ticker.unique()),'source_note':'Saved preliminary forecasts for 30 companies. Historical replay only, not investment advice.'}
                    for p in self.source.catalogue()['protocols'] if p['id']!='unseen_companies']
         if self.multimodal_source:
             frame=self.frames['multimodal_matched']
@@ -167,7 +167,7 @@ class PortfolioLab:
                 'dates':sorted(frame.date.unique()),'companies':int(frame.ticker.nunique()),
                 'models':self.model_sets['multimodal_matched'],'default_model':'MM_Ridge_market',
                 'tickers':sorted(frame.ticker.unique()),'presets':baskets,
-                'source_note':'Matched held-company forecasts, calibrated on validation data and aligned to next-close trading, compared with a validation-fixed stock share. Interactive choices remain exploratory.'})
+                'source_note':'Saved research forecasts for 19 companies, 2024 to 2025. Historical replay only, not investment advice.'})
         return {'models':MODELS,'default_model':'Ridge_sequence_market','presets':PRESETS,
                 'default_protocol':'multimodal_matched' if self.multimodal_source else 'static_matched',
                 'tickers':sorted(self.frames['static_matched'].ticker.unique()),'protocols':protocols,

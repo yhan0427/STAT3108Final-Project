@@ -62,7 +62,7 @@ def usd(value, compact=False):
     amount = abs(value)
     if not compact:
         return f'{sign}${amount:,.0f}'
-    for scale, unit in ((1e12, 'tn'), (1e9, 'bn'), (1e6, 'm'), (1e3, 'k')):
+    for scale, unit in ((1e12, 'T'), (1e9, 'B'), (1e6, 'M'), (1e3, 'K')):
         if amount >= scale:
             return f'{sign}${amount / scale:,.2f}{unit}'
     return f'{sign}${amount:,.0f}'
@@ -241,13 +241,14 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
             ('P/E', f"{value['pe']:.1f}x" if value.get('pe') else '—'),
             ('P/S', f"{value['ps']:.1f}x" if value.get('ps') else '—'),
             ('1-YEAR RETURN', f"{ret:+.1%}" if ret is not None else '—'),
+            ('BETA, 1 YEAR', f"{research['beta']:.2f}" if research.get('beta') is not None else '—'),
         ]
         text(44, 422, 'Key data', 13, blue, True)
         for index, (label, shown) in enumerate(tiles):
-            x = 44 + 106 * index
+            x = 44 + 88.6 * index
             pdf.setFillColor(light)
-            pdf.roundRect(x, 368, 100, 44, 6, fill=1, stroke=0)
-            text(x + 8, 399, label, 6.5, slate, True)
+            pdf.roundRect(x, 368, 83, 44, 6, fill=1, stroke=0)
+            text(x + 7, 399, label if pdf.stringWidth(label, 'Helvetica-Bold', 6.5) < 72 else label.split('  ')[0], 6.5, slate, True)
             text(x + 8, 378, shown, 13, ink, True)
         risk_view = research.get('risk')
         text(44, 346, 'What could a month look like?', 13, blue, True)
@@ -266,11 +267,11 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
                 mark = left + width * risk_view['percentile']
                 pdf.setFillColor(teal)
                 pdf.circle(mark, y + 4, 5.5, fill=1, stroke=0)
-                text(left, y - 12, f"Calmest of {risk_view['universe']} S&P 500 stocks", 7, slate)
+                text(left, y - 12, f"Calmest of {risk_view['universe']} companies (Dec 2025 S&P 500 list)", 7, slate)
                 text(left + width - pdf.stringWidth('Most volatile', 'Helvetica', 7), y - 12, 'Most volatile', 7, slate)
                 text(416, y + 6, f"Recent volatility {risk_view['trailing']:.1%}", 8, ink, True)
                 if risk_view.get('market_median') is not None:
-                    text(416, y - 5, f"S&P 500 median {risk_view['market_median']:.1%}", 8, slate)
+                    text(416, y - 5, f"List median {risk_view['market_median']:.1%}", 8, slate)
         else:
             paragraph(44, 338, 'Recent daily prices are unavailable for this security.', 10)
         peers = research.get('peers')
@@ -282,7 +283,7 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
                      (('growth', 'revenue growth'), ('margin', 'operating margin'), ('vol', 'calmest price'),
                       ('pe', 'lowest P/E')) if rank.get(key)]
             paragraph(44, 248, 'Sector rank: ' + ', '.join(parts) + f". Closest peers by {peers['size_basis']}.", 8.5)
-            columns = [(44, 'TICKER'), (92, 'COMPANY'), (300, 'REV. GROWTH'), (372, 'OP. MARGIN'), (444, '20-DAY VOL.'), (516, 'P/E')]
+            columns = [(44, 'TICKER'), (92, 'COMPANY'), (272, 'REV. GROWTH'), (334, 'OP. MARGIN'), (396, '20-DAY VOL.'), (458, 'BETA'), (510, 'P/E')]
             y = 218
             for x, label in columns:
                 text(x, y, label, 7, slate, True)
@@ -296,10 +297,11 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
                     pdf.rect(40, y - 4, 532, 14, fill=1, stroke=0)
                 bold = mine or ticker == ''
                 text(44, y, ticker, 8.5, ink, bold)
-                text(92, y, company if len(company) <= 34 else company[:33] + '…', 8.5, ink, bold)
-                for x, key, kind in ((300, 'growth', 'pct'), (372, 'margin', 'pct'), (444, 'vol', 'pct'), (516, 'pe', 'x')):
+                text(92, y, company if len(company) <= 30 else company[:29] + '…', 8.5, ink, bold)
+                for x, key, kind in ((272, 'growth', 'pct'), (334, 'margin', 'pct'), (396, 'vol', 'pct'), (458, 'beta', 'num'), (510, 'pe', 'x')):
                     v = row.get(key)
-                    shown = '—' if v is None else f'{v:+.1%}' if key == 'growth' else f'{v:.1%}' if kind == 'pct' else f'{v:.1f}x'
+                    shown = ('—' if v is None else f'{v:+.1%}' if key == 'growth' else f'{v:.1%}' if kind == 'pct'
+                             else f'{v:.2f}' if kind == 'num' else f'{v:.1f}x')
                     text(x, y, shown, 8.5, ink, bold)
         y_note = 90
         notes = research.get('notes', [])
@@ -436,7 +438,7 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
             width, height = reader.getSize()
             shown = 524 * height / width
             pdf.drawImage(reader, 44, top - 10 - shown, width=524, height=shown)
-            top -= 10 + shown + 24
+            top -= 10 + shown + 12
         paragraph(44, top + 10, 'Originally filed 10-K values. Margin uses operating income and revenue from the same '
                   'filing; years without a matching pair are left out.', 7.5)
         text(44, top - 22, 'Glossary', 12, blue, True)

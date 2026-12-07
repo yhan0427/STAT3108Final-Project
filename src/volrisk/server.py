@@ -117,6 +117,11 @@ class Workspace(ThreadingHTTPServer):
                                   'Preliminary 30-company study: uncalibrated and a one-day-earlier target window. '
                                   'Not directly comparable with calibrated forecasts; compare it with the trailing value.'}
                     break
+        if risk['status']=='available':
+            # Show the same recent-volatility measure as the research report (daily prices on or before the date).
+            recent=self.market.trailing_vol(ticker,day)
+            if recent is not None:
+                risk['trailing']=recent
         return {'earnings':earnings,'risk':risk,'financial_analysis':analysis,'context':{'evidence':[
             {'id':'E3','label':'Selected company volatility over 20 trading days, annualized','data':risk},
             {'id':'E8','label':'Selected company next-quarter earnings','data':earnings},

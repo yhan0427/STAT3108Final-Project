@@ -52,7 +52,7 @@ class EarningsReplay:
             raise ValueError('Choose an earnings date within the historical replay')
         if ticker not in self.securities:
             return {'ticker': ticker, 'date': day, 'status': 'unavailable',
-                    'reason': 'Ticker outside the reference roster'}
+                    'reason': 'This ticker is not in the S&P 500 list used here (Dec 31, 2025)'}
         security = self.securities[ticker]
         issuer = security['issuer_id']
         pos = bisect_right(self.dates.get(issuer, []), day)

@@ -53,7 +53,8 @@ function dirty(){version++;$('weatherPanel').classList.add('stale');$('apply').d
 function updateSum(){const sum=[...document.querySelectorAll('[data-weight]')].reduce((s,e)=>s+Number(e.value),0);$('weightSum').textContent=sum.toFixed(1)+'% allocated';$('weightSum').classList.toggle('error',Math.abs(sum-100)>.001);}
 function addRow(ticker,weight){const tr=el('tr');tr.dataset.ticker=ticker;const cell=el('td',ticker);const amount=el('td'),input=el('input');input.type='number';input.min=0;input.max=100;input.step='any';input.value=weight;input.required=true;input.dataset.weight=ticker;input.setAttribute('aria-label',ticker+' weight percent');input.oninput=()=>{updateSum();dirty();};amount.append(input);const remove=el('td'),button=el('button','Remove','removeHolding subtle');button.type='button';button.setAttribute('aria-label','Remove '+ticker);button.onclick=()=>{tr.remove();updateSum();dirty();};remove.append(button);tr.append(cell,amount,remove);$('holdingsEditor').append(tr);}
 function setPreset(){const p=catalogue.protocols.find(p=>p.id===$('protocol').value);const weights=(p.presets||catalogue.presets)[$('preset').value];$('holdingsEditor').replaceChildren();for(const [t,w]of Object.entries(weights))addRow(t,100*w);updateSum();}
-function chooseDates(){const p=catalogue.protocols.find(p=>p.id===$('protocol').value);$('date').replaceChildren(...p.dates.map(d=>new Option(d,d)));}
+const STORY_DATE='2025-11-28';
+function chooseDates(){const p=catalogue.protocols.find(p=>p.id===$('protocol').value);$('date').replaceChildren(...p.dates.map(d=>new Option(d,d)));const fit=p.dates.filter(d=>d<=STORY_DATE).at(-1);if(fit&&p.dates.at(-1)>=STORY_DATE)$('date').value=fit;}
 function configureProtocol(){const p=catalogue.protocols.find(p=>p.id===$('protocol').value);$('model').replaceChildren(...(p.models||catalogue.models).map(m=>new Option(names[m]||m,m)));$('model').value=p.default_model||catalogue.default_model;$('preset').replaceChildren(...Object.keys(p.presets||catalogue.presets).map(k=>new Option(k,k)));$('addTicker').replaceChildren(...(p.tickers||catalogue.tickers).map(t=>new Option(t,t)));setPreset();chooseDates();$('universeScope').textContent=p.companies+'-stock research cohort';$('sourceScope').textContent=p.source_note||'Saved preliminary forecasts; no live market feed.';}
 function selection(reveal=false){const weights={};document.querySelectorAll('[data-weight]').forEach(e=>weights[e.dataset.weight]=Number(e.value)/100);return {protocol:$('protocol').value,model:$('model').value,date:$('date').value,weights,target:Number($('target').value)/100,cost_bps:Number($('cost').value),reveal};}
 async function load(reveal=false){const current=++version;const body=selection(reveal);result=null;applied=null;portfolioBrief=null;if(agentMode==='portfolio')useContext('portfolio');else available();$('decisionView').classList.add('hidden');$('loadError').textContent='';$('scope').textContent='Calculating portfolio risk and scenario evidence…';$('apply').disabled=true;$('reveal').disabled=true;try{const data=await api('/api/portfolio/evaluate',body);if(current!==version)return;result=data;applied=body;draw();available();}catch(e){if(current===version){$('loadError').textContent=e.message;$('scope').textContent='Correct the experiment inputs and apply again.';}}finally{if(current===version){$('apply').disabled=false;$('reveal').disabled=false;}}}
@@ -70,12 +71,12 @@ function svg(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000
 function chart(strategies){const paths=Object.values(strategies).map(s=>s.path),values=paths.flatMap(p=>p.map(x=>x.nav));const low=Math.min(1,...values)*.96,high=Math.max(1,...values)*1.04;const width=900,height=260,left=48,right=18,top=18,bottom=32;const X=i=>left+i/(paths[0].length-1)*(width-left-right),Y=v=>top+(high-v)/(high-low)*(height-top-bottom);const root=svg('svg',{viewBox:`0 0 ${width} ${height}`,width:'100%'});for(let i=0;i<4;i++){const val=low+(high-low)*i/3,y=Y(val);root.append(svg('line',{x1:left,y1:y,x2:width-right,y2:y,stroke:'#c6dbf225'}));const text=svg('text',{x:0,y:y+4,fill:'#bbcee5','font-size':12});text.textContent=val.toFixed(2)+'×';root.append(text);}for(const[k,s]of Object.entries(strategies))root.append(svg('polyline',{points:s.path.map((p,i)=>X(i)+','+Y(p.nav)).join(' '),fill:'none',stroke:colors[k],'stroke-width':k==='forecast'?2.7:1.8}));for(const[i,anchor]of [[0,'start'],[paths[0].length-1,'end']]){const text=svg('text',{x:X(i),y:height-5,fill:'#bbcee5','font-size':12,'text-anchor':anchor});text.textContent=paths[0][i].date;root.append(text);}$('wealthChart').replaceChildren(root);}
 async function ask(question){const company=agentMode==='company',selection=company?companySelection:applied;if(asking||!selection)return;asking=true;available();const current=agentVersion,body={...selection,question};$('chatStatus').textContent='Requesting an evidence-grounded explanation…';$('messages').append(el('div',question,'message user'));try{const reply=await api(company?'/api/earnings/chat':'/api/portfolio/chat',body);if(current!==agentVersion)return;if(!company)portfolioBrief=reply;const box=el('div',undefined,'message');box.append(el('p',reply.brief.summary));for(const f of reply.brief.findings)box.append(el('p',f.text),el('span',f.evidence_ids.join(', '),'cite'));for(const[title,items]of [['Next investigation steps',reply.brief.next_steps],['Limits',reply.brief.limitations]]){box.append(el('h3',title));const ul=el('ul');for(const item of items)ul.append(el('li',item));box.append(ul);}$('messages').append(box);$('chatStatus').textContent='Explanation received; review cited evidence.';$('aiStatus').textContent='OpenAI reply received, '+reply.model;}catch(e){if(current===agentVersion){$('messages').append(el('div',e.message,'message error'));$('chatStatus').textContent='No AI answer generated.';}}finally{asking=false;available();}}
 function exportBrief(){if(!result||!applied)return;const lines=['# Portfolio Risk Lab — experiment brief','',JSON.stringify({selection:applied,...result.context,ai_interpretation:portfolioBrief?.brief||null},null,2)];const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));const a=el('a');a.href=url;a.download='portfolio-risk-'+applied.date+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function init(){available();try{catalogue=await api('/api/portfolio/catalogue');for(const p of catalogue.protocols)$('protocol').add(new Option(protocols[p.id]||p.label||p.id,p.id));$('protocol').value=catalogue.default_protocol||'static_matched';configureProtocol();await load();const status=await api('/api/status');$('apiModel').value=status.model;$('settingsToggle').classList.toggle('hidden',status.local_settings===false);$('aiStatus').textContent=status.configured?'Key configured, first reply not yet verified':'AI not connected, calculations and export are available';}catch(e){$('loadError').textContent=e.message;}}
+async function init(){available();try{catalogue=await api('/api/portfolio/catalogue');for(const p of catalogue.protocols)$('protocol').add(new Option(protocols[p.id]||p.label||p.id,p.id));$('protocol').value=catalogue.default_protocol||'static_matched';configureProtocol();await load();const status=await api('/api/status');$('apiModel').value=status.model;$('settingsToggle').classList.toggle('hidden',status.local_settings===false);aiConfigured=!!status.configured;syncAgentButton();$('aiStatus').textContent=status.configured?'Key configured, first reply not yet verified':'AI not connected, calculations and export are available';}catch(e){$('loadError').textContent=e.message;}}
 $('portfolioForm').onsubmit=e=>{e.preventDefault();load(false);};$('preset').onchange=()=>{setPreset();dirty();};$('addHolding').onclick=()=>{const t=$('addTicker').value;if(document.querySelector(`[data-weight="${t}"]`))return;addRow(t,0);updateSum();dirty();};$('protocol').onchange=()=>{configureProtocol();dirty();};for(const id of ['date','model','target','cost'])$(id).addEventListener('input',dirty);$('reveal').onclick=()=>load(!result?.revealed);$('export').onclick=exportBrief;
 $('jumpAssistant').onclick=()=>{useContext(location.hash==='#earnings'?'company':'portfolio');openDrawer();};$('settingsToggle').onclick=()=>{showPage('agent');const hidden=$('settings').classList.toggle('hidden');$('settingsToggle').setAttribute('aria-expanded',String(!hidden));};$('chatForm').onsubmit=e=>{e.preventDefault();const q=$('question').value.trim();if(q){$('question').value='';ask(q);}};document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));
-$('settingsForm').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/configure',{api_key:$('apiKey').value,model:$('apiModel').value});$('apiKey').value='';$('settingsStatus').textContent=r.configured?'Key configured in server memory; send a question to verify access.':'Key cleared.';$('aiStatus').textContent=r.configured?'Key configured, awaiting first reply':'AI not connected';}catch(e){$('settingsStatus').textContent=e.message;}};
+$('settingsForm').onsubmit=async e=>{e.preventDefault();try{const r=await api('/api/configure',{api_key:$('apiKey').value,model:$('apiModel').value});$('apiKey').value='';aiConfigured=!!r.configured;syncAgentButton();$('settingsStatus').textContent=r.configured?'Key configured in server memory; send a question to verify access.':'Key cleared.';$('aiStatus').textContent=r.configured?'Key configured, awaiting first reply':'AI not connected';}catch(e){$('settingsStatus').textContent=e.message;}};
 function closeDrawer(){if($('drawerBody').contains($('assistantPanel')))$('agentHost').prepend($('assistantPanel'));$('chatDrawer').classList.add('hidden');$('jumpAssistant').setAttribute('aria-expanded','false');}
-function showPage(page){if(!['start','home','earnings','check','agent','about'].includes(page))page='start';if(page==='check')$('checkError').textContent='';closeDrawer();for(const [key,id]of Object.entries({start:'pageStart',home:'pageHome',earnings:'pageEarnings',check:'pageCheck',agent:'pageAgent',about:'pageAbout'}))$(id).classList.toggle('hidden',key!==page);document.querySelectorAll('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});$('jumpAssistant').classList.toggle('hidden',!['home','earnings','check'].includes(page));history.replaceState(null,'','#'+page);window.scrollTo({top:0});}
+function showPage(page){if(!['start','home','earnings','check','agent','about'].includes(page))page='start';if(page==='check')$('checkError').textContent='';closeDrawer();for(const [key,id]of Object.entries({start:'pageStart',home:'pageHome',earnings:'pageEarnings',check:'pageCheck',agent:'pageAgent',about:'pageAbout'}))$(id).classList.toggle('hidden',key!==page);document.querySelectorAll('[data-page]').forEach(b=>{const active=b.dataset.page===page;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});currentPage=page;syncAgentButton();history.replaceState(null,'','#'+page);window.scrollTo({top:0});}
 function openDrawer(){$('drawerBody').append($('assistantPanel'));$('chatDrawer').classList.remove('hidden');$('jumpAssistant').setAttribute('aria-expanded','true');$('question').focus({preventScroll:true});}
 document.querySelectorAll('[data-page]').forEach(b=>{b.onclick=()=>showPage(b.dataset.page);b.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const tabs=[...document.querySelectorAll('[data-page]')];let index=tabs.indexOf(b);index=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[index].click();tabs[index].focus();}};});
 $('closeDrawer').onclick=()=>{closeDrawer();$('jumpAssistant').focus();};$('openFullAgent').onclick=()=>showPage('agent');document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('chatDrawer').classList.contains('hidden')){closeDrawer();$('jumpAssistant').focus();}});
@@ -113,14 +114,19 @@ async function loadCompany(){
   $('companyTitle').textContent=e.company;
   $('companyScope').textContent=e.sector+' / As of '+e.date;
   $('companyForecast').textContent=money(e.forecast_usd);
-  $('companyMethod').textContent=e.status==='available'?e.metric+', '+earningsMethod(e)+', available '+e.issued_on:e.reason;
+  $('companyMethod').textContent=e.status==='available'?'Estimated from past quarterly filings, available '+e.issued_on+'.':e.reason;
   $('companyFiling').textContent=e.status==='available'
    ?`Reported ${money(e.last_quarter_usd)} for the ${e.method==='successor_run_rate'?'54-day successor period':'fiscal quarter'} ended ${e.latest_fiscal_end}.`:'';
   $('companyRisk').textContent=pct(r.forecast??null);
   $('companyRiskSource').textContent=r.status==='available'
-   ?`${r.model}, ${r.calibrated?'Calibrated':'Uncalibrated'}, sessions ${r.window}, trailing volatility ${pct(r.trailing)}`:r.reason;
+   ?`Expected price swings over the next 20 trading days. Recent swings: ${pct(r.trailing)} a year.`:r.reason;
+  $('companyMethodList').replaceChildren(...[
+   e.status==='available'?`Earnings estimate: ${e.metric}, ${earningsMethod(e)}.`:null,
+   r.status==='available'?`Volatility model: ${r.model}, ${r.calibrated?'calibrated on validation data':'uncalibrated'}, trading sessions ${r.window}.`:null,
+   e.accession?`Latest filing accession ${e.accession}`+(e.supporting_accession?`, also uses ${e.supporting_accession}.`:'.'):null
+  ].filter(Boolean).map(t=>el('li',t)));
   const badge=$('companyRiskBadge'), basis=$('companyRiskBasis');
-  badge.textContent=r.status==='available'?(r.comparable?'Calibrated research forecast':'Early study, not comparable'):'';
+  badge.textContent=r.status==='available'?(r.comparable?'Tested forecast':'Early estimate'):'';badge.title=r.comparable?'Calibrated and evaluated on held-out data':'From a preliminary study; not directly comparable with the tested forecasts';
   badge.className='riskBadge'+(r.status==='available'&&!r.comparable?' caution':'');
   badge.hidden=r.status!=='available';
   basis.textContent=r.status==='available'?r.basis||'':'';
@@ -140,13 +146,12 @@ async function loadCompany(){
   $('companySource').replaceChildren();
   if(e.accession){
    const source=el('p',undefined,'hint');
-   const link=el('a',`SEC filing ${e.latest_filing_date}, ${e.accession}`);
+   const link=el('a',`Open the latest SEC filing (filed ${e.latest_filing_date}) ↗`);
    if(/^CIK[0-9]+$/.test(e.issuer_id)&&/^[0-9]{10}-[0-9]{2}-[0-9]{6}$/.test(e.accession)){
     link.href='https://www.sec.gov/Archives/edgar/data/'+Number(e.issuer_id.slice(3))+'/'+e.accession.replaceAll('-','')+'/'+e.accession+'-index.htm';
     link.target='_blank';link.rel='noopener noreferrer';
    }
    source.append(link);
-   if(e.supporting_accession)source.append(', Also uses '+e.supporting_accession);
    $('companySource').append(source);
   }
   $('companyOutlook').classList.remove('hidden');
@@ -161,7 +166,7 @@ async function initEarnings(){
   $('earningsDate').min=data.first_date;
   $('earningsDate').max=data.reference_date;
   $('earningsDate').value='2025-11-28';
-  $('earningsCoverage').textContent=`${data.securities.length} securities, ${data.issuers} issuers, ${data.reference_date_forecasts} estimates at the ${data.reference_date} reference date`;
+  $('earningsCoverage').textContent=`${data.issuers} S&P 500 companies (${data.securities.length} share classes) on the ${data.reference_date} roster. ${data.reference_date_forecasts} earnings estimates at that date.`;
   await loadCompany();
  }catch(e){$('earningsError').textContent=e.message;}
 }
@@ -248,7 +253,8 @@ $('generateCompanyReport').onclick=async()=>{
   if(result!==companyResult)return;
   renderCompanyReport(result,evidence);
   $('companyReport').classList.remove('hidden');
-  $('companyReportTitle').focus();
+  $('companyReportTitle').focus({preventScroll:scrollToVerdict});
+  if(scrollToVerdict){scrollToVerdict=false;const hero=document.querySelector('.verdictHero');window.scrollTo({top:hero.getBoundingClientRect().top+scrollY-90});}
   status.textContent='';
   reportAnalysis=null;
   const commentary=$('reportAgentCommentary'), commentaryStatus=$('reportAgentStatus');
@@ -260,7 +266,7 @@ $('generateCompanyReport').onclick=async()=>{
    const analysis=await api('/api/earnings/report/analysis',selection);
    if(result!==companyResult)return;
    if(!analysis.configured){
-    commentaryStatus.textContent='The financial report is ready. Model interpretation is available when an OpenAI connection is configured.';
+    commentary.classList.add('hidden');
     return;
    }
    reportAnalysis=analysis.analysis;
@@ -330,18 +336,18 @@ function drawWeatherNumbers(){
  const d=result.decision, vol=d.forecast.volatility;
  const value=Math.max(0,Number($('weatherValue').value)||0), share=Number($('weatherStocks').value)/100;
  const full=monthRisk(vol,value), mixed=monthRisk(vol*share,value);
- $('weatherTypical').textContent='±'+dollars.format(full.typical);
- $('weatherBad').textContent='−'+dollars.format(full.bad);
+ $('weatherTypical').textContent='±'+dollars.format(mixed.typical);
+ $('weatherBad').textContent='−'+dollars.format(mixed.bad);
  $('weatherStocksOut').textContent=Math.round(share*100)+'%';
  const [,label]=weatherFor(vol*share);
- $('weatherSliderLine').textContent=share>=1?'All in stocks: the numbers above.':
-  `${label}. A typical month ±${dollars.format(mixed.typical)}, bad-month scenario −${dollars.format(mixed.bad)}. Cash earns 0% here, so less risk also means less expected return.`;
+ $('weatherSliderLine').textContent=share>=1?'All in stocks. Move the slider to see the numbers above with some cash.':
+  `${label} with ${Math.round(share*100)}% in stocks. All in stocks would be ±${dollars.format(full.typical)} and −${dollars.format(full.bad)}. Cash earns 0% here, so less risk also means less expected return.`;
 }
 function drawWeather(){
  const d=result.decision, vol=d.forecast.volatility, [icon,label,line]=weatherFor(vol);
  $('weatherIcon').className='weatherIcon '+icon;
  $('weatherTitle').textContent=`${label}, ${pct(vol)} a year`;
- $('weatherLine').textContent=`${line} Forecast by ${names[applied.model]||applied.model} for ${d.date}, including how the holdings move together.`;
+ $('weatherLine').textContent=`${line} Model forecast for ${d.date}, counting how the holdings move together.`;$('weatherLine').title='Model: '+(names[applied.model]||applied.model);
  const top=[...d.holdings].sort((a,b)=>b.risk_contribution-a.risk_contribution)[0];
  $('weatherDriver').textContent=top?top.ticker:'—';
  $('weatherDriverNote').textContent=top?`${pct(top.risk_contribution)} of the risk from ${pct(top.weight)} of the money`:'';
@@ -356,8 +362,8 @@ function drawWeather(){
  verdict.textContent=`Over ${result.backtest.start} to ${result.backtest.end}, the forecast rule missed the ${pct(target)} risk target by ${(am.risk_target_mae*100).toFixed(2)} pp on average; the ${simple.label.toLowerCase()} missed by ${(sm.risk_target_mae*100).toFixed(2)} pp. `+
   `Net return: ${pct(am.total_return)} vs ${pct(sm.total_return)}. `+
   (Math.abs(am.risk_target_mae-sm.risk_target_mae)<0.005?'No clear difference in this basket and period. Before relying on a forecast, compare it with a simple fixed share on risk, return and cost.':
-   closer?'The forecast tracked the target more closely in this basket. Across the study\'s baskets and periods, no deep-learning rule improved risk tracking reliably.':
-   'The fixed share tracked the target more closely in this basket. Across the study\'s baskets and periods, no deep-learning rule improved risk tracking reliably.');
+   closer?'The forecast tracked the target more closely in this basket. Across the study\'s baskets and periods, no forecast-driven rule (Ridge, LSTM or Transformer) tracked the risk target reliably better than a fixed stock share.':
+   'The fixed share tracked the target more closely in this basket. Across the study\'s baskets and periods, no forecast-driven rule (Ridge, LSTM or Transformer) tracked the risk target reliably better than a fixed stock share.');
 }
 $('weatherValue').oninput=drawWeatherNumbers;
 $('weatherStocks').oninput=drawWeatherNumbers;
@@ -368,7 +374,7 @@ const checkMetricLabel={revenue:'Revenue',operating_income:'Operating income',ne
 const verdictText={correct:'Correct',close:'Close',wrong:'Wrong',unverifiable:'Can’t verify'};
 function checkMode(){return document.querySelector('input[name=checkMode]:checked').value;}
 function defaultQuestion(){const t=$('checkTicker').value.trim().toUpperCase()||'AAPL';return `What were ${t}'s revenue, net income and operating margin in fiscal 2023 and fiscal 2024, and how much did revenue grow in fiscal 2024?`;}
-function syncCheckMode(){const ask=checkMode()==='ask';$('checkError').textContent='';$('checkQuestionLabel').classList.toggle('hidden',!ask);$('checkTextLabel').classList.toggle('hidden',ask);$('checkModel').disabled=!ask;$('checkSubmit').textContent=ask?'Ask and check':'Check this answer';}
+function syncCheckMode(){const ask=checkMode()==='ask';$('checkError').textContent='';$('checkQuestionLabel').classList.toggle('hidden',!ask);$('checkTextLabel').classList.toggle('hidden',ask);$('checkModel').disabled=!ask;$('checkModel').closest('label').classList.toggle('hidden',!ask);$('checkSubmit').textContent=ask?'Ask and check':'Check this answer';}
 document.querySelectorAll('input[name=checkMode]').forEach(r=>r.onchange=syncCheckMode);
 $('checkTicker').addEventListener('change',()=>{if(!$('checkQuestion').dataset.edited)$('checkQuestion').value=defaultQuestion();});
 $('checkQuestion').addEventListener('input',()=>{$('checkQuestion').dataset.edited='1';});
@@ -393,7 +399,7 @@ function drawCheck(data){
   tr.append(el('td','“'+row.quote+'”','checkQuote'),el('td',`${checkMetricLabel[row.metric]||'Other'}, FY${row.fiscal_year}`),el('td',checkValue(row,'claimed')),sec,el('td',off),el('td',verdictText[row.verdict],'verdict '+row.verdict));
   return tr;}));
  renderScorecard(data);
- $('checkMethod').textContent=data.method+` SEC fiscal years on file: ${s.available_years[0]}–${s.available_years.at(-1)}. Claims extracted by ${data.extractor}; verdicts are computed, not generated.`;
+ $('checkMethod').textContent=data.method+` SEC fiscal years on file: ${s.available_years[0]}–${s.available_years.at(-1)}. Claims extracted by ${data.extractor}; verdicts are computed, not generated.`+(data.asked?' The live prompt tells the chatbot to answer without refusing, so this demonstrates the checking step, not a measured AI error rate.':' One pasted answer shows the checking step; it is not a measured AI error rate.');
  $('checkResult').classList.remove('hidden');$('checkScore').focus();
 }
 $('checkForm').onsubmit=async e=>{
@@ -418,20 +424,20 @@ function renderResearchOverview(r){
  $('reportVerified').textContent=filings.size?`✓ Traced to ${filings.size} SEC filing${filings.size>1?'s':''}`:'';
  $('reportVerdict').replaceChildren(...r.verdict.map(v=>{const card=el('button',undefined,'verdictCard tone-'+String(v.tag).toLowerCase().replace(/\s+/g,'-'));card.type='button';card.dataset.source=v.area;const head=el('div',undefined,'verdictCardHead');head.append(el('span',v.area,'verdictArea'),el('span',v.tag,'verdictTag '+String(v.tone).toLowerCase()));card.append(head,el('p',v.sentence),el('span',(sourceMap[v.area]||[]).length?'See the source ›':'No filed figure','verdictSource'));return card;}));
  const val=r.valuation, ret=r.one_year_return;
- const tiles=[['Last close',val?'$'+val.price.toFixed(2):'—',val?val.price_date:'No recent price'],['Market value',val?money(val.market_cap):'—',val?'Shares: '+val.shares_basis:''],['P/E',val&&val.pe?val.pe.toFixed(1)+'x':'—','Price ÷ last year earnings'],['P/S',val&&val.ps?val.ps.toFixed(1)+'x':'—','Price ÷ last year sales'],['1-year return',ret==null?'—':(ret>0?'+':'')+(ret*100).toFixed(1)+'%','Including dividends']];
+ const tiles=[['Last close',val?'$'+val.price.toFixed(2):'—',val?val.price_date:'No recent price'],['Market value',val?money(val.market_cap):'—',val?'Shares: '+val.shares_basis:''],['P/E',val&&val.pe?val.pe.toFixed(1)+'x':'—','Price ÷ last year earnings'],['P/S',val&&val.ps?val.ps.toFixed(1)+'x':'—','Price ÷ last year sales'],['1-year return',ret==null?'—':(ret>0?'+':'')+(ret*100).toFixed(1)+'%','Including dividends'],['Beta (1 year)',r.beta==null?'—':r.beta.toFixed(2),r.beta==null?'Not enough price history':`Moves about ${r.beta.toFixed(1)}x the average stock`]];
  $('reportKeyData').replaceChildren(...tiles.map(([label,value,note])=>{const has=(sourceMap[label]||[]).length;const d=el(has?'button':'div',undefined,has?'keyTile sourced':'keyTile');if(has){d.type='button';d.dataset.source=label;}d.append(el('small',label),el('strong',value),el('span',note,'hint'));return d;}));
  const k=r.risk;
  if(k){
-  $('reportRiskLine').textContent=`On $${k.stake.toLocaleString()} invested, a typical month moves about ±$${Math.round(k.typical_usd).toLocaleString()}. A bad-month scenario under the model's assumptions loses about $${Math.round(k.bad_month_usd).toLocaleString()} (5% level, normal approximation). Based on ${k.source} of ${pct(k.annual)} a year.`;
+  $('reportRiskLine').textContent=`Future scenario, from ${k.source} of ${pct(k.annual)} a year. On $${k.stake.toLocaleString()} invested, a typical month moves about ±$${Math.round(k.typical_usd).toLocaleString()}. A bad-month scenario under the model's assumptions loses about $${Math.round(k.bad_month_usd).toLocaleString()} (5% level, normal approximation; not a loss limit).`;
   $('reportRiskMark').style.left=k.percentile==null?'50%':(k.percentile*100)+'%';
-  $('reportRiskScale').textContent=k.percentile==null?'':`Position among ${k.universe} S&P 500 stocks with prices on this date, calmest on the left. Recent volatility ${pct(k.trailing)}, S&P 500 median ${pct(k.market_median)}.`;
+  $('reportRiskScale').textContent=k.percentile==null?'':`Recent-swing ranking: 20-day volatility of ${pct(k.trailing)} among ${k.universe} companies on the Dec 31, 2025 S&P 500 list that traded that day, calmest on the left. Median ${pct(k.market_median)}.`;
  }else{$('reportRiskLine').textContent='Recent daily prices are unavailable for this security.';$('reportRiskScale').textContent='';}
  const p=r.peers;
  $('reportPeerTitle').textContent=p?`How it compares with ${p.count} ${p.sector} companies`:'Sector peers';
  const ranks=p?[['growth','revenue growth'],['margin','operating margin'],['vol','calmest price'],['pe','lowest P/E']].filter(([key])=>p.rank[key]).map(([key,label])=>`${label} #${p.rank[key].position}/${p.rank[key].of}`):[];
  $('reportPeerRank').textContent=p?'Sector rank: '+ranks.join(', ')+`. Closest peers by ${p.size_basis}.`:'';
- const cell=(v,kind)=>v==null?'—':kind==='g'?(v>0?'+':'')+(v*100).toFixed(1)+'%':kind==='x'?v.toFixed(1)+'x':(v*100).toFixed(1)+'%';
- $('reportPeers').replaceChildren(...(p?[...p.table.map(row=>[row.ticker,row.company,row,row.self]),['','Sector median',p.median,false]]:[]).map(([t,c,row,mine])=>{const tr=el('tr',undefined,mine?'peerSelf':t===''?'peerMedian':'');tr.append(el('td',t),el('td',c),el('td',cell(row.growth,'g')),el('td',cell(row.margin)),el('td',cell(row.vol)),el('td',cell(row.pe,'x')));return tr;}));
+ const cell=(v,kind)=>v==null?'—':kind==='g'?(v>0?'+':'')+(v*100).toFixed(1)+'%':kind==='x'?v.toFixed(1)+'x':kind==='b'?v.toFixed(2):(v*100).toFixed(1)+'%';
+ $('reportPeers').replaceChildren(...(p?[...p.table.map(row=>[row.ticker,row.company,row,row.self]),['','Sector median',p.median,false]]:[]).map(([t,c,row,mine])=>{const tr=el('tr',undefined,mine?'peerSelf':t===''?'peerMedian':'');tr.append(el('td',t),el('td',c),el('td',cell(row.growth,'g')),el('td',cell(row.margin)),el('td',cell(row.vol)),el('td',cell(row.beta,'b')),el('td',cell(row.pe,'x')));return tr;}));
  $('reportNotes').textContent=r.notes.join(' ')+' Tags are descriptive rules, not buy or sell recommendations.';
 }
 
@@ -445,20 +451,21 @@ function findTicker(text){
 }
 function routeQuestion(text){
  const q=text.trim(),lower=q.toLowerCase(),ticker=findTicker(q);
- if(/\b(ai|chatgpt|gpt|claude|gemini|llm|copilot|fact.?check|verify|true|right|accurate)\b/.test(lower))return{page:'check',ticker};
+ if(/\b(ai|chatgpt|gpt|claude|gemini|llm|copilot|fact.?check|verify|true|right|accurate)\b/.test(lower)||/\d[\d.,]*\s*(trillion|billion|million|bn|%|percent|[bmt]\b)/i.test(q))return{page:'check',ticker};
  if(/\b(portfolio|holdings|basket|my money|month|weather|lose|drawdown)\b/.test(lower)&&!ticker)return{page:'weather'};
  if(ticker)return{page:'earnings',ticker};
  if(/\b(portfolio|risk|volatil)/.test(lower))return{page:'weather'};
  return{page:'agent'};
 }
 function openFeature(route,text=''){
- if(route.page==='earnings'){showPage('earnings');if(route.ticker){$('earningsTicker').value=route.ticker;loadCompany().then(()=>{if(/report|verdict|analy/i.test(text)&&!$('generateCompanyReport').disabled)$('generateCompanyReport').click();});}}
+ if(route.page==='earnings'){showPage('earnings');if(route.ticker){$('earningsTicker').value=route.ticker;loadCompany().then(()=>{if(!$('generateCompanyReport').disabled){scrollToVerdict=true;$('generateCompanyReport').click();}});}}
  else if(route.page==='weather'){showPage('home');const panel=$('weatherPanel');if(!panel.classList.contains('hidden'))window.scrollTo({top:panel.getBoundingClientRect().top+scrollY-90});}
- else if(route.page==='check'){showPage('check');if(route.ticker){$('checkTicker').value=route.ticker;$('checkTicker').dispatchEvent(new Event('change'));}if(text&&/\d/.test(text)){document.querySelector('input[name="checkMode"][value="paste"]').checked=true;syncCheckMode();$('checkText').value=text;}}
- else{showPage('agent');if(text)ask(text);}
+ else if(route.page==='check'){showPage('check');if(route.ticker){$('checkTicker').value=route.ticker;$('checkTicker').dispatchEvent(new Event('change'));}if(text&&/\d/.test(text)){document.querySelector('input[name="checkMode"][value="paste"]').checked=true;syncCheckMode();$('checkText').value=text;}else if(route.ticker&&SAMPLE_ANSWERS[route.ticker]){loadSample();$('checkForm').requestSubmit();}}
+ else if(aiConfigured){showPage('agent');if(text)ask(text);}
+ else{showPage('start');$('startRoute').textContent=NO_ROUTE;$('startQuestion').focus();}
 }
 const ROUTE_NAMES={earnings:'Company Outlook',weather:'Risk Weather',check:'Check AI',agent:'Research Agent'};
-$('startQuestion').addEventListener('input',()=>{const q=$('startQuestion').value.trim();if(!q){$('startRoute').textContent='Name a company for its outlook and report, ask about your portfolio\'s risk, or paste an AI claim to check.';return;}const r=routeQuestion(q);$('startRoute').textContent=`Opens ${ROUTE_NAMES[r.page]}${r.ticker?' for '+r.ticker:''}.`;});
+$('startQuestion').addEventListener('input',()=>{const q=$('startQuestion').value.trim();if(!q){$('startRoute').textContent='Name a company for its outlook and report, ask about your portfolio\'s risk, or paste an AI claim to check.';return;}const r=routeQuestion(q);$('startRoute').textContent=r.page==='agent'&&!aiConfigured?NO_ROUTE:`Opens ${ROUTE_NAMES[r.page]}${r.ticker?' for '+r.ticker:''}.`;});
 $('startForm').onsubmit=e=>{e.preventDefault();const q=$('startQuestion').value.trim();if(!q){$('startQuestion').focus();return;}openFeature(routeQuestion(q),q);};
 document.querySelectorAll('[data-start]').forEach(b=>b.onclick=()=>{$('startQuestion').value=b.dataset.start;$('startQuestion').dispatchEvent(new Event('input'));openFeature(routeQuestion(b.dataset.start),b.dataset.start);});
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openFeature({page:b.dataset.open}));
@@ -478,6 +485,7 @@ function openSource(key,anchor){
  const facts=sourceMap[key]||[];if(!facts.length)return;
  sourceOpener=anchor;$('sourcePopTitle').textContent=key+': where it comes from';
  $('sourcePopList').replaceChildren(...facts.map(f=>{const li=el('li');li.append(el('span',f.label,'sourceLabel'),el('strong',sourceValue(f)));const meta=[f.form,f.filed?(f.unit==='price'?'close on '+f.filed:'filed '+f.filed):'',f.accession].filter(Boolean).join(', ');if(meta)li.append(el('small',meta));const url=f.accession&&reportFiling(sourceIssuer,f.accession);if(url){const a=el('a','Open filing on SEC ↗');a.href=url;a.target='_blank';a.rel='noopener noreferrer';li.append(a);}return li;}));
+ const filed=facts.some(f=>f.accession&&f.form),priced=facts.some(f=>!f.form);$('sourcePopNote').textContent=filed&&priced?'Filed values come from SEC filings dated before the report date; prices are closing prices on or before it.':filed?'Originally filed values, from SEC filings dated before the report date.':'Based on daily closing prices on or before the report date, not on an SEC filing.';
  const pop=$('sourcePop');pop.classList.remove('hidden');
  const box=anchor.getBoundingClientRect(),w=Math.min(380,innerWidth-24);
  pop.style.width=w+'px';pop.style.left=Math.max(12,Math.min(box.left,innerWidth-w-12))+scrollX+'px';
@@ -491,8 +499,9 @@ document.addEventListener('click',e=>{if(!$('sourcePop').contains(e.target)&&!e.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSource();});
 
 // ---- Check AI scorecard: one card per figure, verdict first.
-const SAMPLE_ANSWERS={AAPL:"Apple's revenue in fiscal 2024 was $425 billion, up 7% from the prior year. Net income was $101.2 billion and the operating margin was 31.5%. In fiscal 2023, revenue was $383.3 billion."};
-$('checkSample').onclick=()=>{const t=$('checkTicker').value.trim().toUpperCase()||'AAPL';if(!SAMPLE_ANSWERS[t])$('checkTicker').value='AAPL';document.querySelector('input[name=checkMode][value=paste]').checked=true;syncCheckMode();$('checkText').value=SAMPLE_ANSWERS.AAPL;$('checkText').focus();};
+const SAMPLE_ANSWERS={NVDA:"NVIDIA's revenue in fiscal 2025 was $130.5 billion, up 126% from the prior year. Net income was $60.1 billion and the operating margin was 62%. In fiscal 2024, revenue was $60.9 billion.",AAPL:"Apple's revenue in fiscal 2024 was $425 billion, up 7% from the prior year. Net income was $101.2 billion and the operating margin was 31.5%. In fiscal 2023, revenue was $383.3 billion."};
+function loadSample(){let t=$('checkTicker').value.trim().toUpperCase();if(!SAMPLE_ANSWERS[t]){t='NVDA';$('checkTicker').value=t;}document.querySelector('input[name=checkMode][value=paste]').checked=true;syncCheckMode();$('checkText').value=SAMPLE_ANSWERS[t];}
+$('checkSample').onclick=()=>{loadSample();$('checkText').focus();};
 function renderScorecard(data){
  const s=data.summary,share=s.checked?s.correct/s.checked:0;
  $('checkScoreNum').textContent=s.correct;$('checkScoreOf').textContent='of '+s.checked;
@@ -513,3 +522,12 @@ function renderScorecard(data){
   if(!row.source&&row.reason)card.append(el('p',row.reason,'hint'));
   return card;}));
 }
+
+$('countsLink').onclick=e=>{e.preventDefault();showPage('about');$('countsNote').scrollIntoView({block:'center'});};
+
+// ---- Research Agent needs a model key; without one, keep its entry points out of the way.
+var aiConfigured=false,currentPage=location.hash.slice(1)||'start';
+const NO_ROUTE='Try a ticker such as AAPL, a question about your portfolio\'s risk, or paste an AI answer with numbers to check.';
+function syncAgentButton(){$('jumpAssistant').classList.toggle('hidden',!aiConfigured||!['home','earnings','check'].includes(currentPage));$('askCompany').hidden=!aiConfigured;$('askPortfolioEarnings').hidden=!aiConfigured;}
+
+var scrollToVerdict=false;

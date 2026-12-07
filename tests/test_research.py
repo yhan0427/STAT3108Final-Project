@@ -64,3 +64,10 @@ def test_overview_figures_carry_their_source_filings():
         assert sources[area], area
     filed = [fact for facts in sources.values() for fact in facts if fact.get('form') == '10-K']
     assert filed and all(fact['filed'] < DAY and fact['accession'] for fact in filed)
+
+
+def test_one_year_beta_is_point_in_time_and_sourced():
+    _, _, _, summary, _ = summary_for('AAPL')
+    assert 0.3 < summary['beta'] < 3
+    assert 'Beta (1 year)' in summary['sources']
+    assert all('beta' in row for row in summary['peers']['table'])

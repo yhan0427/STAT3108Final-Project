@@ -30,6 +30,7 @@ class MarketPanel:
         self._prices = None
         self._lock = threading.Lock()
         self._vol_cache = {}
+        self._market = None
 
     def prices(self):
         with self._lock:
@@ -100,6 +101,37 @@ class MarketPanel:
             if after < when <= day and ratio > 0:
                 factor *= ratio
         return factor
+
+    def market_returns(self):
+        """Equal-weighted mean daily log return across all listed companies, by date (cached)."""
+        with self._lock:
+            if self._market is not None:
+                return self._market
+        sums, counts = {}, {}
+        for dates, _, adj, _ in self.prices().values():
+            for day, a, b in zip(dates[1:], adj, adj[1:]):
+                r = math.log(b / a)
+                if abs(r) < 1:  # drop obviously broken price jumps
+                    sums[day] = sums.get(day, 0.0) + r
+                    counts[day] = counts.get(day, 0) + 1
+        market = {day: sums[day] / counts[day] for day in sums if counts[day] >= 50}
+        with self._lock:
+            self._market = market
+        return market
+
+    def beta(self, ticker, day, sessions=TRADING_DAYS):
+        """One-year beta against the equal-weighted average of the list, using prices on or before `day`."""
+        series, stop = self._upto(ticker, day)
+        if stop < sessions + 1:
+            return None
+        market = self.market_returns()
+        dates, adj = series[0][stop - sessions - 1:stop], series[2][stop - sessions - 1:stop]
+        pairs = [(math.log(b / a), market[d]) for d, a, b in zip(dates[1:], adj, adj[1:]) if d in market]
+        if len(pairs) < sessions * 0.8:
+            return None
+        own, mkt = zip(*pairs)
+        var = statistics.variance(mkt)
+        return statistics.covariance(own, mkt) / var if var > 0 else None
 
     def vol_cross_section(self, day):
         with self._lock:
@@ -213,7 +245,7 @@ def verdict(numbers, risk, sector=None):
         items.append({'area': 'Price risk', 'tag': risk['label'], 'tone': tone, 'sentence': (
             f"A typical month moves about ±{risk['monthly']:.0%}. Recent swings were "
             + (f"calmer than {1 - risk['percentile']:.0%}" if risk['percentile'] < 0.5 else
-               f"larger than {risk['percentile']:.0%}") + f" of the {risk['universe']} S&P 500 stocks with prices that day."
+               f"larger than {risk['percentile']:.0%}") + f" of the {risk['universe']} companies on the Dec 31, 2025 S&P 500 list that traded that day."
             if risk['percentile'] is not None else
             f"A typical month moves about ±{risk['monthly']:.0%}.")})
     else:
@@ -273,6 +305,7 @@ def peers(panel, annual_all, shares_all, ticker, day, limit=6):
         value = valuation(panel, other, row['issuer_id'], shares_all, numbers, day)
         rows.append({'ticker': other, 'company': row['company'], 'self': other == ticker,
                      'growth': numbers['growth'], 'margin': numbers['margin'], 'vol': vols.get(other),
+                     'beta': panel.beta(other, day),
                      'revenue': numbers['revenue'], 'pe': value['pe'] if value else None,
                      'market_cap': value['market_cap'] if value else None})
 
@@ -296,7 +329,7 @@ def peers(panel, annual_all, shares_all, ticker, day, limit=6):
         others.sort(key=lambda row: abs(math.log(row[key] / size)) if row[key] > 0 else 99)
     table = ([mine] if mine else []) + others[:limit - 1]
     return {'sector': me['sector'], 'count': len(rows), 'table': table, 'all': rows,
-            'median': {k: median(k) for k in ('growth', 'margin', 'vol', 'pe')},
+            'median': {k: median(k) for k in ('growth', 'margin', 'vol', 'pe', 'beta')},
             'rank': {'growth': rank('growth'), 'margin': rank('margin'),
                      'vol': rank('vol', higher_is_better=False), 'pe': rank('pe', higher_is_better=False)},
             'size_basis': 'market value' if key == 'market_cap' else 'revenue'}
@@ -314,7 +347,7 @@ def _fact(record, key):
             'form': '10-K', 'filed': fact.get('filed'), 'accession': fact.get('accession'), 'concept': fact.get('concept')}
 
 
-def sources(annual, numbers, value, risk, day):
+def sources(annual, numbers, value, risk, day, one_year=None, panel_beta=None):
     """The SEC facts and price data behind each overview figure, so every number can be traced."""
     latest = annual[-1] if annual else None
     previous = annual[-2] if annual and len(annual) > 1 else None
@@ -326,6 +359,13 @@ def sources(annual, numbers, value, risk, day):
         'Price risk': [{'label': f"Daily closing prices through {day}", 'unit': 'note',
                         'value': f"{risk['source']}, {risk['annual'] * 100:.1f}% a year"}] if risk else [],
     }
+    beta = panel_beta
+    if beta is not None:
+        out['Beta (1 year)'] = [{'label': f'Daily returns over 252 trading days through {day}, against the equal-weighted average of the Dec 31, 2025 S&P 500 list', 'unit': 'note',
+                                  'value': f'{beta:.2f}, moves about {beta:.1f}x the average stock'}]
+    if one_year is not None:
+        out['1-year return'] = [{'label': f'Adjusted closing prices, 252 trading days through {day}', 'unit': 'note',
+                                  'value': f'{one_year * 100:+.1f}% including dividends'}]
     if value:
         price = {'label': 'Closing price', 'value': value['price'], 'unit': 'price', 'filed': value['price_date']}
         shares = {'label': f"Shares outstanding ({value['shares_basis']}) as of {value['shares_as_of']}",
@@ -345,8 +385,10 @@ def research_summary(panel, annual_all, shares_all, payload, annual):
     headline, items = verdict(numbers, risk, earnings.get('sector'))
     value = valuation(panel, ticker, issuer, shares_all, numbers, day) if issuer else None
     group = peers(panel, annual_all, shares_all, ticker, day)
+    beta = panel.beta(ticker, day)
     return {'headline': headline, 'verdict': items, 'numbers': numbers, 'risk': risk, 'valuation': value,
-            'issuer': issuer, 'sources': sources(annual, numbers, value, risk, day),
+            'issuer': issuer, 'beta': beta,
+            'sources': sources(annual, numbers, value, risk, day, panel.one_year_return(ticker, day), beta),
             'one_year_return': panel.one_year_return(ticker, day),
             'peers': {k: v for k, v in group.items() if k != 'all'} if group else None,
             'notes': ['Dollar figures assume a $10,000 position. The bad-month scenario is a model estimate at the 5% level '
@@ -359,12 +401,13 @@ def research_summary(panel, annual_all, shares_all, payload, annual):
 GLOSSARY = [
     ('Volatility', 'How much the price typically swings, scaled to a year. 20% means a typical year moves about ±20%.'),
     ('Typical month', 'One standard deviation of a 21-trading-day return: roughly two months in three fall inside it.'),
-    ('Bad-month scenario', 'A model estimate: under a normal approximation, about 5% of months would be worse.'),
+    ('Bad-month scenario', 'A downside scenario under the model\'s assumptions (normal approximation, 5% level). Not a loss limit.'),
+    ('Beta', 'How much the stock moved with the average stock on the list over the past year. 1.2 means about 1.2x the moves.'),
     ('Operating margin', 'Operating profit divided by sales, both from the same annual filing.'),
     ('Market value', 'Share price times shares outstanding: what the stock market says the company is worth.'),
     ('P/E', 'Market value divided by the last full year of net income: years of current profit the price pays for.'),
     ('P/S', 'Market value divided by annual sales; useful when profits are small or negative.'),
-    ('10-K / 10-Q', 'Annual and quarterly reports filed with the SEC. Every figure here links to its filing.'),
+    ('10-K / 10-Q', 'Annual and quarterly reports filed with the SEC. Reported financial figures here link to their filing.'),
 ]
 
 
