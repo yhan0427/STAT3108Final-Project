@@ -74,14 +74,28 @@ def _post(key, model, instructions, text, schema=None, max_tokens=900, transport
 
 
 def fiscal_years(records):
-    """Map fiscal-year labels to annual periods using the year in which the fiscal year ends.
+    """Map fiscal-year labels to annual periods.
 
-    Years ending in the first week of January belong to the previous label (52/53-week calendars).
+    Companies whose fiscal year ends in late January or February differ: Walmart and NVIDIA label it by the
+    end year, Home Depot, Target and Lowe's by the start year. Their convention is taken from the labels in
+    their own original 10-K filings. Other years use the year in which the fiscal year ends, with years ending
+    in the first week of January assigned to the previous label (52/53-week calendars).
     """
+    rows = annual_as_of(records, CHECK_DATE, limit=50)
+    # Filers' own year labels are occasionally wrong, so use the company's majority convention for years
+    # ending in late January or February, and the date rule everywhere else. A tie keeps the date rule.
+    late_winter = lambda end: (end.month == 1 and end.day > 7) or end.month == 2
+    offsets = [row['fiscal_year'] - date.fromisoformat(row['end']).year for row in rows
+               if row.get('fiscal_year') and late_winter(date.fromisoformat(row['end']))]
+    shift = 0
+    if offsets:
+        starts, ends = offsets.count(-1), offsets.count(0)
+        shift = -1 if starts > ends else 0
     years = {}
-    for row in annual_as_of(records, CHECK_DATE, limit=50):
+    for row in rows:
         end = date.fromisoformat(row['end'])
-        label = end.year - 1 if end.month == 1 and end.day <= 7 else end.year
+        label = (end.year + shift if late_winter(end) else
+                 end.year - 1 if end.month == 1 and end.day <= 7 else end.year)
         years[label] = row
     return years
 

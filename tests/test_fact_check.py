@@ -57,3 +57,32 @@ def test_offline_extractor_reads_plain_answers_without_a_model():
                    ('net_income', 2024, 101.2, 'usd_billions'), ('operating_margin', 2024, 31.5, 'percent'),
                    ('revenue', 2023, 383.3, 'usd_billions')]
     assert extract_claims_offline('The stock rose 3% last week and trades near 230.') == []
+
+
+def test_fiscal_year_labels_follow_each_retailers_own_convention():
+    from pathlib import Path
+    from volrisk.annual_financials import load_annual
+    from volrisk.demo_earnings import EarningsReplay
+    from volrisk.fact_check import fiscal_years
+    root = Path(__file__).resolve().parents[1]
+    annual, replay = load_annual(root), EarningsReplay(root)
+    years = lambda ticker: fiscal_years(annual[replay.securities[ticker]['issuer_id']])
+    assert years('HD')[2024]['end'] == '2025-02-02'   # Home Depot: fiscal 2024 ends Feb 2025
+    assert years('LOW')[2024]['end'] == '2025-01-31'  # Lowe's labels by the start year
+    assert years('WMT')[2025]['end'] == '2025-01-31'  # Walmart labels by the end year
+    assert years('NVDA')[2025]['end'] == '2025-01-26'
+    assert years('AAPL')[2025]['end'] == '2025-09-27'
+
+
+def test_extractor_evaluation_is_reproducible():
+    import json
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root / 'scripts'))
+    from evaluate_claim_extractor import evaluate
+    cases = json.loads((root / 'results/factcheck_labeled_claims_v1.json').read_text())['cases']
+    stored = json.loads((root / 'results/FACTCHECK_EXTRACTOR_V1.json').read_text())
+    fresh = evaluate(cases)
+    assert (fresh['correct'], fresh['predicted_claims'], fresh['labeled_claims']) == \
+        (stored['correct'], stored['predicted_claims'], stored['labeled_claims'])

@@ -1,0 +1,30 @@
+{
+  "description": "Hand-labeled sentences for the offline claim extractor. Each lists every annual financial claim a careful reader would extract (metric, fiscal year as written, value, unit). Sentences with quarterly figures, per-share figures or stock prices should yield no claim. Labels were written before running the extractor and were not changed afterwards.",
+  "cases": [
+    {"text": "Microsoft's revenue for fiscal 2024 was $245.1 billion.", "claims": [["revenue", 2024, 245.1, "usd_billions"]]},
+    {"text": "In FY2023, Apple posted net income of $97.0 billion.", "claims": [["net_income", 2023, 97.0, "usd_billions"]]},
+    {"text": "Tesla's operating margin was 9.2% in 2023.", "claims": [["operating_margin", 2023, 9.2, "percent"]]},
+    {"text": "Amazon generated $115.9 billion of operating cash flow in 2024.", "claims": [["operating_cash", 2024, 115.9, "usd_billions"]]},
+    {"text": "Revenue grew 16% to $574.8 billion in fiscal 2023.", "claims": [["revenue_growth", 2023, 16.0, "percent"], ["revenue", 2023, 574.8, "usd_billions"]]},
+    {"text": "Netflix reported revenue of $39,001 million for 2024.", "claims": [["revenue", 2024, 39001.0, "usd_millions"]]},
+    {"text": "Intel's revenue declined 14% in 2023.", "claims": [["revenue_growth", 2023, -14.0, "percent"]]},
+    {"text": "Intel had a net loss of $16.7 billion in 2024.", "claims": [["net_income", 2024, -16.7, "usd_billions"]]},
+    {"text": "Home Depot's fiscal 2024 sales were $159.5 billion.", "claims": [["revenue", 2024, 159.5, "usd_billions"]]},
+    {"text": "Nvidia's stock rose 171% in 2024.", "claims": []},
+    {"text": "Apple's Q4 2024 revenue was $94.9 billion.", "claims": []},
+    {"text": "Earnings per share were $6.08 in fiscal 2024.", "claims": []},
+    {"text": "Meta's capital expenditures were $39.2 billion in 2024.", "claims": [["capex", 2024, 39.2, "usd_billions"]]},
+    {"text": "Free cash flow reached $72.3 billion in 2024.", "claims": [["free_cash_flow", 2024, 72.3, "usd_billions"]]},
+    {"text": "JPMorgan's net income was $58.5 billion in 2024, and revenue was $177.6 billion.", "claims": [["net_income", 2024, 58.5, "usd_billions"], ["revenue", 2024, 177.6, "usd_billions"]]},
+    {"text": "In 2022 the company's net margin was 25.3%.", "claims": [["net_margin", 2022, 25.3, "percent"]]},
+    {"text": "Alphabet revenue: $350.0B (2024).", "claims": [["revenue", 2024, 350.0, "usd_billions"]]},
+    {"text": "Walmart's revenue in fiscal 2025 was $681 billion, up 5.1%.", "claims": [["revenue", 2025, 681.0, "usd_billions"], ["revenue_growth", 2025, 5.1, "percent"]]},
+    {"text": "Operating income fell to $1.2 billion in 2023 from $3.4 billion in 2022.", "claims": [["operating_income", 2023, 1.2, "usd_billions"], ["operating_income", 2022, 3.4, "usd_billions"]]},
+    {"text": "Revenue was roughly $60 billion.", "claims": []},
+    {"text": "Costco's 2024 revenue totaled $254.5 billion while net income was $7.4 billion.", "claims": [["revenue", 2024, 254.5, "usd_billions"], ["net_income", 2024, 7.4, "usd_billions"]]},
+    {"text": "Adobe's operating margin expanded to 34.6% in fiscal 2024.", "claims": [["operating_margin", 2024, 34.6, "percent"]]},
+    {"text": "Sales increased 2% to $391 billion in fiscal 2024.", "claims": [["revenue_growth", 2024, 2.0, "percent"], ["revenue", 2024, 391.0, "usd_billions"]]},
+    {"text": "Its revenue in 2024 was 1.2 trillion dollars.", "claims": [["revenue", 2024, 1200.0, "usd_billions"]]},
+    {"text": "Boeing lost $11.8 billion in 2024.", "claims": [["net_income", 2024, -11.8, "usd_billions"]]}
+  ]
+}

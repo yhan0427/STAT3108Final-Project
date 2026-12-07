@@ -33,19 +33,28 @@ def extract_annual(payload, first_period, cutoff):
                         not 349 <= (end - start).days <= 379 or (filed - end).days > 120 or
                         isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value)):
                     continue
-                groups[(start, end, metric)].append((filed, rank, value, row['accn'], concept))
+                fy = row.get('fy') if isinstance(row.get('fy'), int) else None
+                groups[(start, end, metric)].append((filed, rank, value, row['accn'], concept, fy))
     periods = defaultdict(dict)
+    labels = defaultdict(lambda: defaultdict(int))  # the company's own fiscal-year label (dei fiscal year focus)
     for (start, end, metric), rows in groups.items():
         filed, rank, *_ = min(rows)
         first = [row for row in rows if row[:2] == (filed, rank)]
         if len({row[2] for row in first}) != 1:
             continue
-        _, _, value, accession, concept = min(first)
+        _, _, value, accession, concept, fy = min(first, key=lambda row: row[:5])
         periods[(start, end)][metric] = dict(value=value, filed=filed.isoformat(), accession=accession, concept=concept)
+        if fy:
+            labels[(start, end)][fy] += 1
     counts = defaultdict(int)
     for _, end in periods:
         counts[end] += 1
-    return [dict(start=start.isoformat(), end=end.isoformat(), metrics=metrics)
+    def label(key):
+        votes = labels.get(key)
+        return max(votes, key=votes.get) if votes else None
+
+    return [dict(start=start.isoformat(), end=end.isoformat(), metrics=metrics,
+                 **({'fiscal_year': label((start, end))} if label((start, end)) else {}))
             for (start, end), metrics in sorted(periods.items(), key=lambda item: item[0][::-1])
             if counts[end] == 1]
 

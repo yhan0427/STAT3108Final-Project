@@ -1,0 +1,56 @@
+{
+  "nominal_bad_month_rate": 0.05,
+  "nominal_inside_typical_rate": 0.6827,
+  "horizon_trading_days": 21,
+  "rows": [
+    {
+      "estimator": "Recent 20-day volatility (app)",
+      "period": "2022-23",
+      "sample": "training companies",
+      "windows": 183780,
+      "companies": 387,
+      "bad_month_rate": 0.07153117858308848,
+      "inside_typical_rate": 0.6584557623245184,
+      "non_overlapping_windows": 8810,
+      "non_overlapping_bad_month_rate": 0.05993189557321226,
+      "non_overlapping_inside_typical_rate": 0.6851305334846765
+    },
+    {
+      "estimator": "Recent 20-day volatility (app)",
+      "period": "2024-25",
+      "sample": "held companies",
+      "windows": 46657,
+      "companies": 97,
+      "bad_month_rate": 0.05538290074372548,
+      "inside_typical_rate": 0.6639089525687464,
+      "non_overlapping_windows": 2231,
+      "non_overlapping_bad_month_rate": 0.07350963693411026,
+      "non_overlapping_inside_typical_rate": 0.6311071268489467
+    },
+    {
+      "estimator": "Ridge, calibrated",
+      "period": "2024-25",
+      "sample": "held companies",
+      "windows": 46657,
+      "companies": 97,
+      "bad_month_rate": 0.035900293632252396,
+      "inside_typical_rate": 0.7259575197719528,
+      "non_overlapping_windows": 2231,
+      "non_overlapping_bad_month_rate": 0.039444195428059166,
+      "non_overlapping_inside_typical_rate": 0.7010309278350515
+    },
+    {
+      "estimator": "LSTM, calibrated",
+      "period": "2024-25",
+      "sample": "held companies",
+      "windows": 46657,
+      "companies": 97,
+      "bad_month_rate": 0.03647898493259318,
+      "inside_typical_rate": 0.7204706689242771,
+      "non_overlapping_windows": 2231,
+      "non_overlapping_bad_month_rate": 0.04168534289556253,
+      "non_overlapping_inside_typical_rate": 0.685342895562528
+    }
+  ],
+  "notes": "Back-check the app's dollar risk scenarios against realized 21-trading-day returns.\n\nThe app turns an annual volatility sigma into a month scale m = sigma * sqrt(21/252) and shows\n  typical month: a log return inside +-m\n  bad-month scenario: a log return below -1.645 m (normal approximation, 5% level).\nThis script counts how often realized returns fell outside those bands on saved study dates.\n\nEstimators\n  app_trailing: stdev of the last 20 daily log returns (ddof=1) * sqrt(252), computed from prices\n                exactly as the app does (research.MarketPanel.trailing_vol). No fitting involved.\n  Ridge60_calibrated, LSTM60_calibrated: saved full-cohort forecasts, reported only on held companies\n                in 2024-25, because calibration was fitted on 2022-23 training companies.\n\nEvery origin date is a 21-day window that overlaps its neighbours, so rates are also reported for\nnon-overlapping windows (every 21st study date per company). Companies come from the fixed Dec 31, 2025\nroster (survivor sample). Rates are descriptive, not a test of the normal approximation."
+}
