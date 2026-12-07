@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="workspace-token" content="__WORKSPACE_TOKEN__"><title>Portfolio Risk Lab / Han Research</title><link rel="stylesheet" href="/workspace.css"><script src="/workspace.js" defer></script></head>
-<body><header><div class="brand"><span class="brandmark" aria-hidden="true"></span>Portfolio Risk Lab <span class="byline">Han Research</span></div><nav role="tablist" aria-label="Workspace pages"><button role="tab" id="tabHome" aria-label="Portfolio Lab" aria-controls="pageHome" aria-selected="true" data-page="home"><span class="navLong">Portfolio Lab</span><span class="navShort" aria-hidden="true">Portfolio</span></button><button role="tab" id="tabEarnings" aria-label="Company Outlook" aria-controls="pageEarnings" aria-selected="false" data-page="earnings"><span class="navLong">Company Outlook</span><span class="navShort" aria-hidden="true">Companies</span></button><button role="tab" id="tabAgent" aria-label="Research Agent" aria-controls="pageAgent" aria-selected="false" data-page="agent"><span class="navLong">Research Agent</span><span class="navShort" aria-hidden="true">Agent</span></button><button role="tab" id="tabAbout" aria-controls="pageAbout" aria-selected="false" data-page="about">Research</button></nav></header>
+<body><header><div class="brand"><span class="brandmark" aria-hidden="true"></span>Portfolio Risk Lab <span class="byline">Han Research</span></div><nav role="tablist" aria-label="Workspace pages"><button role="tab" id="tabHome" aria-label="Portfolio Lab" aria-controls="pageHome" aria-selected="true" data-page="home"><span class="navLong">Portfolio Lab</span><span class="navShort" aria-hidden="true">Portfolio</span></button><button role="tab" id="tabEarnings" aria-label="Company Outlook" aria-controls="pageEarnings" aria-selected="false" data-page="earnings"><span class="navLong">Company Outlook</span><span class="navShort" aria-hidden="true">Companies</span></button><button role="tab" id="tabCheck" aria-label="Check AI" aria-controls="pageCheck" aria-selected="false" data-page="check"><span class="navLong">Check AI</span><span class="navShort" aria-hidden="true">Check AI</span></button><button role="tab" id="tabAgent" aria-label="Research Agent" aria-controls="pageAgent" aria-selected="false" data-page="agent"><span class="navLong">Research Agent</span><span class="navShort" aria-hidden="true">Agent</span></button><button role="tab" id="tabAbout" aria-controls="pageAbout" aria-selected="false" data-page="about">Research</button></nav></header>
 <main><section id="pageHome" role="tabpanel" aria-labelledby="tabHome">
 <div class="intro featureIntro">
   <div><h1>Portfolio Risk Lab</h1><p>Build a stock basket and compare how different volatility forecasts change its equity exposure.</p></div>
@@ -9,7 +9,17 @@
 <form id="portfolioForm"><div class="builderGrid"><section class="glass"><div class="sectionhead"><h2>Holdings</h2><label class="sr-only" for="preset">Portfolio preset</label><select id="preset"></select></div><p class="hint">Choose a preset or enter weights totaling 100%.</p><div class="scroll holdingsScroll"><table><thead><tr><th>Holding</th><th>Weight (%)</th><th></th></tr></thead><tbody id="holdingsEditor"></tbody></table></div><div class="sectionhead"><div class="addHolding"><label class="sr-only" for="addTicker">Add a stock</label><select id="addTicker"></select><button type="button" id="addHolding" class="subtle">Add</button></div><span class="chip" id="weightSum">100% allocated</span></div></section>
 <section class="glass"><h2>Simulation settings</h2><div class="policyGrid"><label>Evaluation period<select id="protocol"></select></label><label>Decision date<select id="date"></select></label><label class="wide">Forecast model<select id="model"></select></label><label>Annual risk target (%)<input id="target" type="number" min="2" max="40" step="1" value="10" required></label><label>Cost per traded dollar (bps)<input id="cost" type="number" min="0" max="100" step="1" value="10" required></label></div><p class="hint">60-session correlation estimate · rebalance every 20 sessions · execute next close · cash earns 0% in this prototype.</p><button class="applyButton" id="apply">Apply portfolio</button></section></div></form>
 <p id="loadError" role="alert" class="error"></p><p id="scope" role="status" class="scope">Loading simulation…</p>
-<div id="decisionView" class="hidden"><section class="overviewMetrics"><div><small>Forecast portfolio volatility</small><strong id="metricRisk">—</strong><span>Correlation-aware · annualized</span></div><div><small>Historical portfolio volatility</small><strong id="metricHistorical">—</strong><span>Same correlation estimator</span></div><div><small>Forecast-rule equity exposure</small><strong id="metricEquity">—</strong><span>Scaled stock basket · capped at 100%</span></div><div><small>Forecast-rule cash allocation</small><strong id="metricCash">—</strong><span>Residual capital · no leverage</span></div></section><p class="metricNote">Estimates for the selected decision date. Target risk is a rule input, not a guarantee or a loss limit.</p>
+<div id="decisionView" class="hidden"><section class="glass weatherPanel" aria-labelledby="weatherTitle">
+<div class="weatherHead"><div class="weatherIcon" id="weatherIcon" aria-hidden="true"></div><div><p class="eyebrow">Risk weather · next month</p><h2 id="weatherTitle">—</h2><p id="weatherLine" class="hint"></p></div></div>
+<div class="weatherGrid">
+<label>Your portfolio value (USD)<input id="weatherValue" type="number" min="100" max="100000000" step="100" value="10000"></label>
+<div><small>A typical month</small><strong id="weatherTypical">—</strong><span>Two months in three fall inside this range</span></div>
+<div><small>A 1-in-20 bad month</small><strong id="weatherBad">—</strong><span>Normal approximation; real losses can be larger</span></div>
+<div><small>Riskiest holding</small><strong id="weatherDriver">—</strong><span id="weatherDriverNote">Share of portfolio risk</span></div>
+</div>
+<div class="weatherSlider"><label for="weatherStocks">What if I keep <strong id="weatherStocksOut">100%</strong> in stocks and the rest in cash?</label><input id="weatherStocks" type="range" min="0" max="100" step="5" value="100"><p id="weatherSliderLine" class="hint"></p><button type="button" id="weatherUseRule" class="subtle">Use the risk-target rule</button></div>
+<div id="weatherVerdict" class="weatherVerdict"><p><strong>Does the AI forecast beat a simple rule?</strong> <span id="weatherVerdictText">Reveal the historical results to compare the deep-learning rule with a fixed stock share chosen in advance.</span></p></div>
+</section><section class="overviewMetrics"><div><small>Forecast portfolio volatility</small><strong id="metricRisk">—</strong><span>Correlation-aware · annualized</span></div><div><small>Historical portfolio volatility</small><strong id="metricHistorical">—</strong><span>Same correlation estimator</span></div><div><small>Forecast-rule equity exposure</small><strong id="metricEquity">—</strong><span>Scaled stock basket · capped at 100%</span></div><div><small>Forecast-rule cash allocation</small><strong id="metricCash">—</strong><span>Residual capital · no leverage</span></div></section><p class="metricNote">Estimates for the selected decision date. Target risk is a rule input, not a guarantee or a loss limit.</p>
 <div class="decisionGrid"><section class="glass"><h2>Compare the next allocation</h2><p class="hint" id="executionNote"></p><div id="allocationBars"></div><p class="hint">Relative stock weights stay the same. The risk rules change the fraction held in equities versus cash.</p></section><section class="glass"><h2>Where portfolio risk comes from</h2><div class="scroll"><table><thead><tr><th>Holding</th><th>Weight</th><th>Risk share</th></tr></thead><tbody id="contributions"></tbody></table></div><p class="hint">Euler share of estimated variance, including correlations. A negative share can represent diversification; it is not a forecast loss probability.</p></section></div>
 <section class="glass earningsPanel" aria-labelledby="portfolioEarningsTitle">
 <div class="sectionhead"><h2 id="portfolioEarningsTitle">Portfolio earnings outlook</h2><button id="askPortfolioEarnings" type="button" class="subtle">Discuss portfolio</button></div>
@@ -19,6 +29,27 @@
 <section class="glass revealPanel"><div><h2>Historical outcomes</h2><p class="hint">Compare risk, returns and costs across the full replay period.</p></div><button id="reveal" type="button">Reveal historical results</button></section>
 <section id="historyView" class="glass hidden"><div class="sectionhead"><h2>Historical strategy comparison</h2><span class="chip">Exploratory · hindsight</span></div><p id="historyScope" class="hint"></p><div class="chartLegend" id="chartLegend"></div><div id="wealthChart" class="wealthChart" role="img" aria-label="Net portfolio wealth paths starting from one unit of capital"></div><div class="scroll"><table><thead><tr><th>Strategy</th><th>Net return</th><th>Volatility</th><th>Max drawdown</th><th>Risk-target error</th><th>Avg equity</th><th>Turnover*</th><th>Costs*</th></tr></thead><tbody id="strategyScores"></tbody></table></div><p class="hint">*Turnover is cumulative traded value divided by execution-day NAV; costs are a percentage of initial capital. Risk-target error is the average absolute gap between rolling 20-session volatility and the chosen target. Lower exposure alone can reduce drawdowns; these results do not establish predictive skill or alpha.</p><details><summary>Simulation assumptions and complete metrics</summary><pre id="simulationDetails"></pre></details></section>
 <button id="export" class="subtle" type="button">Export experiment brief</button></div></section>
+<section id="pageCheck" role="tabpanel" aria-labelledby="tabCheck" class="hidden">
+<div class="intro"><div><h1>Can you trust AI's numbers?</h1><p>Ask a chatbot about a company, or paste what it told you. Every annual figure is checked against the company's own SEC 10-K.</p></div></div>
+<section class="glass earningsPanel" aria-labelledby="checkFormTitle">
+<h2 class="sr-only" id="checkFormTitle">Check an AI answer</h2>
+<form id="checkForm" class="checkForm">
+<div class="checkRow"><label>Company ticker<input id="checkTicker" list="earningsSymbols" type="search" value="AAPL" required autocomplete="off" maxlength="15"></label>
+<label>Chatbot model<select id="checkModel"><option value="gpt-4.1-mini">gpt-4.1-mini</option><option value="gpt-4o-mini">gpt-4o-mini</option><option value="gpt-4.1-nano">gpt-4.1-nano</option><option value="gpt-4.1">gpt-4.1</option></select></label></div>
+<fieldset class="checkMode"><legend class="sr-only">Source of the answer</legend><label><input type="radio" name="checkMode" value="ask" checked> Ask the chatbot now</label><label><input type="radio" name="checkMode" value="paste"> Paste an answer</label></fieldset>
+<label id="checkQuestionLabel">Question<textarea id="checkQuestion" rows="2" maxlength="1000"></textarea></label>
+<label id="checkTextLabel" class="hidden">AI answer to check<textarea id="checkText" rows="6" maxlength="6000" placeholder="Apple's revenue in fiscal 2024 was $391 billion, with an operating margin of about 31%…"></textarea></label>
+<button type="submit" id="checkSubmit">Ask and check</button>
+</form>
+<p id="checkStatus" class="hint" role="status"></p><p id="checkError" class="error" role="alert"></p>
+</section>
+<section id="checkResult" class="glass earningsPanel hidden" aria-labelledby="checkScore">
+<div class="sectionhead"><div><p class="eyebrow" id="checkCompany"></p><h2 id="checkScore" tabindex="-1">—</h2></div><div class="checkTally" id="checkTally"></div></div>
+<details id="checkAnswerBox" class="researchDetail"><summary id="checkAnswerSummary">AI answer</summary><p id="checkAnswer" class="checkAnswer"></p></details>
+<div class="scroll"><table><thead><tr><th>What the AI said</th><th>Metric · year</th><th>AI value</th><th>SEC 10-K</th><th>Off by</th><th>Verdict</th></tr></thead><tbody id="checkRows"></tbody></table></div>
+<p id="checkMethod" class="hint"></p>
+</section>
+</section>
 <section id="pageEarnings" role="tabpanel" aria-labelledby="tabEarnings" class="hidden">
 <div class="intro"><div><h1>Company Outlook</h1><p>Look up quarterly earnings estimates and historical volatility forecasts by ticker.</p></div></div>
 <section class="glass earningsPanel" aria-labelledby="earningsSelection">
@@ -33,17 +64,24 @@
 <p id="earningsError" class="error" role="alert"></p>
 </section>
 <section id="companyOutlook" class="glass earningsPanel hidden" aria-labelledby="companyName">
-<div class="sectionhead"><div><h2 id="companyName"><span id="companyTicker" class="tickerLabel"></span><span id="companyTitle"></span></h2><p id="companyScope" class="hint"></p></div><button id="askCompany" type="button" class="subtle">Discuss company</button></div>
+<div class="sectionhead"><div><h2 id="companyName"><span id="companyTicker" class="tickerLabel"></span><span id="companyTitle"></span></h2><p id="companyScope" class="hint"></p></div><div class="companyActions"><button id="askCompany" type="button" class="subtle">Discuss company</button><button id="generateCompanyReport" type="button" aria-controls="companyReport">Generate research report</button></div></div>
 <div class="earningsCards">
 <div><small>Next fiscal quarter · USD</small><h3>Net income estimate</h3><strong id="companyForecast">—</strong><p id="companyMethod" class="hint"></p><p id="companyFiling" class="hint"></p></div>
-<div><small>Next 20 sessions · annualized</small><h3>Volatility forecast</h3><strong id="companyRisk">—</strong><p id="companyRiskSource" class="hint"></p></div>
+<div><small>Next 20 sessions · annualized</small><h3>Volatility forecast</h3><strong id="companyRisk">—</strong><span id="companyRiskBadge" class="riskBadge" hidden></span><p id="companyRiskSource" class="hint"></p><p id="companyRiskBasis" class="hint riskBasis"></p></div>
 </div>
 <div class="scroll">
 <table><caption>Earnings compared with reported quarters</caption><thead><tr><th scope="col">Comparison</th><th scope="col">Forecast difference</th></tr></thead>
 <tbody id="companyComparisons"></tbody></table>
 </div>
 <p class="hint" id="companyAnalysisNote"></p>
-<div id="companySource"></div>
+<div id="companySource"></div><p id="companyReportStatus" class="hint" role="status"></p>
+<article id="companyReport" class="companyReport hidden" aria-labelledby="companyReportTitle">
+  <div class="sectionhead reportHeading"><div><p class="eyebrow">Financial Analysis</p><h2 id="companyReportTitle" tabindex="-1">Company research report</h2><p id="reportAsOf" class="hint"></p></div><button id="exportCompanyReport" type="button">Export PDF report</button></div>
+  <section><h3>Quarterly readout</h3><p id="reportQuarterNote"></p><p id="reportPriorNote"></p><div id="reportQuarterChart"></div></section>
+  <section><h3>Annual financials</h3><p class="hint">Originally filed fiscal years available by the selected date. Figures in USD. Select a value to open its filing.</p><div id="reportAnnualIndicators" class="reportIndicators"></div><div id="reportAnnualChart"></div><div id="reportAnnualTable" class="scroll"></div><ul id="reportAnnualTrends"></ul></section>
+  <section id="reportAgentCommentary" class="hidden" aria-labelledby="reportAgentTitle"><h3 id="reportAgentTitle">Research Agent interpretation</h3><p id="reportAgentStatus" class="hint" role="status"></p><div id="reportAgentBody"></div></section>
+  <section><h3>What to verify next</h3><p>Review the source filing for one-time items, segment changes, and reporting scope. This report uses historical financial statements and archived model estimates. Market consensus and operational causes require separate evidence.</p></section>
+</article>
 </section>
 </section>
 <section aria-labelledby="tabAgent" class="hidden" id="pageAgent" role="tabpanel">

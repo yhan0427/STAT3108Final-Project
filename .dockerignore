@@ -1,0 +1,9 @@
+**
+!src/
+!src/volrisk/
+!src/volrisk/**
+**/__pycache__/
+**/*.pyc
+!deploy/
+!deploy/Dockerfile
+!deploy/requirements.txt

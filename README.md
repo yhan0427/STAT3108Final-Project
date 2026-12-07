@@ -88,6 +88,10 @@ The simulator is long-only and unlevered, with drifting holdings, next-close exe
 
 The Research Agent is optional. Configure a local OpenAI API key in its settings or set `OPENAI_API_KEY` in the server environment; `OPENAI_MODEL` overrides the default `gpt-4.1-mini`. The key is held in process memory and is not written to Git or browser storage. Company questions can reference the same-scope differences against reported quarters that appear in Company Outlook. The post-merger short-period forecast omits those comparisons. Numeric evidence is server-computed. Live model response quality and user efficiency have not been validated.
 
+In **Company Outlook**, select a reference ticker and historical as-of date, then choose **Generate research report**. Read quarterly results and archived forecast comparisons, as well as up to five eligible fiscal years, before choosing **Export PDF report**. Individual figures link to the SEC filings where available. The annual archive uses originally reported full-year facts visible by the selected date. Missing annual facts are disclosed explicitly. If the Research Agent is connected, the same evidence-linked model interpretation appears in the web report and PDF. The figures, charts and PDF work without a model key. To rebuild annual figures from the archived SEC snapshots, run `python scripts/build_demo_annual_financials.py`.
+
+For an authenticated deployment of the same workspace, see the [hosted rollout guide](deploy/README.md).
+
 ## Data and reproducibility
 
 Prices come from [Yahoo Finance via yfinance](https://github.com/ranaroussi/yfinance); structured financials come from [SEC EDGAR](https://www.sec.gov/search-filings/edgar-application-programming-interfaces). Local manifests record resolved identities, retrieval metadata, source hashes and exclusions. Raw vendor data, model weights, per-stock volatility predictions and credentials are excluded from Git. Source rights and pretrained-model licenses are separate from this repository's code license.
