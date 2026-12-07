@@ -50,23 +50,39 @@ def extract_annual(payload, first_period, cutoff):
             if counts[end] == 1]
 
 
-def extract_shares(payload, cutoff):
-    """Cover-page share counts (dei) with the date each became public."""
-    rows = payload.get('facts', {}).get('dei', {}).get('EntityCommonStockSharesOutstanding', {})
+def _share_rows(rows, cutoff, basis, forms=None):
     output = {}
-    for row in rows.get('units', {}).get('shares', []):
+    for row in rows:
         try:
             end, filed = date.fromisoformat(row['end']), date.fromisoformat(row['filed'])
             value = row['val']
         except (KeyError, ValueError, TypeError):
             continue
-        if filed > cutoff or isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+        if (filed > cutoff or isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0 or
+                (forms and row.get('form') not in forms)):
             continue
-        # A filing can report several share classes on one date; their counts are summed.
         key = (filed.isoformat(), end.isoformat(), row.get('accn'))
-        output[key] = output.get(key, 0) + value
-    return [dict(filed=filed, end=end, accession=accn, value=value)
+        if basis == 'cover':
+            # A cover page can list several share classes on one date; their counts are summed.
+            output[key] = output.get(key, 0) + value
+        else:
+            output.setdefault(key, value)
+    return [dict(filed=filed, end=end, accession=accn, value=value, basis=basis)
             for (filed, end, accn), value in sorted(output.items())]
+
+
+def extract_shares(payload, cutoff):
+    """Share counts with the date each became public.
+
+    Cover-page counts (dei) are preferred. Weighted diluted shares from 10-K/10-Q income statements are kept
+    as a fallback for issuers whose classes are not totalled on the cover page.
+    """
+    facts = payload.get('facts', {})
+    cover = facts.get('dei', {}).get('EntityCommonStockSharesOutstanding', {}).get('units', {}).get('shares', [])
+    diluted = (facts.get('us-gaap', {}).get('WeightedAverageNumberOfDilutedSharesOutstanding', {})
+               .get('units', {}).get('shares', []))
+    rows = _share_rows(cover, cutoff, 'cover') + _share_rows(diluted, cutoff, 'diluted', {'10-K', '10-Q'})
+    return sorted(rows, key=lambda row: (row['filed'], row['basis'] != 'cover'))
 
 
 def _read_archive(root):
@@ -85,10 +101,15 @@ def load_shares(root):
     return _read_archive(root).get('shares', {})
 
 
-def shares_as_of(records, day):
-    """Latest share count filed strictly before the selected date."""
-    known = [row for row in records if row['filed'] < day]
-    return known[-1] if known else None
+def shares_as_of(records, day, max_age_days=200):
+    """Latest recent share count filed strictly before the selected date, preferring the cover page."""
+    known = [row for row in records if row['filed'] < day and
+             (date.fromisoformat(day) - date.fromisoformat(row['end'])).days <= max_age_days]
+    for basis in ('cover', 'diluted'):
+        rows = [row for row in known if row.get('basis', 'cover') == basis]
+        if rows:
+            return rows[-1]
+    return None
 
 
 def annual_as_of(records, day, limit=5):

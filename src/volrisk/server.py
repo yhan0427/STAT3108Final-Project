@@ -11,10 +11,11 @@ from pathlib import Path
 from urllib.parse import urlparse,parse_qs
 import pandas as pd
 from .copilot import RiskEvidence,explain
-from .annual_financials import annual_as_of,load_annual
+from .annual_financials import annual_as_of,load_annual,load_shares
 from .company_report import build_company_report,report_evidence
 from .demo_earnings import EarningsReplay
-from .fact_check import ask_model,check_claims,extract_claims
+from .fact_check import ask_model,check_claims,extract_claims,extract_claims_offline
+from .research import MarketPanel,research_summary
 
 FACTCHECK_MODELS={'gpt-4.1-mini','gpt-4.1','gpt-4o-mini','gpt-4o','gpt-4.1-nano'}
 from .portfolio import PortfolioLab
@@ -56,6 +57,8 @@ class Workspace(ThreadingHTTPServer):
         self.portfolio=PortfolioLab(root,self.evidence)
         self.earnings=EarningsReplay(root)
         self.annual_financials=load_annual(root)
+        self.shares=load_shares(root)
+        self.market=MarketPanel(root)
         full_path=root/'results/aligned/full-cohort-v1/predictions.csv'
         self.company_risk=pd.DataFrame()
         if full_path.exists():
@@ -80,6 +83,10 @@ class Workspace(ThreadingHTTPServer):
         result['context']['evidence'].append({'id':'E8','label':'Next-quarter earnings outlook','data':earnings})
         return result
 
+    def research(self,payload,annual):
+        summary,group=research_summary(self.market,self.annual_financials,self.shares,payload,annual)
+        return summary,group
+
     def company_context(self,ticker,day):
         earnings=self.earnings.company(ticker,day)
         analysis=self.earnings.company_analysis(earnings)
@@ -89,7 +96,7 @@ class Workspace(ThreadingHTTPServer):
         if key in self.company_risk.index:
             row=self.company_risk.loc[key]
             risk={'status':'available','date':day,'forecast':float(row.Ridge60_calibrated),
-                  'trailing':float(row.rv20),'model':'Sequence Ridge · full-cohort held-company study',
+                  'trailing':float(row.rv20),'model':'Sequence Ridge, full-cohort held-company study',
                   'calibrated':True,'window':'t+2 to t+21','comparable':True,
                   'basis':'Original-grid Ridge (QLIKE 0.373), validation-calibrated; the audited Ridge '
                           '(0.365) is a separate research result.'}
@@ -103,7 +110,7 @@ class Workspace(ThreadingHTTPServer):
                     matched=protocol=='multimodal_matched'
                     risk={'status':'available','date':day,'forecast':float(found.iloc[0][model]),
                           'trailing':float(found.iloc[0].rv20),
-                          'model':'Sequence Ridge · matched study' if matched else 'Sequence Ridge · preliminary study',
+                          'model':'Sequence Ridge, matched study' if matched else 'Sequence Ridge, preliminary study',
                           'calibrated':matched,'window':'t+2 to t+21' if matched else 't+1 to t+20',
                           'comparable':matched,
                           'basis':'Matched-study Ridge, validation-calibrated.' if matched else
@@ -111,7 +118,7 @@ class Workspace(ThreadingHTTPServer):
                                   'Not directly comparable with calibrated forecasts; compare it with the trailing value.'}
                     break
         return {'earnings':earnings,'risk':risk,'financial_analysis':analysis,'context':{'evidence':[
-            {'id':'E3','label':'Selected company volatility · 20 trading days, annualized','data':risk},
+            {'id':'E3','label':'Selected company volatility over 20 trading days, annualized','data':risk},
             {'id':'E8','label':'Selected company next-quarter earnings','data':earnings},
             {'id':'E9','label':'Earnings compared with reported quarters','data':analysis}],
             'provenance':{'context_policy':'Historical forecasts as of the selected date. No realized outcomes.',
@@ -131,10 +138,11 @@ class Handler(BaseHTTPRequestHandler):
     def send_company_report(self,payload,annual,brief=None):
         earnings=payload['earnings']
         try:
-            report=build_company_report(self.server.earnings,payload,annual,brief)
+            research,group=self.server.research(payload,annual)
+            report=build_company_report(self.server.earnings,payload,annual,brief,research,group,self.server.market)
         except ImportError:
             return self.send(503,{'error':'PDF export requires the report PDF dependency.'})
-        filename=f"{earnings['ticker']}-earnings-brief-{earnings['date']}.pdf"
+        filename=f"{earnings['ticker']}-research-report-{earnings['date']}.pdf"
         self.send_response(200)
         self.send_header('Content-Type','application/pdf')
         self.send_header('Content-Disposition',f'attachment; filename="{filename}"')
@@ -180,6 +188,7 @@ class Handler(BaseHTTPRequestHandler):
                             brief=saved[2]
                         return self.send_company_report(payload,annual,brief)
                     evidence=report_evidence(self.server.earnings,payload,annual)
+                    evidence['research']=self.server.research(payload,annual)[0]
                     return self.send(200,evidence)
                 return self.send(200,payload)
             if path.path=='/api/day':
@@ -238,22 +247,25 @@ class Handler(BaseHTTPRequestHandler):
         if (not isinstance(text,str) or not isinstance(question,str) or len(text)>6000 or len(question)>1000 or
                 not (text.strip() or question.strip()) or answer_model not in FACTCHECK_MODELS|{self.server.model}):
             raise ValueError('Provide an answer (up to 6,000 characters) or a question, and a supported model')
+        asked,extractor=None,self.server.model
         if not self.server.api_key:
-            raise RuntimeError('OpenAI API key is not configured. Enter it in local AI settings.')
-        if not self.server.busy.acquire(blocking=False):
-            return self.send(429,{'error':'A model request is already running'})
-        try:
-            asked=None
             if not text.strip():
-                text=ask_model(question,self.server.api_key,answer_model)
-                asked={'question':question,'model':answer_model}
-            claims=extract_claims(text,f"{security['company']} ({ticker})",self.server.api_key,self.server.model)
-        finally:
-            self.server.busy.release()
+                raise RuntimeError('Asking a chatbot live needs an OpenAI API key. Choose Paste an answer to check text without one.')
+            claims,extractor=extract_claims_offline(text),'the offline pattern matcher (no API key set)'
+        else:
+            if not self.server.busy.acquire(blocking=False):
+                return self.send(429,{'error':'A model request is already running'})
+            try:
+                if not text.strip():
+                    text=ask_model(question,self.server.api_key,answer_model)
+                    asked={'question':question,'model':answer_model}
+                claims=extract_claims(text,f"{security['company']} ({ticker})",self.server.api_key,self.server.model)
+            finally:
+                self.server.busy.release()
         records=self.server.annual_financials.get(security['issuer_id'],[])
         result=check_claims(claims,records,security['issuer_id'])
         return self.send(200,dict(result,ticker=ticker,company=security['company'],answer=text,asked=asked,
-                                  extractor=self.server.model))
+                                  extractor=extractor))
 
     def analyze_company_report(self,body):
         ticker,day=body['ticker'],body['date']

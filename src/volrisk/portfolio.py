@@ -163,11 +163,11 @@ class PortfolioLab:
         if self.multimodal_source:
             frame=self.frames['multimodal_matched']
             baskets=read_json(self.root/'config/multimodal-portfolio-v1.json')['baskets']
-            protocols.insert(0,{'id':'multimodal_matched','label':'2024–25 · matched financial + text study',
+            protocols.insert(0,{'id':'multimodal_matched','label':'2024–25, matched financial and text study',
                 'dates':sorted(frame.date.unique()),'companies':int(frame.ticker.nunique()),
                 'models':self.model_sets['multimodal_matched'],'default_model':'MM_Ridge_market',
                 'tickers':sorted(frame.ticker.unique()),'presets':baskets,
-                'source_note':'Matched held-company forecasts · validation calibrated · next-close aligned · validation-fixed equity comparator. Interactive choices remain exploratory.'})
+                'source_note':'Matched held-company forecasts, calibrated on validation data and aligned to next-close trading, compared with a validation-fixed stock share. Interactive choices remain exploratory.'})
         return {'models':MODELS,'default_model':'Ridge_sequence_market','presets':PRESETS,
                 'default_protocol':'multimodal_matched' if self.multimodal_source else 'static_matched',
                 'tickers':sorted(self.frames['static_matched'].ticker.unique()),'protocols':protocols,

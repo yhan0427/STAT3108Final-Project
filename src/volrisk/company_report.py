@@ -62,7 +62,7 @@ def usd(value, compact=False):
     amount = abs(value)
     if not compact:
         return f'{sign}${amount:,.0f}'
-    for scale, unit in ((1e9, 'bn'), (1e6, 'm'), (1e3, 'k')):
+    for scale, unit in ((1e12, 'tn'), (1e9, 'bn'), (1e6, 'm'), (1e3, 'k')):
         if amount >= scale:
             return f'{sign}${amount / scale:,.2f}{unit}'
     return f'{sign}${amount:,.0f}'
@@ -138,7 +138,7 @@ def report_evidence(replay, payload, annual):
                          for row in history]}
 
 
-def build_company_report(replay, payload, annual=(), brief=None):
+def build_company_report(replay, payload, annual=(), brief=None, research=None, group=None, market=None):
     """Render the same financial report with vector charts and SEC links."""
     from reportlab.lib.colors import HexColor
     from reportlab.lib.styles import ParagraphStyle
@@ -158,10 +158,15 @@ def build_company_report(replay, payload, annual=(), brief=None):
     white = HexColor('#ffffff')
     output = BytesIO()
     pdf = canvas.Canvas(output, pagesize=(612, 792), pageCompression=1)
-    pdf.setTitle(f"{earnings['ticker']} | Earnings research brief | {earnings['date']}")
+    pdf.setTitle(f"{earnings['ticker']} | Research report | {earnings['date']}")
     pdf.setAuthor('Portfolio Risk Lab')
     pdf.setSubject('Historical SEC filing evidence and next-quarter forecast review')
-    pages = 2 + bool(annual) + bool(brief)
+    lead = 1 if research else 0
+    trend_images = []
+    if research and annual:
+        from .research import cash_chart, fundamentals_chart
+        trend_images = [image for image in (fundamentals_chart(annual), cash_chart(annual)) if image]
+    pages = 2 + bool(annual) + bool(brief) + lead + bool(trend_images)
 
     def text(x, y, value, size=10, color=ink, bold=False):
         pdf.setFont('Helvetica-Bold' if bold else 'Helvetica', size)
@@ -187,7 +192,7 @@ def build_company_report(replay, payload, annual=(), brief=None):
         text(44, 665, f"HISTORICAL AS OF {earnings['date']}   /   {earnings['sector'].upper()}", 9, white)
         pdf.setStrokeColor(line)
         pdf.line(44, 51, 568, 51)
-        text(44, 33, 'HAN RESEARCH  /  STAT UN3108  /  SEC EDGAR HISTORICAL REPLAY', 8, slate)
+        text(44, 33, 'PORTFOLIO RISK LAB  /  SEC EDGAR + DAILY PRICES  /  HISTORICAL REPLAY  /  NOT INVESTMENT ADVICE', 8, slate)
         text(534, 33, f'{page} / {pages}', 8, slate)
 
     def chart(title, top, rows):
@@ -211,7 +216,102 @@ def build_company_report(replay, payload, annual=(), brief=None):
             text(471, y, usd(value, True), 9, ink, True)
         return top - 24 * len(rows)
 
-    frame(1, 'COMPANY RESEARCH', 'Earnings brief')
+    def overview_page():
+        tones = {'Strong': ('#e3f4ee', '#0b6b50'), 'Steady': ('#e8eef7', '#254a78'),
+                 'Watch': ('#fbefdc', '#8a5300'), 'None': ('#eef0f3', '#5c6675')}
+        frame(1, 'COMPANY RESEARCH', 'Research report')
+        text(44, 618, 'The verdict in 30 seconds', 13, blue, True)
+        paragraph(44, 610, research['headline'], 12, ink)
+        for index, item in enumerate(research['verdict']):
+            x, top = 44 + 267 * (index % 2), 568 - 66 * (index // 2)
+            fill, fg = map(HexColor, tones.get(item.get('tone'), tones['None']))
+            pdf.setFillColor(light)
+            pdf.roundRect(x, top - 60, 257, 60, 7, fill=1, stroke=0)
+            text(x + 10, top - 15, item['area'], 9.5, ink, True)
+            pdf.setFillColor(fill)
+            width = pdf.stringWidth(item['tag'], 'Helvetica-Bold', 8) + 14
+            pdf.roundRect(x + 247 - width, top - 19, width, 14, 4, fill=1, stroke=0)
+            text(x + 254 - width, top - 15, item['tag'], 8, fg, True)
+            paragraph(x + 10, top - 22, item['sentence'], 8, slate, 237)
+        value = research.get('valuation') or {}
+        ret = research.get('one_year_return')
+        tiles = [
+            (f"LAST CLOSE{'  ' + value['price_date'] if value else ''}", f"${value['price']:,.2f}" if value else '—'),
+            ('MARKET VALUE', usd(value.get('market_cap'), True) if value else '—'),
+            ('P/E', f"{value['pe']:.1f}x" if value.get('pe') else '—'),
+            ('P/S', f"{value['ps']:.1f}x" if value.get('ps') else '—'),
+            ('1-YEAR RETURN', f"{ret:+.1%}" if ret is not None else '—'),
+        ]
+        text(44, 422, 'Key data', 13, blue, True)
+        for index, (label, shown) in enumerate(tiles):
+            x = 44 + 106 * index
+            pdf.setFillColor(light)
+            pdf.roundRect(x, 368, 100, 44, 6, fill=1, stroke=0)
+            text(x + 8, 399, label, 6.5, slate, True)
+            text(x + 8, 378, shown, 13, ink, True)
+        risk_view = research.get('risk')
+        text(44, 346, 'What could a month look like?', 13, blue, True)
+        if risk_view:
+            stake = risk_view['stake']
+            paragraph(44, 338, f"On ${stake:,.0f} invested, a typical month moves about ±${risk_view['typical_usd']:,.0f}. "
+                      f"A bad-month scenario under the model's assumptions loses about ${risk_view['bad_month_usd']:,.0f} "
+                      f"(5% level, normal approximation). Based on {risk_view['source']} of {risk_view['annual']:.1%} a year.",
+                      9.5, ink)
+            if risk_view.get('percentile') is not None:
+                left, width, y = 44, 360, 292
+                for step in range(30):
+                    shade = HexColor(['#d5ece6', '#e6edf5', '#f6e5cf'][min(2, step // 10)])
+                    pdf.setFillColor(shade)
+                    pdf.rect(left + width * step / 30, y, width / 30 + 0.3, 8, fill=1, stroke=0)
+                mark = left + width * risk_view['percentile']
+                pdf.setFillColor(teal)
+                pdf.circle(mark, y + 4, 5.5, fill=1, stroke=0)
+                text(left, y - 12, f"Calmest of {risk_view['universe']} S&P 500 stocks", 7, slate)
+                text(left + width - pdf.stringWidth('Most volatile', 'Helvetica', 7), y - 12, 'Most volatile', 7, slate)
+                text(416, y + 6, f"Recent volatility {risk_view['trailing']:.1%}", 8, ink, True)
+                if risk_view.get('market_median') is not None:
+                    text(416, y - 5, f"S&P 500 median {risk_view['market_median']:.1%}", 8, slate)
+        else:
+            paragraph(44, 338, 'Recent daily prices are unavailable for this security.', 10)
+        peers = research.get('peers')
+        text(44, 256, f"How it compares with {peers['count']} {peers['sector']} companies" if peers else 'Peer comparison',
+             13, blue, True)
+        if peers:
+            rank = peers['rank']
+            parts = [f"{label} #{rank[key]['position']}/{rank[key]['of']}" for key, label in
+                     (('growth', 'revenue growth'), ('margin', 'operating margin'), ('vol', 'calmest price'),
+                      ('pe', 'lowest P/E')) if rank.get(key)]
+            paragraph(44, 248, 'Sector rank: ' + ', '.join(parts) + f". Closest peers by {peers['size_basis']}.", 8.5)
+            columns = [(44, 'TICKER'), (92, 'COMPANY'), (300, 'REV. GROWTH'), (372, 'OP. MARGIN'), (444, '20-DAY VOL.'), (516, 'P/E')]
+            y = 218
+            for x, label in columns:
+                text(x, y, label, 7, slate, True)
+            median = peers['median']
+            rows = [(row['ticker'], row['company'], row, row['self']) for row in peers['table']]
+            rows.append(('', 'Sector median', median, False))
+            for ticker, company, row, mine in rows:
+                y -= 15
+                if mine:
+                    pdf.setFillColor(light)
+                    pdf.rect(40, y - 4, 532, 14, fill=1, stroke=0)
+                bold = mine or ticker == ''
+                text(44, y, ticker, 8.5, ink, bold)
+                text(92, y, company if len(company) <= 34 else company[:33] + '…', 8.5, ink, bold)
+                for x, key, kind in ((300, 'growth', 'pct'), (372, 'margin', 'pct'), (444, 'vol', 'pct'), (516, 'pe', 'x')):
+                    v = row.get(key)
+                    shown = '—' if v is None else f'{v:+.1%}' if key == 'growth' else f'{v:.1%}' if kind == 'pct' else f'{v:.1f}x'
+                    text(x, y, shown, 8.5, ink, bold)
+        y_note = 90
+        notes = research.get('notes', [])
+        if value and value.get('shares_basis') == 'diluted weighted average':
+            notes = notes + ['Share count for this issuer is the diluted weighted average from its latest 10-K/10-Q, '
+                             'because its cover page does not total all share classes.']
+        paragraph(44, y_note, ' '.join(notes) + ' Tags are descriptive rules, not buy or sell recommendations.', 7, slate)
+        pdf.showPage()
+
+    if research:
+        overview_page()
+    frame(1 + lead, 'COMPANY RESEARCH', 'Earnings brief')
     text(44, 609, '01   /   Executive readout', 13, blue, True)
     if available:
         metric = earnings['metric']
@@ -243,8 +343,8 @@ def build_company_report(replay, payload, annual=(), brief=None):
         text(x + 10, 489, label, 8, slate, True)
         text(x + 10, 466, value, 17, ink, True)
     if risk['status'] == 'available':
-        note = (f"{'Calibrated' if risk.get('calibrated') else 'Uncalibrated'} · "
-                f"{risk.get('window', 'n/a')} · trailing {risk['trailing']:.1%}")
+        note = (f"{'Calibrated' if risk.get('calibrated') else 'Uncalibrated'}, "
+                f"{risk.get('window', 'n/a')}, trailing {risk['trailing']:.1%}")
         text(366, 457, note, 6.5, slate if risk.get('comparable', True) else HexColor('#a35a00'), True)
 
     benchmark = earnings.get('trailing_mean_usd') if available else None
@@ -279,7 +379,7 @@ def build_company_report(replay, payload, annual=(), brief=None):
     pdf.showPage()
 
     if annual:
-        frame(2, 'FISCAL YEAR REVIEW', 'Annual financials')
+        frame(2 + lead, 'FISCAL YEAR REVIEW', 'Annual financials')
         paragraph(44, 620, 'Fiscal year ends and originally filed USD values. A dash indicates unavailable coverage. '
                   'Fiscal year labels link to the 10-K used for the first available figure in that column.')
         indicators = evidence['annual_indicators']
@@ -323,7 +423,30 @@ def build_company_report(replay, payload, annual=(), brief=None):
                       'by annual revenue from the same 10-K. Year-over-year changes require matching accounting concepts.', 8)
         pdf.showPage()
 
-    frame(2 + bool(annual), 'RESEARCH APPENDIX', 'Evidence and method')
+    if trend_images:
+        from reportlab.lib.utils import ImageReader
+        from .research import GLOSSARY
+        frame(3 + lead, 'FISCAL YEAR REVIEW', 'Business trends')
+        captions = ['Is revenue growing, and is profitability holding up?',
+                    'Is operating cash flow keeping up with reported profit?']
+        top = 620
+        for caption, image in zip(captions, trend_images):
+            text(44, top, caption, 12, blue, True)
+            reader = ImageReader(BytesIO(image))
+            width, height = reader.getSize()
+            shown = 524 * height / width
+            pdf.drawImage(reader, 44, top - 10 - shown, width=524, height=shown)
+            top -= 10 + shown + 24
+        paragraph(44, top + 10, 'Originally filed 10-K values. Margin uses operating income and revenue from the same '
+                  'filing; years without a matching pair are left out.', 7.5)
+        text(44, top - 22, 'Glossary', 12, blue, True)
+        y = top - 36
+        for term, meaning in GLOSSARY:
+            text(44, y - 8, term, 8, ink, True)
+            y = paragraph(150, y, meaning, 8, slate, 418) - 3
+        pdf.showPage()
+
+    frame(2 + bool(annual) + lead + bool(trend_images), 'RESEARCH APPENDIX', 'Evidence and method')
     chart('Reported earnings history  /  USD', 609,
           [(r['latest_fiscal_end'], r['last_quarter_usd'], blue) for r in history])
     for index, row in enumerate(history):

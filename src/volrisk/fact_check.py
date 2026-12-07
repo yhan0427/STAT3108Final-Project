@@ -5,6 +5,7 @@ deterministically from the annual archive, with a link to the filing used.
 """
 from datetime import date
 import json
+import re
 
 import requests
 
@@ -23,8 +24,8 @@ METRICS = {
     'net_margin': ('Net margin', 'percent'),
     'revenue_growth': ('Revenue growth', 'percent'),
 }
-CORRECT, CLOSE = 0.02, 0.10  # relative error bands; percent metrics use percentage points
-CLOSE_PP, CORRECT_PP = 2.0, 0.5
+CORRECT, CLOSE = 0.01, 0.05  # relative error bands; percent metrics use percentage points
+CLOSE_PP, CORRECT_PP = 1.5, 0.5
 
 EXTRACT_SCHEMA = {'type': 'object', 'additionalProperties': False, 'required': ['claims'], 'properties': {
     'claims': {'type': 'array', 'items': {'type': 'object', 'additionalProperties': False,
@@ -160,6 +161,74 @@ def check_claims(claims, records, issuer):
     return {'claims': rows, 'summary': summary,
             'method': f'Correct within {CORRECT:.0%} ({CORRECT_PP} pp for ratios); close within {CLOSE:.0%} '
                       f'({CLOSE_PP} pp). Truth is the first-filed 10-K value; later restatements can differ.'}
+
+
+_KEYWORDS = [  # longest phrases first so "operating income" wins over "income"
+    ('free cash flow', 'free_cash_flow'), ('operating cash flow', 'operating_cash'),
+    ('cash from operations', 'operating_cash'), ('cash flow from operations', 'operating_cash'),
+    ('capital expenditure', 'capex'), ('capex', 'capex'), ('operating margin', 'operating_margin'),
+    ('net margin', 'net_margin'), ('profit margin', 'net_margin'), ('operating income', 'operating_income'),
+    ('operating profit', 'operating_income'), ('net income', 'net_income'), ('net profit', 'net_income'),
+    ('net earnings', 'net_income'), ('profit', 'net_income'), ('earnings', 'net_income'),
+    ('revenue', 'revenue'), ('revenues', 'revenue'), ('sales', 'revenue'), ('turnover', 'revenue')]
+_GROWTH = re.compile(r'\b(grew|growth|grow|up|rose|increase[ds]?|declined?|down|fell|decrease[ds]?)\b', re.I)
+_FALL = re.compile(r'\b(declined?|down|fell|decrease[ds]?|drop(ped)?)\b', re.I)
+_YEAR = re.compile(r'\b(?:FY\s?|fiscal(?: year)?\s+)?((?:19|20)\d\d)\b', re.I)
+_NUMBER = re.compile(r'(\$\s?)?(\d[\d,]*(?:\.\d+)?)\s*(trillion|billion|bn|million|mn|thousand|percent|%|[BMT]\b)?', re.I)
+_UNITS = {'trillion': ('usd_billions', 1000), 't': ('usd_billions', 1000), 'billion': ('usd_billions', 1),
+          'bn': ('usd_billions', 1), 'b': ('usd_billions', 1), 'million': ('usd_millions', 1),
+          'mn': ('usd_millions', 1), 'm': ('usd_millions', 1), 'thousand': ('usd_thousands', 1)}
+
+
+def extract_claims_offline(text):
+    """Deterministic fallback extractor for pasted answers when no model key is configured.
+
+    Handles plain sentences such as "revenue in fiscal 2024 was $425 billion" or "operating margin was 31.5%".
+    It is deliberately conservative: a number needs a dollar sign or unit, a metric word before it, and a year.
+    """
+    claims, context_year = [], None
+    for sentence in re.split(r'(?<!\d)[.;!?](?!\d)|\n', text):
+        years = [(m.start(), int(m.group(1))) for m in _YEAR.finditer(sentence)]
+        for match in _NUMBER.finditer(sentence):
+            dollar, digits, unit = match.group(1), match.group(2), (match.group(3) or '').lower()
+            value = float(digits.replace(',', ''))
+            percent = unit in ('%', 'percent')
+            if not percent and not dollar and unit not in _UNITS:
+                continue
+            if any(start == match.start() or start == match.start(2) for start, _ in years) and not dollar:
+                continue
+            before = sentence[:match.start()].lower()
+            found = max(((before.rfind(word), word, metric) for word, metric in _KEYWORDS
+                         if re.search(r'\b' + re.escape(word) + r'\b', before)), default=None,
+                        key=lambda item: (item[0], len(item[1])))
+            if not found:
+                continue
+            position, word, metric = found
+            between = sentence[position + len(word):match.start()]
+            if percent:
+                if metric in ('operating_margin', 'net_margin'):
+                    pass
+                elif metric == 'revenue' and _GROWTH.search(between):
+                    metric = 'revenue_growth'
+                    value = -value if _FALL.search(between) else value
+                else:
+                    continue
+                unit_name = 'percent'
+            else:
+                if metric in ('operating_margin', 'net_margin'):
+                    continue
+                unit_name, scale = _UNITS.get(unit, ('usd', 1))
+                value *= scale
+            prior = [year for start, year in years if start < match.start()]
+            year = prior[-1] if prior else (years[0][1] if years else context_year)
+            if year is None:
+                continue
+            quote = sentence[position:match.end()].strip() if position >= 0 else match.group(0)
+            claims.append({'metric': metric, 'fiscal_year': year, 'value': value, 'unit': unit_name,
+                           'quote': quote[:200]})
+        if years:
+            context_year = years[-1][1]
+    return claims
 
 
 def extract_claims(text, company, key, model, transport=None):
