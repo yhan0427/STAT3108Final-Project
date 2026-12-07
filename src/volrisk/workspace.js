@@ -389,7 +389,6 @@ function drawCheck(data){
  $('checkScore').textContent=s.checked?`${s.correct} of ${s.checked} checkable numbers correct`:'No checkable annual figures found';
  $('checkTally').replaceChildren(...['correct','close','wrong','unverifiable'].map(k=>el('span',`${verdictText[k]} ${s[k]}`,'verdictChip '+k)));
  $('checkAnswerSummary').textContent=data.asked?`Chatbot answer to: “${data.asked.question}”`:'Pasted answer';
- $('checkAnswer').textContent=data.answer;$('checkAnswerBox').open=!!data.asked;
  $('checkRows').replaceChildren(...data.claims.map(row=>{
   const tr=el('tr');
   const signed=(v,unit)=>{const t=Math.abs(v).toFixed(1);return (t==='0.0'?'':v>0?'+':'−')+t+unit;};
@@ -399,7 +398,7 @@ function drawCheck(data){
   tr.append(el('td','“'+row.quote+'”','checkQuote'),el('td',`${checkMetricLabel[row.metric]||'Other'}, FY${row.fiscal_year}`),el('td',checkValue(row,'claimed')),sec,el('td',off),el('td',verdictText[row.verdict],'verdict '+row.verdict));
   return tr;}));
  renderScorecard(data);
- $('checkMethod').textContent=data.method+` SEC fiscal years on file: ${s.available_years[0]}–${s.available_years.at(-1)}. Claims extracted by ${data.extractor}; verdicts are computed, not generated.`+(data.asked?' The live prompt tells the chatbot to answer without refusing, so this demonstrates the checking step, not a measured AI error rate.':' One pasted answer shows the checking step; it is not a measured AI error rate.');
+ $('checkMethod').textContent=data.method+` SEC fiscal years on file: ${s.available_years[0]}–${s.available_years.at(-1)}. Claims extracted by ${data.extractor}; verdicts are computed, not generated.`+(data.extractor.startsWith('the offline')?' On 25 hand-labeled sentences the offline extractor was right on 88% of the figures it pulled out and found 81% of labeled figures; it can miss losses written as "lost" and can mistake quarterly or per-share figures for annual ones.':'')+(data.asked?' The live prompt tells the chatbot to answer without refusing, so this demonstrates the checking step, not a measured AI error rate.':' One pasted answer shows the checking step; it is not a measured AI error rate.');
  $('checkResult').classList.remove('hidden');$('checkScore').focus();
 }
 $('checkForm').onsubmit=async e=>{
@@ -422,7 +421,7 @@ function renderResearchOverview(r){
  sourceIssuer=r.issuer;sourceMap=r.sources||{};
  const filings=new Set(Object.values(sourceMap).flat().map(f=>f.accession).filter(Boolean));
  $('reportVerified').textContent=filings.size?`✓ Traced to ${filings.size} SEC filing${filings.size>1?'s':''}`:'';
- $('reportVerdict').replaceChildren(...r.verdict.map(v=>{const card=el('button',undefined,'verdictCard tone-'+String(v.tag).toLowerCase().replace(/\s+/g,'-'));card.type='button';card.dataset.source=v.area;const head=el('div',undefined,'verdictCardHead');head.append(el('span',v.area,'verdictArea'),el('span',v.tag,'verdictTag '+String(v.tone).toLowerCase()));card.append(head,el('p',v.sentence),el('span',(sourceMap[v.area]||[]).length?'See the source ›':'No filed figure','verdictSource'));return card;}));
+ $('reportVerdict').replaceChildren(...r.verdict.map(v=>{const row=el('div',undefined,'specRow tone-'+String(v.tag).toLowerCase().replace(/\s+/g,'-'));row.append(el('span',v.area,'specArea'),el('span',v.tag,'specTag'),el('p',v.sentence,'specLine'));if((sourceMap[v.area]||[]).length){const b=el('button','Source ›','specSource');b.type='button';b.dataset.source=v.area;b.setAttribute('aria-label',v.area+': show the source');row.append(b);}else row.append(el('span','No filed figure','specSource none'));return row;}));
  const val=r.valuation, ret=r.one_year_return;
  const tiles=[['Last close',val?'$'+val.price.toFixed(2):'—',val?val.price_date:'No recent price'],['Market value',val?money(val.market_cap):'—',val?'Shares: '+val.shares_basis:''],['P/E',val&&val.pe?val.pe.toFixed(1)+'x':'—','Price ÷ last year earnings'],['P/S',val&&val.ps?val.ps.toFixed(1)+'x':'—','Price ÷ last year sales'],['1-year return',ret==null?'—':(ret>0?'+':'')+(ret*100).toFixed(1)+'%','Including dividends'],['Beta (1 year)',r.beta==null?'—':r.beta.toFixed(2),r.beta==null?'Not enough price history':`Moves about ${r.beta.toFixed(1)}x the average stock`]];
  $('reportKeyData').replaceChildren(...tiles.map(([label,value,note])=>{const has=(sourceMap[label]||[]).length;const d=el(has?'button':'div',undefined,has?'keyTile sourced':'keyTile');if(has){d.type='button';d.dataset.source=label;}d.append(el('small',label),el('strong',value),el('span',note,'hint'));return d;}));
@@ -508,20 +507,31 @@ function renderScorecard(data){
  $('checkRing').style.setProperty('--share',(share*360)+'deg');
  $('checkRing').className='scoreRing '+(s.checked===0?'none':share>=.8?'good':share>=.5?'mixed':'bad');
  $('checkScore').textContent=s.checked?`${s.correct} of ${s.checked} numbers match the SEC filing`:'No checkable annual figures found';
- const icon={correct:'✓',close:'≈',wrong:'✗',unverifiable:'?'};
- $('checkCards').replaceChildren(...data.claims.map(row=>{
-  const card=el('article',undefined,'claimCard '+row.verdict);
-  const head=el('div',undefined,'claimHead');head.append(el('span',icon[row.verdict],'claimIcon'),el('span',`${checkMetricLabel[row.metric]||'Other'}, FY${row.fiscal_year}`,'claimMetric'),el('span',verdictText[row.verdict],'verdict '+row.verdict));
-  const said=el('div');said.append(el('small','AI said'),el('strong',checkValue(row,'claimed')));
-  const truth=el('div');truth.append(el('small','SEC 10-K'));
-  if(row.source){const a=el('a',checkValue(row,'actual'));a.href=row.source;a.target='_blank';a.rel='noopener noreferrer';const st=el('strong');st.append(a);truth.append(st);}else truth.append(el('strong','—'));
-  const signed=(v,unit)=>{const t=Math.abs(v).toFixed(1);return (t==='0.0'?'±0.0':(v>0?'+':'−')+t)+unit;};
-  const offBox=el('div');offBox.append(el('small','Off by'),el('strong',row.error_pct!=null?signed(row.error_pct*100,'%'):row.error_pp!=null?signed(row.error_pp,' pp'):'—'));
-  const nums=el('div',undefined,'claimNumbers');nums.append(said,truth,offBox);
-  card.append(head,el('p','“'+row.quote+'”','checkQuote'),nums);
-  if(!row.source&&row.reason)card.append(el('p',row.reason,'hint'));
-  return card;}));
+ const signed=(v,unit)=>{const t=Math.abs(v).toFixed(1);return (t==='0.0'?'±0.0':(v>0?'+':'−')+t)+unit;};
+ // Locate each claim's quote in the answer; later overlapping quotes start where the earlier one ended.
+ const text=data.answer||'',lower=text.toLowerCase();let from=0;
+ const spans=data.claims.map((row,i)=>{const q=(row.quote||'').trim().toLowerCase();if(!q)return null;let at=lower.indexOf(q,from);if(at<0)at=lower.indexOf(q);if(at<0)return null;from=at+1;return {i,start:at,end:at+q.length};}).filter(Boolean).sort((x,y)=>x.start-y.start||x.end-y.end);
+ const doc=[];let pos=0;
+ spans.forEach(sp=>{let start=Math.max(sp.start,pos);while(start<sp.end&&/[\s,;:]/.test(text[start]))start++;if(start>=sp.end)return;if(start>pos)doc.push(text.slice(pos,start));const m=el('mark',text.slice(start,sp.end),'anno '+data.claims[sp.i].verdict);m.dataset.note=sp.i;m.tabIndex=0;m.append(el('sup',String(sp.i+1)));doc.push(m);pos=sp.end;});
+ doc.push(text.slice(pos));
+ $('checkAnswer').replaceChildren(...doc);
+ const found=new Set(spans.map(sp=>sp.i));
+ $('checkNotes').replaceChildren(...data.claims.map((row,i)=>{
+  const li=el('li',undefined,'annoNote '+row.verdict);li.dataset.note=i;
+  const head=el('div',undefined,'annoHead');head.append(el('span',String(i+1),'annoNum'),el('span',`${checkMetricLabel[row.metric]||'Other'}, FY${row.fiscal_year}`,'annoMetric'),el('span',verdictText[row.verdict],'annoVerdict'));
+  const nums=el('p',undefined,'annoNums');nums.append('AI ',el('strong',checkValue(row,'claimed')),' · SEC ');
+  if(row.source){const a=el('a',checkValue(row,'actual')+' ↗');a.href=row.source;a.target='_blank';a.rel='noopener noreferrer';nums.append(a);}else nums.append('—');
+  const off=row.error_pct!=null?signed(row.error_pct*100,'%'):row.error_pp!=null?signed(row.error_pp,' pp'):null;
+  if(off)nums.append(' · off ',el('strong',off));
+  li.append(head,nums);
+  if(!row.source&&row.reason)li.append(el('p',row.reason,'hint'));
+  if(!found.has(i))li.append(el('p','“'+row.quote+'”','hint'));
+  return li;}));
 }
+
+function linkNote(e,on){const t=e.target.closest('[data-note]');if(!t)return;document.querySelectorAll(`#checkResult [data-note="${t.dataset.note}"]`).forEach(n=>n.classList.toggle('active',on));}
+['mouseover','focusin'].forEach(k=>$('checkResult').addEventListener(k,e=>linkNote(e,true)));
+['mouseout','focusout'].forEach(k=>$('checkResult').addEventListener(k,e=>linkNote(e,false)));
 
 $('countsLink').onclick=e=>{e.preventDefault();showPage('about');$('countsNote').scrollIntoView({block:'center'});};
 
