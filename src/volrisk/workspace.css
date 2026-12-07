@@ -617,3 +617,14 @@ mark.anno.wrong { background: #c98b7a26; border-bottom-color: #c98b7a; }
 }
 .featureCards .featureCard.lead > span.previewReport { margin-top: auto; font-size: 14px; }
 .featureCard.lead > span:not(.featureIcon):not(.preview) { margin-bottom: 22px; }
+
+/* Feature icons on the same metal as the main buttons */
+.featureIcon.report { background: var(--ic-doc) center / 70% no-repeat, var(--metal); }
+.featureIcon.check { background: var(--ic-check) center / 66% no-repeat, var(--metal); }
+.featureIcon.weather { background: var(--wx-cloud) center / 74% no-repeat, var(--metal); }
+.featureIcon.report, .featureIcon.check, .featureIcon.weather { border: 1px solid #ffffff80; box-shadow: inset 0 1px #fff, inset 0 -2px 4px #5a6a8a40, 0 6px 16px #0a122244; }
+
+/* Metal tiles: original document and weather art, navy check */
+.featureIcon.report { background: var(--ic-doc) center / 70% no-repeat, var(--metal); }
+.featureIcon.check { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M17 33l10 10 21-23' fill='none' stroke='%2326304a' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 62% no-repeat, var(--metal); }
+.featureIcon.weather { background: var(--wx-cloud) center / 74% no-repeat, var(--metal); border-color: #ffffff80; box-shadow: inset 0 1px #fff, inset 0 -2px 4px #5a6a8a40, 0 6px 16px #0a122244; }
