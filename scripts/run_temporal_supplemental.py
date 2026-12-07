@@ -2,7 +2,9 @@
 from io import BytesIO
 from pathlib import Path
 import hashlib
+import json
 import sys
+from tempfile import NamedTemporaryFile
 
 import pandas as pd
 
@@ -37,8 +39,9 @@ def main():
         if sha256(ROOT / name) != amendment['sha256'][name]:
             raise ValueError('Supplemental evidence or source changed')
     output = ROOT / 'results/TEMPORAL_2026_SUPPLEMENTAL_V1.json'
-    if output.exists():
-        raise FileExistsError('Preserve completed supplemental results')
+    started = ROOT / 'results/TEMPORAL_2026_SUPPLEMENTAL_STARTED_V1.json'
+    if output.exists() or started.exists():
+        raise FileExistsError('Preserve prior supplemental execution; audit it before any retry')
     stopped = read_json(ROOT / STOPPED)
     if stopped['registration_sha256'] != sha256(original_path) or stopped['market_outcomes_2026_scored']:
         raise ValueError('Unexpected original evaluation status')
@@ -67,14 +70,26 @@ def main():
     spells = {cohort: read_json(ROOT / name)['spells'] for cohort, name in settings['entity_policies'].items()}
     models = read_json(ROOT / settings['model_inventory'])['frozen_models']
     forecasts = predict_temporal_cohorts(ROOT, market, spells, roster, origins, covariates, vectors, GROUPS, models)
+    with started.open('x') as receipt:
+        json.dump({'started_utc': utc_now(), 'separate_registration_sha256': sha256(amendment_path),
+                   'original_registration_sha256': sha256(original_path),
+                   'status': 'started_before_target_construction'}, receipt, indent=2)
+        receipt.write('\n')
     evaluated = attach_temporal_targets(forecasts, market, origins, schedule[-1], calendar)
     price = pd.DataFrame({symbol: market(symbol).adj_close for symbol in symbols})
     contrasts, scores, portfolios = summarize(settings, evaluated, price)
-    write_json(output, {'completed_utc': utc_now(), 'separate_registration_sha256': sha256(amendment_path),
+    result = {'completed_utc': utc_now(), 'separate_registration_sha256': sha256(amendment_path),
         'original_registration_sha256': sha256(original_path), 'snapshot_checks': validated,
         'forecasts_evaluated': sum(map(len, evaluated.values())), 'forecast_scores': scores,
         'contrasts': contrasts, 'portfolio_scores': portfolios,
-        'scope': 'Supplemental evaluation with source tolerances amended after the original snapshot failure and before held-period scores. Original frozen study stopped. Models, sample, outcome window and decisions remained fixed.'})
+        'scope': 'Supplemental evaluation with source tolerances amended after the original snapshot failure and before held-period scores. Original frozen study stopped. Models, sample, outcome window and decisions remained fixed.'}
+    with NamedTemporaryFile(dir=output.parent, prefix=f'.{output.name}.', delete=False) as handle:
+        temporary = Path(handle.name)
+    try:
+        write_json(temporary, result)
+        temporary.replace(output)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 if __name__ == '__main__':
