@@ -70,6 +70,26 @@ class EarningsReplay:
         base['target'] = f"Next fiscal quarter {forecast.get('metric', METRICS['parent'])} (USD)"
         return dict(base, status='available', **forecast)
 
+    def company_analysis(self, outlook):
+        """Compare estimates with amounts from the same accounting scope and duration."""
+        if outlook['status'] != 'available':
+            return {'status': 'unavailable', 'reason': outlook['reason']}
+        if outlook['method'] == 'successor_run_rate':
+            return {'status': 'unavailable',
+                    'reason': 'The post-merger filing covers a short period; a full-quarter comparison is unavailable.'}
+        estimate = outlook['forecast_usd']
+        latest = outlook['last_quarter_usd']
+        trailing = outlook.get('trailing_mean_usd')
+        return {
+            'status': 'available', 'metric': outlook['metric'],
+            'versus_latest_quarter_usd': estimate - latest,
+            'versus_trailing_four_quarter_mean_usd': estimate - trailing if trailing is not None else None,
+            'forecast_is_loss': estimate < 0,
+            'latest_quarter_is_loss': latest < 0,
+            'interpretation': 'Forecast minus the reported comparison amount, in USD. A persistence forecast reuses '
+                              'the comparison amount by construction. These comparisons do not identify causal drivers.',
+        }
+
     def portfolio(self, holdings, day):
         companies = [dict(self.company(row['ticker'], day), weight=row['weight']) for row in holdings]
         covered = [row for row in companies if row['status'] == 'available']

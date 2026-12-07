@@ -26,8 +26,8 @@ function available(){
  $('useCompanyContext').disabled=!companySelection;
  $('usePortfolioContext').setAttribute('aria-pressed',String(agentMode==='portfolio'));
  $('useCompanyContext').setAttribute('aria-pressed',String(agentMode==='company'));
- document.querySelectorAll('[data-question]').forEach((b,i)=>{
-  b.hidden=agentMode==='company' && i>0;
+ document.querySelectorAll('[data-question]').forEach(b=>{
+  b.hidden=!!b.dataset.scope && b.dataset.scope!==agentMode;
   b.disabled=!ready||asking;
  });
 }
@@ -114,6 +114,19 @@ async function loadCompany(){
   $('companyRisk').textContent=pct(r.forecast??null);
   $('companyRiskSource').textContent=r.status==='available'
    ?`${r.model} · Annualized · trailing volatility ${pct(r.trailing)}`:r.reason;
+  const analysis=data.financial_analysis;
+  $('companyComparisons').replaceChildren();
+  const comparisons=[['Latest reported quarter',analysis.versus_latest_quarter_usd],
+   ['Trailing four-quarter mean',analysis.versus_trailing_four_quarter_mean_usd]];
+  for(const [label,difference] of comparisons){
+   const tr=el('tr');
+   tr.append(el('th',label),el('td',difference>0?'+'+money(difference):money(difference)));
+   $('companyComparisons').append(tr);
+  }
+  $('companyAnalysisNote').textContent=analysis.status==='available'
+   ?(e.method==='expanding_ridge'?'Differences are in USD, based on the same accounting measure.':
+     'Persistence repeats the latest quarter as its forecast.')
+   :analysis.reason;
   $('companySource').replaceChildren();
   if(e.accession){
    const source=el('p',undefined,'hint');

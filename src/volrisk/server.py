@@ -43,6 +43,7 @@ class Workspace(ThreadingHTTPServer):
 
     def company_context(self,ticker,day):
         earnings=self.earnings.company(ticker,day)
+        analysis=self.earnings.company_analysis(earnings)
         risk={'status':'unavailable','date':day,'reason':'No saved volatility forecast for this ticker and date'}
         key=(ticker,day)
         if key in self.company_risk.index:
@@ -61,9 +62,10 @@ class Workspace(ThreadingHTTPServer):
                           'Sequence Ridge · matched study' if protocol=='multimodal_matched' else
                           'Sequence Ridge · preliminary study'}
                     break
-        return {'earnings':earnings,'risk':risk,'context':{'evidence':[
+        return {'earnings':earnings,'risk':risk,'financial_analysis':analysis,'context':{'evidence':[
             {'id':'E3','label':'Selected company volatility · 20 trading days, annualized','data':risk},
-            {'id':'E8','label':'Selected company next-quarter earnings','data':earnings}],
+            {'id':'E8','label':'Selected company next-quarter earnings','data':earnings},
+            {'id':'E9','label':'Earnings compared with reported quarters','data':analysis}],
             'provenance':{'context_policy':'Historical forecasts as of the selected date. No realized outcomes.',
                           'earnings':'SEC EDGAR Company Facts'}}}
 

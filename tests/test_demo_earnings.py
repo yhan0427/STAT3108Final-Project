@@ -60,6 +60,11 @@ def test_demo_archive_never_contains_future_dated_inputs():
     replay = EarningsReplay(root)
     assert len(replay.securities) == 503
     assert replay.catalogue()['reference_date_forecasts'] == 503
+    comparisons = {ticker: replay.company_analysis(replay.company(ticker, REFERENCE_DATE))
+                   for ticker in replay.securities}
+    assert len([row for row in comparisons.values() if row['status'] == 'available']) == 502
+    assert comparisons['PSKY']['status'] == 'unavailable'
+    assert comparisons['GOOG'] == comparisons['GOOGL']
     for issuer, rows in replay.forecasts.items():
         assert replay.dates[issuer] == sorted(set(replay.dates[issuer]))
         for row in rows:

@@ -86,7 +86,7 @@ The [demo earnings benchmark](results/DEMO_EARNINGS_EVALUATION_V1.json) compares
 
 The simulator is long-only and unlevered, with drifting holdings, next-close execution and self-financing transaction costs. Defaults: 10% annual risk target, 20-session rebalancing, sixty-session correlation estimates, 10 bps per dollar traded and zero cash return. The [walkthrough](docs/DEMO_WALKTHROUGH.md) explains the controls and outcome reveal.
 
-The Research Agent is optional. Configure a local OpenAI API key in its settings or set `OPENAI_API_KEY` in the server environment; `OPENAI_MODEL` overrides the default `gpt-4.1-mini`. The key is held in process memory and is not written to Git or browser storage. Numeric evidence is server-computed. Live model response quality and user efficiency have not been validated.
+The Research Agent is optional. Configure a local OpenAI API key in its settings or set `OPENAI_API_KEY` in the server environment; `OPENAI_MODEL` overrides the default `gpt-4.1-mini`. The key is held in process memory and is not written to Git or browser storage. Company questions can reference the same-scope differences against reported quarters that appear in Company Outlook. The post-merger short-period forecast omits those comparisons. Numeric evidence is server-computed. Live model response quality and user efficiency have not been validated.
 
 ## Data and reproducibility
 
