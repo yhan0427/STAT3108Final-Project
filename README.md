@@ -2,7 +2,7 @@
 
 **Research question:** Do better volatility forecasts improve portfolio risk targeting after execution delays and transaction costs, beyond simply reducing equity exposure?
 
-Han · STAT UN3108, Applied Deep Learning and AI · Research in progress.
+Han · STAT UN3108, Applied Deep Learning and AI · Final project.
 
 The project connects a public-data pipeline, chronological forecasting experiments and an equity/cash decision simulator. The current study compares sequence Ridge, LSTM and a pinned recent Transformer (Timestral 5M). Financial experiments and the fixed100-issuer annual-text data/quality/FinBERT pipeline are complete. The first matched multimodal Ridge/LSTM experiment and its registered portfolio evaluation are complete; frozen FinBERT embeddings do not establish stable incremental value in this specification.
 
@@ -16,7 +16,7 @@ The project connects a public-data pipeline, chronological forecasting experimen
 | Forecast comparison | Validation-calibrated QLIKE: LSTM 0.3533; Ridge 0.3646 after broad-grid audit (original grid: 0.3731); Timestral 0.4122 |
 | Decision evaluation | Two declared baskets; costs, hypothetical cash-yield sensitivity and validation-fixed exposure controls; 384 strategy records |
 | Financial/text extension | Structured coverage:491 firms; financial experiments81 held /80 under identity guard;100-issuer text pipeline and matched forecasting complete(19 evaluated firms);1,632 decision outcomes |
-| Final temporal holdout | Independently staged 2026 market files; the frozen snapshot check stopped before forecasting or scoring |
+| 2026 temporal evaluation | Original protocol stopped at the market snapshot gate. The separately registered supplement scored 7,144 forecast origins across 38 companies and retained 1,344 portfolio strategy records. |
 
 The mean LSTM–Ridge QLIKE difference favors LSTM, but paired 20/60-date block intervals both cross zero, including after the [stronger regularization audit](results/RIDGE_REGULARIZATION_AUDIT_V1.md). The portfolio evaluation does not establish a reliable dynamic-policy advantage over validation-fixed equity exposure. These findings do not establish equivalence, universal model superiority or alpha.
 
@@ -44,7 +44,7 @@ The [recent Transformer comparison on the same 19 companies](results/MATCHED_TIM
 
 The [prediction-only company transfer](results/MULTIMODAL_TRANSFER_20_V1.md) adds 20 selected firms, of which 19 meet the guarded history rule. It reuses every parameter, preprocessing transform, PCA and calibration factor without fitting. Together the two multimodal cohorts evaluate 38 distinct firms. Ridge's financial increment over filing age persists under this recipe; language increments remain uncertain, and forecast gains still do not establish dynamic allocation value. The transfer application retains 1,824 additional strategy outcomes. These companies and years were also inspected in earlier market/financial studies, so this is not a wholly untouched holdout.
 
-The [frozen 2026 attempt](results/TEMPORAL_2026_SNAPSHOT_STOP_V1.md) stopped at the source reconciliation check before any forecasts or scores. The [earnings extension](results/EARNINGS_VOLATILITY_PILOT_V1.md) and its [portfolio evaluation](results/EARNINGS_PORTFOLIO_PILOT_V1.md) use development data through 2025 and do not establish gains over the existing financial-volatility baseline.
+The [original 2026 attempt](results/TEMPORAL_2026_SNAPSHOT_STOP_V1.md) stopped at the source check before forecasting or scoring. The [separately registered 2026 evaluation](results/TEMPORAL_2026_SUPPLEMENTAL_V1.md) updated source tolerances based on the historical overlap and kept the models, sample and comparisons frozen. Financial values improved Ridge QLIKE relative to filing age; the corresponding LSTM interval includes zero. Portfolio results vary by basket. The [earnings extension](results/EARNINGS_VOLATILITY_PILOT_V1.md) and its [portfolio evaluation](results/EARNINGS_PORTFOLIO_PILOT_V1.md) use development data through 2025 and do not establish gains over the existing financial-volatility baseline.
 
 The [company/date weighting sensitivity](results/COMPANY_DATE_SENSITIVITY_V1.md) qualifies generalization: individual-cohort Ridge financial-minus-age intervals cross zero when company composition also varies. Pooling the 38 firms retains a small Ridge gain under this empirical sensitivity; the corresponding LSTM contrast and text increments remain uncertain. This post-result resampling does not refit models or turn a selected reference cohort into a representative company sample.
 
@@ -59,7 +59,7 @@ The current execution-aligned forecast is issued after close t, trades at close 
 - Whole-date block bootstrap retains cross-company dependence, with 20/60-session sensitivity. Intervals are conditional on the fitted procedures and observed cohort.
 - Ridge and LSTM share 60-session market inputs. Timestral uses 512 trailing-volatility observations and frozen pretrained weights; this is not an architecture-only ablation. TTM, used in an earlier experiment, is a Mixer rather than a Transformer.
 - Timestral pretraining overlap remains unresolved. Its late-2026 release prevents claiming that this model could have been traded in 2024–2025. Its results are retrospective method transfer.
-- Earlier company holdouts inspected during development are not untouched samples for subsequent design choices. **Do not download or score 2026 prices without the final frozen protocol and explicit authorization.**
+- Earlier company holdouts informed development. The scored 2026 window is now also observed and must be treated as development evidence for future model selection.
 
 ## Run the local application
 
