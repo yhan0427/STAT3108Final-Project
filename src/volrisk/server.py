@@ -203,17 +203,12 @@ class Handler(BaseHTTPRequestHandler):
         except (KeyError,ValueError): return self.send(400,{'error':'Invalid selection'})
     def do_POST(self):
         if not self.authorized(True): return self.send(403,{'error':'Workspace session, origin and access required'})
-        if self.path=='/api/configure' and self.server.access.origin:
-            return self.send(403,{'error':'Hosted model settings are managed by the server operator'})
+        if self.path=='/api/configure':
+            return self.send(403,{'error':'Model settings come from the server environment (OPENAI_API_KEY or a local .env file)'})
         try:
             size=int(self.headers.get('Content-Length','0'))
             if not 0<size<=20000: return self.send(413,{'error':'Request too large or empty'})
             body=json.loads(self.rfile.read(size))
-            if self.path=='/api/configure':
-                key=body.get('api_key','');model=body.get('model','gpt-4.1-mini')
-                if not isinstance(key,str) or len(key)>300 or not isinstance(model,str) or len(model)>80: raise ValueError('Invalid local settings')
-                self.server.api_key=key.strip();self.server.model=model.strip()
-                return self.send(200,{'configured':bool(self.server.api_key),'model':self.server.model,'verified':False})
             if self.path=='/api/portfolio/evaluate':
                 return self.send(200,self.server.evaluate_portfolio(body))
             if self.path=='/api/earnings/report/analysis':
@@ -312,12 +307,33 @@ class Handler(BaseHTTPRequestHandler):
         return self.send(200,{'configured':True,'analysis':analysis_id,'brief':brief})
 
 
+LOCAL_ENV_KEYS={'OPENAI_API_KEY','OPENAI_MODEL'}
+
+
+def load_local_env(path):
+    """Read OPENAI_API_KEY / OPENAI_MODEL from a git-ignored .env file; real environment variables win."""
+    if not path.is_file():
+        return []
+    loaded=[]
+    for line in path.read_text().splitlines():
+        name,sep,value=line.strip().partition('=')
+        name=name.removeprefix('export ').strip()
+        if not sep or name not in LOCAL_ENV_KEYS or os.environ.get(name):
+            continue
+        value=value.strip().strip('"').strip("'")
+        if value:
+            os.environ[name]=value
+            loaded.append(name)
+    return loaded
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--port',type=int,default=8766)
     p.add_argument('--bind',default='127.0.0.1')
     p.add_argument('--root',type=Path,default=Path.cwd())
     args=p.parse_args()
+    load_local_env(args.root.resolve()/'.env')
     try:
         access=WorkspaceAccess(os.environ.get('WORKSPACE_ORIGIN'),os.environ.get('WORKSPACE_PASSWORD'))
     except ValueError as error:

@@ -117,18 +117,8 @@
 <section aria-label="Research Agent" class="hidden" id="pageAgent" role="region">
   <div class="intro">
     <div><h1>Research Agent</h1><p>Ask about the selected portfolio or company and inspect the supporting evidence.</p></div>
-    <button class="subtle" id="settingsToggle" type="button" aria-expanded="false" aria-controls="settings">Connection settings</button>
   </div>
-  <section id="settings" class="glass hidden" aria-labelledby="connectionHeading">
-    <h2 id="connectionHeading">Model connection</h2>
-    <p>Questions and selected evidence are sent to OpenAI. The key is kept in server memory for this session.</p>
-    <form id="settingsForm">
-      <label>OpenAI API key<input type="password" id="apiKey" autocomplete="off" placeholder="Enter a local API key"></label>
-      <label>Model<input id="apiModel" value="gpt-4.1-mini" required></label>
-      <button type="submit">Save connection</button>
-    </form>
-    <p id="settingsStatus" class="hint" role="status"></p>
-  </section>
+  <p id="connectionNote" class="hint">Questions and the selected evidence are sent to OpenAI. The server reads the key from its environment or a local .env file; it is never entered in the page.</p>
   <div id="agentHost">
     <section class="glass assistant" id="assistantPanel" aria-label="Research conversation">
       <div class="sectionhead chatHeading"><h2>Questions</h2><small id="aiStatus" role="status">Checking connection…</small></div>
