@@ -546,6 +546,6 @@ $('countsLink').onclick=e=>{e.preventDefault();showPage('about');$('countsNote')
 // ---- Research Agent needs a model key; without one, keep its entry points out of the way.
 var aiConfigured=false,currentPage=location.hash.slice(1)||'start';
 const NO_ROUTE='Try a ticker such as AAPL, a question about your portfolio\'s risk, or paste an AI answer with numbers to check.';
-function syncAgentButton(){$('jumpAssistant').classList.toggle('hidden',!aiConfigured||!['home','earnings','check'].includes(currentPage));$('askCompany').hidden=!aiConfigured;$('askPortfolioEarnings').hidden=!aiConfigured;}
+function syncAgentButton(){$('tabAgent').hidden=!aiConfigured;$('jumpAssistant').classList.toggle('hidden',!aiConfigured||!['home','earnings','check'].includes(currentPage));$('askCompany').hidden=!aiConfigured;$('askPortfolioEarnings').hidden=!aiConfigured;}
 
 var scrollToVerdict=false;

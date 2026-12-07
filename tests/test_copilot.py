@@ -73,3 +73,19 @@ def test_provider_error_does_not_echo_secrets(evidence):
     with pytest.raises(RuntimeError,match='rejected this API key') as error:
         explain('Explain',evidence.context('static_matched','2024-01-02','LSTM_market','AAPL'),'secret-placeholder',transport=lambda *a,**k:response({},401))
     assert 'secret-placeholder' not in str(error.value)
+
+def test_filing_names_and_evidence_ids_are_not_numeric_claims(evidence):
+    brief=copy.deepcopy(BRIEF)
+    brief['findings'][0]['text']='The latest 10-K, summarized in E4, supports this; S&P 500 peers differ.'
+    result=explain('Explain',evidence.context('static_matched','2024-01-02','LSTM_market','AAPL'),'test-placeholder',transport=lambda *a,**k:response(brief))
+    assert result['brief']==brief
+
+def test_numeric_prose_gets_one_rewrite_request(evidence):
+    bad=copy.deepcopy(BRIEF);bad['summary']='Volatility will rise 99%.'
+    calls=[]
+    def transport(url,**kwargs):
+        calls.append(json.loads(kwargs['json']['input']))
+        return response(bad if len(calls)==1 else BRIEF)
+    result=explain('Explain',evidence.context('static_matched','2024-01-02','LSTM_market','AAPL'),'test-placeholder',transport=transport)
+    assert result['brief']==BRIEF and len(calls)==2
+    assert 'previous_answer_problem' not in calls[0] and 'previous_answer_problem' in calls[1]
