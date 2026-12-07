@@ -421,10 +421,10 @@ function renderResearchOverview(r){
  sourceIssuer=r.issuer;sourceMap=r.sources||{};
  const filings=new Set(Object.values(sourceMap).flat().map(f=>f.accession).filter(Boolean));
  $('reportVerified').textContent=filings.size?`✓ Traced to ${filings.size} SEC filing${filings.size>1?'s':''}`:'';
- $('reportVerdict').replaceChildren(...r.verdict.map(v=>{const row=el('div',undefined,'specRow tone-'+String(v.tag).toLowerCase().replace(/\s+/g,'-'));row.append(el('span',v.area,'specArea'),el('span',v.tag,'specTag'),el('p',v.sentence,'specLine'));if((sourceMap[v.area]||[]).length){const b=el('button','Source ›','specSource');b.type='button';b.dataset.source=v.area;b.setAttribute('aria-label',v.area+': show the source');row.append(b);}else row.append(el('span','No filed figure','specSource none'));return row;}));
+ $('reportVerdict').replaceChildren(...r.verdict.map(v=>{const row=el('div',undefined,'specRow tone-'+String(v.tag).toLowerCase().replace(/\s+/g,'-'));const line=el('p',v.sentence,'specLine');const cite=sourceCaption(v.area);if(cite)line.append(el('small',cite,'specCite'));row.append(el('span',v.area,'specArea'),el('span',v.tag,'specTag'),line);if((sourceMap[v.area]||[]).length){const b=el('button','Source ›','specSource');b.type='button';b.dataset.source=v.area;b.setAttribute('aria-label',v.area+': show the source');row.append(b);}else row.append(el('span','No filed figure','specSource none'));return row;}));
  const val=r.valuation, ret=r.one_year_return;
  const tiles=[['Last close',val?'$'+val.price.toFixed(2):'—',val?val.price_date:'No recent price'],['Market value',val?money(val.market_cap):'—',val?'Shares: '+val.shares_basis:''],['P/E',val&&val.pe?val.pe.toFixed(1)+'x':'—','Price ÷ last year earnings'],['P/S',val&&val.ps?val.ps.toFixed(1)+'x':'—','Price ÷ last year sales'],['1-year return',ret==null?'—':(ret>0?'+':'')+(ret*100).toFixed(1)+'%','Including dividends'],['Beta (1 year)',r.beta==null?'—':r.beta.toFixed(2),r.beta==null?'Not enough price history':`Moves about ${r.beta.toFixed(1)}x the average stock`]];
- $('reportKeyData').replaceChildren(...tiles.map(([label,value,note])=>{const has=(sourceMap[label]||[]).length;const d=el(has?'button':'div',undefined,has?'keyTile sourced':'keyTile');if(has){d.type='button';d.dataset.source=label;}d.append(el('small',label),el('strong',value),el('span',note,'hint'));return d;}));
+ $('reportKeyData').replaceChildren(...tiles.map(([label,value,note])=>{const has=(sourceMap[label]||[]).length;const d=el(has?'button':'div',undefined,has?'keyTile sourced':'keyTile');if(has){d.type='button';d.dataset.source=label;}d.append(el('small',label),el('strong',value),el('span',note,'hint'));const cite=has&&sourceCaption(label);if(cite)d.append(el('span',cite,'tileCite'));return d;}));
  const k=r.risk;
  if(k){
   $('reportRiskLine').textContent=`Future scenario, from ${k.source} of ${pct(k.annual)} a year. On $${k.stake.toLocaleString()} invested, a typical month moves about ±$${Math.round(k.typical_usd).toLocaleString()}. A bad-month scenario under the model's assumptions loses about $${Math.round(k.bad_month_usd).toLocaleString()} (5% level, normal approximation; not a loss limit).`;
@@ -479,6 +479,15 @@ function sourceValue(f){
  if(f.unit==='price')return '$'+Number(f.value).toFixed(2);
  if(f.unit==='shares')return (f.value/1e9).toFixed(2)+'bn shares';
  return String(f.value);
+}
+// Short provenance shown beside a figure, so the source is visible without opening the popover.
+function sourceCaption(key){
+ const facts=sourceMap[key]||[];if(!facts.length)return '';
+ const parts=[],forms=facts.filter(f=>f.accession&&f.form);
+ for(const form of new Set(forms.map(f=>f.form))){const latest=forms.filter(f=>f.form===form).map(f=>f.filed).filter(Boolean).sort().at(-1);parts.push(form+(latest?' filed '+latest:''));}
+ if(facts.some(f=>f.accession&&!f.form))parts.push('share count from filing cover');
+ if(facts.some(f=>!f.accession))parts.push(parts.length?'daily prices':'daily closing prices');
+ return 'Source: '+parts.join(' · ');
 }
 function openSource(key,anchor){
  const facts=sourceMap[key]||[];if(!facts.length)return;

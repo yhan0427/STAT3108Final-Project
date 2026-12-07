@@ -555,3 +555,6 @@ mark.anno.wrong { background: #c98b7a26; border-bottom-color: #c98b7a; }
 .specRow.tone-watch .specTag, .specRow.tone-elevated .specTag { border-color: transparent; background: #d9b37a29; }
 .verdictHeroTop .eyebrow, .annoDoc .eyebrow { color: var(--champagne); }
 
+/* Inline provenance beside each sourced figure */
+.specCite { display: block; margin-top: 4px; font-size: 12px; color: var(--quiet); letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.tileCite { display: block; margin-top: 6px; font-size: 11px; color: var(--champagne, var(--quiet)); opacity: .85; }
