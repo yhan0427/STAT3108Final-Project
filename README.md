@@ -6,6 +6,8 @@ Han Yang · STAT UN3108, Applied Deep Learning and AI · Final project.
 
 **Try it:** a [static demo](https://yhan0427.github.io/STAT3108Final-Project/) runs in the browser with no install. It holds ten companies (AAPL, NVDA, MSFT, AMZN, GOOGL, META, JPM, TSLA, WMT, HD) as of 2025-11-28, the default ten-stock portfolio and two sample AI answers, all computed by the full app. The Research Agent and other dates or tickers need the local app below.
 
+**Report and slides:** the [two-page report](report/portfolio_risk_lab_report.pdf) ([Word source](report/portfolio_risk_lab_report.docx)) and the [final presentation slides](presentation/portfolio_risk_lab_presentation.pptx), with speaker notes and the demo recording.
+
 The project connects a public-data pipeline, chronological forecasting experiments and an equity/cash decision simulator. The current study compares sequence Ridge, LSTM and a pinned recent Transformer (Timestral 5M). Financial experiments and the fixed 100-issuer annual-text data/quality/FinBERT pipeline are complete. The first matched multimodal Ridge/LSTM experiment and its registered portfolio evaluation are complete; frozen FinBERT embeddings do not establish stable incremental value in this specification.
 
 ## Current evidence
