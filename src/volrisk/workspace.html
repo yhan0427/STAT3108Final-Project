@@ -108,7 +108,7 @@
    <p id="reportNotes" class="hint"></p></section>
   <section><h3>Quarterly readout</h3><p id="reportQuarterNote"></p><p id="reportPriorNote"></p><div id="reportQuarterChart"></div></section>
   <section><h3>Annual financials</h3><p class="hint">Originally filed fiscal years available by the selected date. Figures in USD. Select a value to open its filing.</p><div id="reportAnnualIndicators" class="reportIndicators"></div><div id="reportAnnualChart"></div><div id="reportAnnualTable" class="scroll"></div><ul id="reportAnnualTrends"></ul></section>
-  <section id="reportAgentCommentary" class="hidden" aria-labelledby="reportAgentTitle"><h3 id="reportAgentTitle">Research Agent interpretation</h3><p id="reportAgentStatus" class="hint" role="status"></p><div id="reportAgentBody"></div></section>
+  <section id="reportAgentCommentary" class="hidden" aria-labelledby="reportAgentTitle"><h3 id="reportAgentTitle">Analysis</h3><p id="reportAgentStatus" class="hint" role="status"></p><div id="reportAgentBody"></div></section>
   <section><h3>What to verify next</h3><p>Review the source filing for one-time items, segment changes, and reporting scope. This report uses historical financial statements and archived model estimates. Market consensus and operational causes require separate evidence.</p></section>
 </article>
 <div id="sourcePop" class="sourcePop hidden" role="dialog" aria-modal="false" aria-labelledby="sourcePopTitle"><div class="sectionhead"><strong id="sourcePopTitle"></strong><button type="button" id="sourcePopClose" class="subtle" aria-label="Close source details">✕</button></div><ul id="sourcePopList"></ul><p class="hint" id="sourcePopNote"></p></div>
@@ -128,10 +128,13 @@
         <div class="sectionhead"><small id="chatStatus" role="status"></small><button id="send">Send question</button></div>
       </form>
       <div class="suggestions" aria-label="Suggested questions">
-        <button data-question="What does the earnings outlook imply alongside the volatility forecast? Explain what the evidence supports.">Interpret earnings and risk</button>
-        <button data-scope="company" data-question="How does the earnings estimate compare with the latest quarter and the trailing average? Explain the accounting scope.">Compare reported quarters</button>
-        <button data-scope="portfolio" data-question="How do the historical-risk and forecast-risk allocation rules differ for this portfolio?">Compare allocation rules</button>
-        <button data-scope="portfolio" data-question="Which holdings contribute most to estimated risk, and why?">Explain risk concentration</button>
+        <button data-scope="company" data-question="Give me a full research review of this company: how the business has grown and how profitable it is, how it compares with its sector peers and on valuation, how risky the stock is, and what the next-quarter earnings outlook says.">Full research review</button>
+        <button data-scope="company" data-question="Is the volatility forecast higher or lower than the stock's recent swings and the market, and does the earnings outlook point the same way or the other way?">Do risk and earnings agree?</button>
+        <button data-scope="company" data-question="How does this company compare with similar-size companies in its sector on growth, margins, risk and valuation, and where does it stand out?">Compare with sector peers</button>
+        <button data-scope="company" data-question="Before I trust this outlook, what should I verify in the company's 10-K and 10-Q filings, and why?">What should I verify?</button>
+        <button data-scope="portfolio" data-question="Does the forecast rule really lower this portfolio's risk, or does it mostly just hold less stock than a fixed stock share would? Compare the forecast, historical and fixed rules.">Forecast rule or just less stock?</button>
+        <button data-scope="portfolio" data-question="Which one or two holdings drive most of this portfolio's risk, how concentrated is it by sector, and what would change if they were trimmed?">Where does the risk come from?</button>
+        <button data-scope="portfolio" data-question="Give me a full research review of this portfolio: its risk, how each allocation rule would size it, the cost and cash tradeoff, and the earnings outlook of the holdings.">Full portfolio review</button>
       </div>
       <div aria-live="polite" id="messages"></div>
     </section>

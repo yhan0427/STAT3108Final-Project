@@ -231,6 +231,12 @@ tr > :first-child { text-align: left; }
 .message.user { color: #dbd8f1; }
 .message h3 { margin: 12px 0 6px; }
 .cite { display: inline-block; font: 12px ui-monospace, monospace; color: #d4dbfc; }
+.message h4 { margin: 14px 0 4px; font-size: 15px; color: var(--champagne); }
+.agentChart { margin: 14px 0 6px; padding: 12px 14px 10px; border: 1px solid var(--line); border-radius: 12px; background: #ffffff0a; white-space: normal; }
+.agentChart .chartTitle { margin: 0 0 8px; font-weight: 600; color: var(--ink); }
+.agentChart svg { display: block; width: 100%; max-width: 640px; height: auto; }
+.agentChart .chartText { font: 12px system-ui, sans-serif; fill: var(--muted); }
+.agentChart .chartValue { font: 600 12px system-ui, sans-serif; fill: var(--ink); }
 details > summary { cursor: pointer; font-weight: 550; }
 #evidence details, .researchDetail { border-top: 1px solid var(--line); padding: 11px 0 6px; }
 #evidence details { font-size: 13px; }

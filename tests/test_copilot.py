@@ -89,3 +89,72 @@ def test_numeric_prose_gets_one_rewrite_request(evidence):
     result=explain('Explain',evidence.context('static_matched','2024-01-02','LSTM_market','AAPL'),'test-placeholder',transport=transport)
     assert result['brief']==BRIEF and len(calls)==2
     assert 'previous_answer_problem' not in calls[0] and 'previous_answer_problem' in calls[1]
+
+def test_numeric_finding_heading_gets_a_rewrite_request(evidence):
+    bad=copy.deepcopy(BRIEF);bad['findings'][0]['heading']='Risk up 40%'
+    good=copy.deepcopy(BRIEF);good['findings'][0]['heading']='Where the risk comes from'
+    calls=[]
+    def transport(url,**kwargs):
+        calls.append(kwargs['json'])
+        return response(bad if len(calls)==1 else good)
+    result=explain('Explain',evidence.context('static_matched','2024-01-02','LSTM_market','AAPL'),'test-placeholder',transport=transport)
+    assert result['brief']==good and len(calls)==2
+    assert 'heading' in calls[0]['text']['format']['schema']['properties']['findings']['items']['required']
+
+def test_charts_come_from_evidence_and_unknown_ids_are_dropped(evidence):
+    from volrisk.agent_charts import chart_catalog
+    context=evidence.context('static_matched','2024-01-02','LSTM_market','AAPL')
+    catalog=chart_catalog(context['evidence'])
+    assert catalog and all(c['id']==f'C{i}' for i,c in enumerate(catalog,1))
+    watch={w['ticker']:w for w in next(e for e in context['evidence'] if e['id']=='E2')['data']}
+    first=catalog[0]
+    for label,value in zip(first['labels'],first['series'][0]['values']):
+        assert value==round(watch[label]['forecast_volatility_pct'],2)
+    brief=copy.deepcopy(BRIEF);brief['charts']=['C9','C1','C1','X']
+    calls=[]
+    def transport(url,**kwargs):
+        calls.append(kwargs['json']);return response(brief)
+    result=explain('Explain',context,'test-placeholder',transport=transport)
+    assert [c['id'] for c in result['charts']]==['C1']
+    sent=json.loads(calls[0]['input'])['available_charts']
+    assert [c['id'] for c in sent]==[c['id'] for c in catalog] and 'series' not in sent[0]
+
+def test_company_charts_copy_annual_and_peer_values():
+    from volrisk.agent_charts import chart_catalog
+    evidence=[{'id':'E10','label':'Annual','data':{'periods':[
+                  {'fiscal_year':2023,'metrics':{'revenue':{'value':100e9},'operating_income':{'value':20e9}}},
+                  {'fiscal_year':2024,'metrics':{'revenue':{'value':120e9},'operating_income':{'value':30e9}}}]}},
+              {'id':'E13','label':'Peers','data':{'median':{'growth':.05,'margin':.1,'vol':.3,'pe':20},'table':[
+                  {'ticker':'AAA','self':True,'growth':.2,'margin':.25,'vol':.28,'pe':30},
+                  {'ticker':'BBB','self':False,'growth':.1,'margin':None,'vol':.3,'pe':15}]}}]
+    by_title={c['title']:c for c in chart_catalog(evidence)}
+    revenue=by_title['Revenue and operating income by fiscal year']
+    assert revenue['labels']==['FY2023','FY2024'] and revenue['series'][0]['values']==[100.0,120.0]
+    assert by_title['Operating margin by fiscal year']['series'][0]['values']==[20.0,25.0]
+    assert by_title['AAA vs sector median']['series'][1]['values']==[5.0,10.0,30.0]
+    assert 'Similar-size sector peers: growth and margin' not in by_title  # one usable peer row is not a comparison
+
+
+def test_fiscal_years_and_quarters_are_not_numeric_prose():
+    from volrisk.copilot import has_numeric_prose
+    brief=copy.deepcopy(BRIEF);brief['findings'][0]['text']='Revenue rose from FY2022 to FY2024 and dipped in Q3.'
+    assert not has_numeric_prose(brief)
+    brief['findings'][0]['text']='Margin reached 42 percent.'
+    assert has_numeric_prose(brief)
+
+
+def test_chart_ids_and_horizon_term_are_not_numeric_prose():
+    from volrisk.copilot import has_numeric_prose
+    brief=copy.deepcopy(BRIEF);brief['findings'][0]['text']='See chart C1 and E2 for the 20-day risk view.'
+    assert not has_numeric_prose(brief)
+    brief['findings'][0]['text']='Risk is 18 percent.'
+    assert has_numeric_prose(brief)
+
+def test_quantities_spelled_out_count_as_numeric_prose():
+    from volrisk.copilot import has_numeric_prose
+    brief=copy.deepcopy(BRIEF)
+    for text in ['It holds about eighty-eight percent in stocks.','Net income was two billion dollars.']:
+        brief['findings'][0]['text']=text
+        assert has_numeric_prose(brief)
+    brief['findings'][0]['text']='The twenty-trading-day forecast is higher than one recent measure.'
+    assert not has_numeric_prose(brief)

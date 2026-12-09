@@ -2,6 +2,7 @@
 import argparse
 import base64
 import json
+import math
 import os
 import secrets
 import threading
@@ -129,6 +130,42 @@ class Workspace(ThreadingHTTPServer):
             'provenance':{'context_policy':'Historical forecasts as of the selected date. No realized outcomes.',
                           'earnings':'SEC EDGAR Company Facts'}}}
 
+    def full_company_context(self,ticker,day):
+        """Company context with everything the research report uses, as evidence cards E10 to E13."""
+        payload=self.company_context(ticker,day)
+        earnings=payload['earnings']
+        if not earnings.get('issuer_id'):
+            return payload,[]
+        annual=annual_as_of(self.annual_financials.get(earnings['issuer_id'],[]),earnings['date'])
+        report=report_evidence(self.earnings,payload,annual)
+        research,_=self.research(payload,annual)
+        risk=research.get('risk') or {}
+        cards=[{'id':'E10','label':'Annual financials and year-over-year changes',
+                'data':{'periods':report['annual'],'changes':report['annual_trends'],'indicators':report['annual_indicators']}},
+               {'id':'E11','label':'Quarter history and archived forecast versus reported',
+                'data':{'quarters':report['quarters'],'prior':report['prior']}},
+               {'id':'E12','label':'Rule-based business verdict, valuation and market risk',
+                'data':{'headline':research.get('headline'),'verdict':research.get('verdict'),
+                        'fundamentals':research.get('numbers'),'valuation':research.get('valuation'),
+                        'beta_one_year':research.get('beta'),'one_year_return':research.get('one_year_return'),
+                        'price_risk':{k:risk.get(k) for k in ('label','monthly','percentile','market_median','universe','trailing','annual','source')},
+                        'rules':'Growth Strong at or above eight percent, Steady at or above zero; operating margin Strong at or above twenty percent, Steady at or above five; operating cash per sales Strong at or above fifteen percent, Steady at or above five. Price risk compares recent volatility with the S&P 500 roster.'}},
+               {'id':'E13','label':'Sector peer comparison (same GICS sector, similar size)',
+                'data':research.get('peers')}]
+        cards=[c for c in cards if c['data']]
+        payload['context']['evidence'].extend(_finite(cards))
+        return payload,annual
+
+def _finite(value):
+    """Replace NaN and infinity with None so evidence stays valid JSON."""
+    if isinstance(value,float):
+        return value if math.isfinite(value) else None
+    if isinstance(value,dict):
+        return {k:_finite(v) for k,v in value.items()}
+    if isinstance(value,(list,tuple)):
+        return [_finite(v) for v in value]
+    return value
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass  # Never log questions, headers or credentials.
@@ -190,7 +227,7 @@ class Handler(BaseHTTPRequestHandler):
                                 saved=self.server.report_briefs.get(ids[0])
                             if not saved or saved[:2] != (earnings['ticker'],earnings['date']):
                                 return self.send(409,{'error':'Regenerate the analysis before exporting this report.'})
-                            brief=saved[2]
+                            brief={**saved[2],'charts':saved[3]}
                         return self.send_company_report(payload,annual,brief)
                     evidence=report_evidence(self.server.earnings,payload,annual)
                     evidence['research']=self.server.research(payload,annual)[0]
@@ -223,7 +260,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.path=='/api/portfolio/chat':
                 context=self.server.evaluate_portfolio(body)['context']
             elif self.path=='/api/earnings/chat':
-                context=self.server.company_context(body['ticker'],body['date'])['context']
+                context=self.server.full_company_context(body['ticker'],body['date'])[0]['context']
             else:
                 context=self.server.evidence.context(body['protocol'],body['date'],body['model'],body['ticker'],body.get('reveal',False))
             if self.path=='/api/evidence': return self.send(200,context)
@@ -269,42 +306,28 @@ class Handler(BaseHTTPRequestHandler):
 
     def analyze_company_report(self,body):
         ticker,day=body['ticker'],body['date']
-        payload=self.server.company_context(ticker,day)
-        earnings=payload['earnings']
-        if not earnings.get('issuer_id'):
-            return self.send(404,{'error':earnings['reason']})
+        payload,_=self.server.full_company_context(ticker,day)
+        if not payload['earnings'].get('issuer_id'):
+            return self.send(404,{'error':payload['earnings']['reason']})
         if not self.server.busy.acquire(blocking=False):
             return self.send(429,{'error':'A model request is already running'})
         try:
-            annual=annual_as_of(self.server.annual_financials.get(earnings['issuer_id'],[]),day)
-            report=report_evidence(self.server.earnings,payload,annual)
-            context=payload['context']
-            context['evidence'].append({'id':'E10','label':'Annual financials and year-over-year changes',
-                                        'data':{'periods':report['annual'],'changes':report['annual_trends'],
-                                                'indicators':report['annual_indicators']}})
-            context['evidence'].append({'id':'E11','label':'Quarter history and archived forecast versus reported',
-                                        'data':{'quarters':report['quarters'],'prior':report['prior']}})
-            model=self.server.model
-            brief=explain('In English, draft a concise financial research review. Synthesize the annual revenue, '
-                          'profit and operating cash flow where comparable, and connect them to the separate '
-                          'recent-quarter and forecast evidence. Identify diverging trends, data gaps, and specific '
-                          'filing items to verify. Use at most two short sentences in the summary and one short '
-                          'sentence per other item. Do not infer operating causes from the numbers alone.',
-                          context,self.server.api_key,model)['brief']
+            result=explain(REPORT_QUESTION,payload['context'],self.server.api_key,self.server.model)
         finally:
             self.server.busy.release()
-        lengths=((brief['summary'],240), *
-                 ((item['text'],160) for item in brief['findings']), *
-                 ((item,140) for item in brief['next_steps']+brief['limitations']))
-        if (len(brief['findings'])>4 or len(brief['next_steps'])>4 or len(brief['limitations'])>3 or
-                any(len(text)>maximum for text,maximum in lengths)):
-            return self.send(422,{'error':'The model commentary exceeded the report length. Try generating again.'})
+        brief,charts=result['brief'],result['charts']
         analysis_id=secrets.token_urlsafe(18)
         with self.server.report_lock:
-            self.server.report_briefs[analysis_id]=(ticker,day,brief)
+            self.server.report_briefs[analysis_id]=(ticker,day,brief,charts)
             while len(self.server.report_briefs)>64:
                 self.server.report_briefs.popitem(last=False)
-        return self.send(200,{'configured':True,'analysis':analysis_id,'brief':brief})
+        return self.send(200,{'configured':True,'analysis':analysis_id,'brief':brief,'charts':charts})
+
+
+REPORT_QUESTION=('Write a full research review of this company as of the selected date. Cover the business on the reported '
+                 'annual and quarterly numbers, how it compares with sector peers and on valuation, its price risk and the '
+                 'volatility forecast, and the next-quarter earnings outlook. Connect these threads, point out where they '
+                 'agree or diverge, name data gaps, and list the filing items an investor should verify.')
 
 
 LOCAL_ENV_KEYS={'OPENAI_API_KEY','OPENAI_MODEL'}

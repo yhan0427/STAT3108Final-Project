@@ -166,19 +166,24 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
     if research and annual:
         from .research import cash_chart, fundamentals_chart
         trend_images = [image for image in (fundamentals_chart(annual), cash_chart(annual)) if image]
-    pages = 2 + bool(annual) + bool(brief) + lead + bool(trend_images)
+    pages = 2 + bool(annual) + lead + bool(trend_images)
 
     def text(x, y, value, size=10, color=ink, bold=False):
         pdf.setFont('Helvetica-Bold' if bold else 'Helvetica', size)
         pdf.setFillColor(color)
         pdf.drawString(x, y, str(value))
 
-    def paragraph(x, top, value, size=10, color=slate, width=524):
-        style = ParagraphStyle('brief', fontName='Helvetica', fontSize=size, leading=size * 1.36, textColor=color)
+    def paragraph(x, top, value, size=10, color=slate, width=524, bold=False):
+        style = ParagraphStyle('brief', fontName='Helvetica-Bold' if bold else 'Helvetica', fontSize=size,
+                               leading=size * 1.36, textColor=color)
         block = Paragraph(escape(str(value)), style)
         _, height = block.wrap(width, 720)
         block.drawOn(pdf, x, top - height)
         return top - height
+
+    def measure(value, size=10, width=524, bold=False):
+        style = ParagraphStyle('m', fontName='Helvetica-Bold' if bold else 'Helvetica', fontSize=size, leading=size * 1.36)
+        return Paragraph(escape(str(value)), style).wrap(width, 720)[1]
 
     def frame(page, section, heading):
         pdf.setFillColor(ink)
@@ -215,6 +220,92 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
             pdf.rect(min(zero, end), y - 2, max(0.8, abs(end - zero)), 9, fill=1, stroke=0)
             text(471, y, usd(value, True), 9, ink, True)
         return top - 24 * len(rows)
+
+    gold = HexColor('#b08a4a')
+
+    def chart_height(spec):
+        series = len(spec['series'])
+        return 22 + (14 if series > 1 else 0) + len(spec['labels']) * (series * 10 + 8) + 16
+
+    def agent_chart(spec, top):
+        """Same chart as the web page; every value comes from the cited evidence card."""
+        unit = spec['unit']
+        fmt = (lambda v: f'{v:.1f}%') if unit == '%' else (lambda v: f"{'-' if v < 0 else ''}${abs(v):.1f}B") if unit == '$B' \
+            else (lambda v: f'{v:.1f} pp') if unit == 'pp' else (lambda v: f'{v:.1f}x') if unit == 'x' else str
+        colors = [blue, gold]
+        text(44, top - 10, f"Chart {spec['id']}: {spec['title']}", 10, ink, True)
+        y = top - 24
+        if len(spec['series']) > 1:
+            for i, s in enumerate(spec['series']):
+                pdf.setFillColor(colors[i % 2])
+                pdf.rect(190 + i * 120, y - 1, 8, 8, fill=1, stroke=0)
+                text(202 + i * 120, y, s['name'], 8, slate)
+            y -= 14
+        values = [v for s in spec['series'] for v in s['values']]
+        low, high = min(0, *values), max(0, *values)
+        span = (high - low) or 1
+        start, width = 190, 300
+        x = lambda v: start + width * (v - low) / span
+        first = y + 8
+        for r, label in enumerate(spec['labels']):
+            text(44, y - 2 - (len(spec['series']) - 1) * 5, str(label), 8, slate)
+            for i, s in enumerate(spec['series']):
+                v = s['values'][r]
+                pdf.setFillColor(colors[i % 2])
+                pdf.rect(min(x(0), x(v)), y - 2, max(0.8, abs(x(v) - x(0))), 8, fill=1, stroke=0)
+                text(x(max(0, v)) + 4, y - 1, fmt(v), 7.5, ink, True)
+                y -= 10
+            y -= 8
+        pdf.setStrokeColor(line)
+        pdf.line(x(0), y + 6, x(0), first)
+        text(44, y - 2, (spec.get('note', '') + ' ' if spec.get('note') else '') + f"Source: {spec['evidence_id']}.", 7.5, slate)
+
+    analysis_pages = []
+    if brief:
+        blocks = []   # (height, draw(top), keep_with_next)
+        def block_text(value, size=9.5, color=slate, bold=False, gap=4, keep=False):
+            h = measure(value, size, 524, bold)
+            blocks.append((h + gap, lambda top, v=value: paragraph(44, top, v, size, color, 524, bold), keep))
+        def block_title(value):
+            blocks.append((24, lambda top, v=value: text(44, top - 13, v, 13, blue, True), True))
+        charts = list(brief.get('charts') or [])
+        block_text('Each finding lists the evidence cards it rests on: E3 volatility, E8 and E9 earnings, E10 annual '
+                   'financials, E11 quarterly history, E12 business verdict and valuation, E13 sector peers.', 8.5, slate, gap=10)
+        block_title('Summary')
+        block_text(brief['summary'], 10, ink, gap=12)
+        block_title('Findings')
+        for item in brief['findings']:
+            # One finding is one block, so its heading, text and evidence line never split across pages.
+            parts = ([(item['heading'], 10.5, ink, True, 2)] if item.get('heading') else []) + [
+                (item['text'], 9.5, slate, False, 1), ('Evidence: ' + ', '.join(item['evidence_ids']), 8, teal, False, 10)]
+            def draw_finding(top, parts=parts):
+                for value, size, color, bold, gap in parts:
+                    top = paragraph(44, top, value, size, color, 524, bold) - gap
+            blocks.append((sum(measure(v, z, 524, b) + g for v, z, _, b, g in parts), draw_finding, False))
+            for spec in [c for c in charts if c['evidence_id'] in item['evidence_ids']]:
+                charts.remove(spec)
+                blocks.append((chart_height(spec), lambda top, sp=spec: agent_chart(sp, top), False))
+        for spec in charts:
+            blocks.append((chart_height(spec), lambda top, sp=spec: agent_chart(sp, top), False))
+        for title, items in (('Next steps', brief['next_steps']), ('Limits', brief['limitations'])):
+            if items:
+                block_title(title)
+                for entry in items:
+                    block_text('\u2022  ' + entry, 9.5, slate, gap=4)
+        page, room = [], 0
+        top_y, bottom_y = 625, 66
+        for index, (height, draw, keep) in enumerate(blocks):
+            need = height + (blocks[index + 1][0] if keep and index + 1 < len(blocks) else 0)
+            if page and room - need < bottom_y:
+                analysis_pages.append(page)
+                page = []
+            if not page:
+                room = top_y
+            page.append((height, draw))
+            room -= height
+        if page:
+            analysis_pages.append(page)
+    pages += len(analysis_pages)
 
     def overview_page():
         tones = {'Strong': ('#e3f4ee', '#0b6b50'), 'Steady': ('#e8eef7', '#254a78'),
@@ -488,23 +579,12 @@ def build_company_report(replay, payload, annual=(), brief=None, research=None, 
               'vary across issuers and dates. Historical and predicted measures are displayed separately. '
               'Source: SEC EDGAR Company Facts and Portfolio Risk Lab historical replay.')
     pdf.showPage()
-    if brief:
-        frame(pages, 'AI ANALYST COMMENTARY', 'Research interpretation')
-        paragraph(44, 620, 'Model-generated interpretation. Verify against the figures and SEC filings in this report. '
-                  'E3: volatility. E8/E9: earnings and comparisons. E10: fiscal year review. E11: quarterly history.', 9)
-        y = 579
-        sections = [
-            ('Executive interpretation', [brief['summary']]),
-            ('Findings', [f"{item['text']}  [{', '.join(item['evidence_ids'])}]" for item in brief['findings']]),
-            ('Follow-up questions', brief['next_steps']),
-            ('Evidence limits', brief['limitations']),
-        ]
-        for title, items in sections:
-            text(44, y, title, 12, ink, True)
-            y -= 15
-            for item in items:
-                y = paragraph(44, y, item, 9) - 5
-            y -= 13
+    for number, page in enumerate(analysis_pages):
+        frame(pages - len(analysis_pages) + number + 1, 'RESEARCH ANALYSIS', 'Analysis')
+        top = 625
+        for height, draw in page:
+            draw(top)
+            top -= height
         pdf.showPage()
     pdf.save()
     return output.getvalue()
