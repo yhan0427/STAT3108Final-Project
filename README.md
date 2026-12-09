@@ -119,3 +119,14 @@ output/pdf/      Current research poster and retained historical drafts
 ```
 
 Local ignored artifacts live under `data/raw/`, `data/processed/`, `data/models/` and the run-specific result directories. Only load trusted local pickle/joblib files. The demo is a historical research tool; no live feed, trading reliability or investment-performance benefit has been established.
+
+## References
+
+- Araci, D. (2019). FinBERT: Financial sentiment analysis with pre-trained language models. [arXiv:1908.10063](https://arxiv.org/abs/1908.10063). Frozen text encoder for annual-report language.
+- Corsi, F. (2009). A simple approximate long-memory model of realized volatility. *Journal of Financial Econometrics*, 7(2), 174–196. [doi:10.1093/jjfinec/nbp001](https://doi.org/10.1093/jjfinec/nbp001). Motivates the multi-horizon volatility features.
+- Gu, S., Kelly, B., & Xiu, D. (2020). Empirical asset pricing via machine learning. *Review of Financial Studies*, 33(5), 2223–2273. [doi:10.1093/rfs/hhaa009](https://doi.org/10.1093/rfs/hhaa009). Motivates strong linear baselines alongside neural models.
+- Hochreiter, S., & Schmidhuber, J. (1997). Long short-term memory. *Neural Computation*, 9(8), 1735–1780. [doi:10.1162/neco.1997.9.8.1735](https://doi.org/10.1162/neco.1997.9.8.1735). The LSTM architecture.
+- Ledoit, O., & Wolf, M. (2004). A well-conditioned estimator for large-dimensional covariance matrices. *Journal of Multivariate Analysis*, 88(2), 365–411. [doi:10.1016/S0047-259X(03)00096-4](https://doi.org/10.1016/S0047-259X(03)00096-4). Shrinkage correlation in the decision simulator.
+- Moreira, A., & Muir, T. (2017). Volatility-managed portfolios. *Journal of Finance*, 72(4), 1611–1644. [doi:10.1111/jofi.12513](https://doi.org/10.1111/jofi.12513). Volatility-targeting decision rule.
+- Patton, A. J. (2011). Volatility forecast comparison using imperfect volatility proxies. *Journal of Econometrics*, 160(1), 246–256. [doi:10.1016/j.jeconom.2010.03.034](https://doi.org/10.1016/j.jeconom.2010.03.034). QLIKE loss for comparing volatility forecasts.
+- Mistral AI. Timestral 5M, pinned model card. Frozen pretrained Transformer comparator.
