@@ -54,7 +54,7 @@
 <section id="historyView" class="glass hidden"><div class="sectionhead"><h2>Historical strategy comparison</h2><span class="chip">Exploratory, hindsight</span></div><p id="historyScope" class="hint"></p><div class="chartLegend" id="chartLegend"></div><div id="wealthChart" class="wealthChart" role="img" aria-label="Net portfolio wealth paths starting from one unit of capital"></div><div class="scroll"><table><thead><tr><th>Strategy</th><th>Net return</th><th>Volatility</th><th>Max drawdown</th><th>Risk-target error</th><th>Avg equity</th><th>Turnover*</th><th>Costs*</th></tr></thead><tbody id="strategyScores"></tbody></table></div><p class="hint">*Turnover is cumulative traded value divided by execution-day NAV; costs are a percentage of initial capital. Risk-target error is the average absolute gap between rolling 20-session volatility and the chosen target. Lower exposure alone can reduce drawdowns; these results do not establish predictive skill or alpha.</p><details><summary>Simulation assumptions and complete metrics</summary><pre id="simulationDetails"></pre></details></section>
 <button id="export" class="subtle" type="button">Export experiment brief</button></div></section>
 <section id="pageCheck" role="tabpanel" aria-labelledby="tabCheck" class="hidden">
-<div class="intro"><div><h1>Can you trust AI's numbers?</h1><p>Ask a chatbot about a company, or paste what it told you. Every annual figure is checked against the company's own SEC 10-K.</p></div></div>
+<div class="intro"><div><h1>Can you trust AI<span class="serif-quote">’</span>s numbers?</h1><p>Ask a chatbot about a company, or paste what it told you. Every annual figure is checked against the company's own SEC 10-K.</p></div></div>
 <section class="glass earningsPanel" aria-labelledby="checkFormTitle">
 <h2 class="sr-only" id="checkFormTitle">Check an AI answer</h2>
 <form id="checkForm" class="checkForm">
@@ -108,7 +108,7 @@
    <p id="reportNotes" class="hint"></p></section>
   <section><h3>Quarterly readout</h3><p id="reportQuarterNote"></p><p id="reportPriorNote"></p><div id="reportQuarterChart"></div></section>
   <section><h3>Annual financials</h3><p class="hint">Originally filed fiscal years available by the selected date. Figures in USD. Select a value to open its filing.</p><div id="reportAnnualIndicators" class="reportIndicators"></div><div id="reportAnnualChart"></div><div id="reportAnnualTable" class="scroll"></div><ul id="reportAnnualTrends"></ul></section>
-  <section id="reportAgentCommentary" class="hidden" aria-labelledby="reportAgentTitle"><h3 id="reportAgentTitle">Research Agent interpretation</h3><p id="reportAgentStatus" class="hint" role="status"></p><div id="reportAgentBody"></div></section>
+  <section id="reportAgentCommentary" class="hidden" aria-labelledby="reportAgentTitle"><h3 id="reportAgentTitle">Analysis</h3><p id="reportAgentStatus" class="hint" role="status"></p><div id="reportAgentBody"></div></section>
   <section><h3>What to verify next</h3><p>Review the source filing for one-time items, segment changes, and reporting scope. This report uses historical financial statements and archived model estimates. Market consensus and operational causes require separate evidence.</p></section>
 </article>
 <div id="sourcePop" class="sourcePop hidden" role="dialog" aria-modal="false" aria-labelledby="sourcePopTitle"><div class="sectionhead"><strong id="sourcePopTitle"></strong><button type="button" id="sourcePopClose" class="subtle" aria-label="Close source details">✕</button></div><ul id="sourcePopList"></ul><p class="hint" id="sourcePopNote"></p></div>
@@ -118,20 +118,23 @@
   <div class="intro">
     <div><h1>Research Agent</h1><p>Ask about the selected portfolio or company and inspect the supporting evidence.</p></div>
   </div>
-  <p id="connectionNote" class="hint">Questions and the selected evidence are sent to OpenAI. The server reads the key from its environment or a local .env file; it is never entered in the page.</p>
+  <p id="connectionNote" class="hint">Static demo: choose a suggested question to read a recorded reply. Replies are recorded for the default portfolio, NVDA and AAPL, and nothing is sent to a model. To ask your own question, run the app locally.</p>
   <div id="agentHost">
     <section class="glass assistant" id="assistantPanel" aria-label="Research conversation">
       <div class="sectionhead chatHeading"><h2>Questions</h2><small id="aiStatus" role="status">Checking connection…</small></div>
       <form id="chatForm">
         <label class="sr-only" for="question">Your question</label>
-        <textarea id="question" maxlength="3000" placeholder="What would you like to investigate?" rows="3"></textarea>
+        <textarea id="question" maxlength="3000" placeholder="Choose a suggested question below." rows="3"></textarea>
         <div class="sectionhead"><small id="chatStatus" role="status"></small><button id="send">Send question</button></div>
       </form>
       <div class="suggestions" aria-label="Suggested questions">
-        <button data-question="What does the earnings outlook imply alongside the volatility forecast? Explain what the evidence supports.">Interpret earnings and risk</button>
-        <button data-scope="company" data-question="How does the earnings estimate compare with the latest quarter and the trailing average? Explain the accounting scope.">Compare reported quarters</button>
-        <button data-scope="portfolio" data-question="How do the historical-risk and forecast-risk allocation rules differ for this portfolio?">Compare allocation rules</button>
-        <button data-scope="portfolio" data-question="Which holdings contribute most to estimated risk, and why?">Explain risk concentration</button>
+        <button data-scope="company" data-question="Give me a full research review of this company: how the business has grown and how profitable it is, how it compares with its sector peers and on valuation, how risky the stock is, and what the next-quarter earnings outlook says.">Full research review</button>
+        <button data-scope="company" data-question="Is the volatility forecast higher or lower than the stock's recent swings and the market, and does the earnings outlook point the same way or the other way?">Do risk and earnings agree?</button>
+        <button data-scope="company" data-question="How does this company compare with similar-size companies in its sector on growth, margins, risk and valuation, and where does it stand out?">Compare with sector peers</button>
+        <button data-scope="company" data-question="Before I trust this outlook, what should I verify in the company's 10-K and 10-Q filings, and why?">What should I verify?</button>
+        <button data-scope="portfolio" data-question="Does the forecast rule really lower this portfolio's risk, or does it mostly just hold less stock than a fixed stock share would? Compare the forecast, historical and fixed rules.">Forecast rule or just less stock?</button>
+        <button data-scope="portfolio" data-question="Which one or two holdings drive most of this portfolio's risk, how concentrated is it by sector, and what would change if they were trimmed?">Where does the risk come from?</button>
+        <button data-scope="portfolio" data-question="Give me a full research review of this portfolio: its risk, how each allocation rule would size it, the cost and cash tradeoff, and the earnings outlook of the holdings.">Full portfolio review</button>
       </div>
       <div aria-live="polite" id="messages"></div>
     </section>

@@ -69,9 +69,28 @@ function draw(){const d=result.decision;$('decisionView').classList.remove('hidd
 }
 function svg(tag,attrs){const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);return n;}
 function chart(strategies){const paths=Object.values(strategies).map(s=>s.path),values=paths.flatMap(p=>p.map(x=>x.nav));const low=Math.min(1,...values)*.96,high=Math.max(1,...values)*1.04;const width=900,height=260,left=48,right=18,top=18,bottom=32;const X=i=>left+i/(paths[0].length-1)*(width-left-right),Y=v=>top+(high-v)/(high-low)*(height-top-bottom);const root=svg('svg',{viewBox:`0 0 ${width} ${height}`,width:'100%'});for(let i=0;i<4;i++){const val=low+(high-low)*i/3,y=Y(val);root.append(svg('line',{x1:left,y1:y,x2:width-right,y2:y,stroke:'#c6dbf225'}));const text=svg('text',{x:0,y:y+4,fill:'#bbcee5','font-size':12});text.textContent=val.toFixed(2)+'×';root.append(text);}for(const[k,s]of Object.entries(strategies))root.append(svg('polyline',{points:s.path.map((p,i)=>X(i)+','+Y(p.nav)).join(' '),fill:'none',stroke:colors[k],'stroke-width':k==='forecast'?2.7:1.8}));for(const[i,anchor]of [[0,'start'],[paths[0].length-1,'end']]){const text=svg('text',{x:X(i),y:height-5,fill:'#bbcee5','font-size':12,'text-anchor':anchor});text.textContent=paths[0][i].date;root.append(text);}$('wealthChart').replaceChildren(root);}
-async function ask(question){const company=agentMode==='company',selection=company?companySelection:applied;if(asking||!selection)return;asking=true;available();const current=agentVersion,body={...selection,question};$('chatStatus').textContent='Requesting an evidence-grounded explanation…';$('messages').append(el('div',question,'message user'));try{const reply=await api(company?'/api/earnings/chat':'/api/portfolio/chat',body);if(current!==agentVersion)return;if(!company)portfolioBrief=reply;const box=el('div',undefined,'message');box.append(el('p',reply.brief.summary));for(const f of reply.brief.findings)box.append(el('p',f.text),el('span',f.evidence_ids.join(', '),'cite'));for(const[title,items]of [['Next investigation steps',reply.brief.next_steps],['Limits',reply.brief.limitations]]){box.append(el('h3',title));const ul=el('ul');for(const item of items)ul.append(el('li',item));box.append(ul);}$('messages').append(box);$('chatStatus').textContent='Explanation received; review cited evidence.';$('aiStatus').textContent='OpenAI reply received, '+reply.model;}catch(e){if(current===agentVersion){$('messages').append(el('div',e.message,'message error'));$('chatStatus').textContent='No AI answer generated.';}}finally{asking=false;available();}}
+// Research Agent charts: every value comes from a server evidence card; the model only picks chart ids.
+function agentChart(spec){const NS='http://www.w3.org/2000/svg',colors=['#8fbfc8','#d8c3a0'],n=spec.series.length;
+const fmt=v=>spec.unit==='%'?v.toFixed(1)+'%':spec.unit==='$B'?(v<0?'−$':'$')+Math.abs(v).toFixed(1)+'B':spec.unit==='pp'?v.toFixed(1)+' pp':spec.unit==='x'?v.toFixed(1)+'x':String(v);
+const all=spec.series.flatMap(s=>s.values),lo=Math.min(0,...all),hi=Math.max(0,...all),span=(hi-lo)||1;
+const W=560,labelW=150,valueW=70,plotW=W-labelW-valueW,barH=14,gap=3,rowH=n*barH+(n-1)*gap+12,legend=n>1?22:0,H=legend+spec.labels.length*rowH+4;
+const x=v=>labelW+(v-lo)/span*plotW,svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',spec.title);
+const add=(tag,attrs,text)=>{const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;svg.append(e);return e;};
+if(n>1)spec.series.forEach((s,i)=>{add('rect',{x:labelW+i*130,y:4,width:10,height:10,rx:2,fill:colors[i]});add('text',{x:labelW+i*130+15,y:13,class:'chartText'},s.name);});
+spec.labels.forEach((label,r)=>{const top=legend+r*rowH;add('text',{x:labelW-8,y:top+(rowH-12)/2+4,'text-anchor':'end',class:'chartText'},label);
+spec.series.forEach((s,i)=>{const v=s.values[r],y=top+i*(barH+gap),x0=x(Math.min(0,v)),w=Math.max(1,Math.abs(x(v)-x(0)));
+add('rect',{x:x0,y,width:w,height:barH,rx:3,fill:colors[i%colors.length]});add('text',{x:x(Math.max(0,v))+5,y:y+barH-3,class:'chartValue'},fmt(v));});});
+add('line',{x1:x(0),x2:x(0),y1:legend,y2:H,stroke:'#c2cadd',"stroke-opacity":'.45'});
+const box=el('figure',undefined,'agentChart');box.append(el('figcaption','Chart '+spec.id+': '+spec.title,'chartTitle'),svg);box.append(el('span',(spec.note?spec.note+' ':'')+'Source: '+spec.evidence_id+', drawn by the server from the evidence card.','cite'));return box;}
+// One layout for every brief (chat and report): each chart sits under the first finding that cites its evidence card.
+function renderBrief(box,reply){const charts=[...(reply.charts||[])];box.append(el('p',reply.brief.summary));
+for(const f of reply.brief.findings){if(f.heading)box.append(el('h4',f.heading));box.append(el('p',f.text),el('span',f.evidence_ids.join(', '),'cite'));
+for(const c of charts.filter(c=>f.evidence_ids.includes(c.evidence_id))){box.append(agentChart(c));charts.splice(charts.indexOf(c),1);}}
+for(const c of charts)box.append(agentChart(c));
+for(const[title,items]of [['Next steps',reply.brief.next_steps],['Limits',reply.brief.limitations]]){if(!items.length)continue;box.append(el('h3',title));const ul=el('ul');for(const item of items)ul.append(el('li',item));box.append(ul);}}
+async function ask(question){const company=agentMode==='company',selection=company?companySelection:applied;if(asking||!selection)return;asking=true;available();const current=agentVersion,body={...selection,question};$('chatStatus').textContent='Loading the recorded reply…';$('messages').append(el('div',question,'message user'));try{const reply=await api(company?'/api/earnings/chat':'/api/portfolio/chat',body);if(current!==agentVersion)return;if(!company)portfolioBrief=reply;const box=el('div',undefined,'message');renderBrief(box,reply);$('messages').append(box);if(company)inspectEvidence({evidence:reply.evidence,provenance:reply.provenance});$('chatStatus').textContent='Recorded reply; review cited evidence.';$('aiStatus').textContent='Recorded reply, '+reply.model;}catch(e){if(current===agentVersion){$('messages').append(el('div',e.message,'message error'));$('chatStatus').textContent='No AI answer generated.';}}finally{asking=false;available();}}
 function exportBrief(){if(!result||!applied)return;const lines=['# Portfolio Risk Lab — experiment brief','',JSON.stringify({selection:applied,...result.context,ai_interpretation:portfolioBrief?.brief||null},null,2)];const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));const a=el('a');a.href=url;a.download='portfolio-risk-'+applied.date+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function init(){available();try{catalogue=await api('/api/portfolio/catalogue');for(const p of catalogue.protocols)$('protocol').add(new Option(protocols[p.id]||p.label||p.id,p.id));$('protocol').value=catalogue.default_protocol||'static_matched';configureProtocol();await load();const status=await api('/api/status');aiConfigured=!!status.configured;syncAgentButton();$('aiStatus').textContent=status.configured?'Key configured, first reply not yet verified':'AI not connected, calculations and export are available';}catch(e){$('loadError').textContent=e.message;}}
+async function init(){available();try{catalogue=await api('/api/portfolio/catalogue');for(const p of catalogue.protocols)$('protocol').add(new Option(protocols[p.id]||p.label||p.id,p.id));$('protocol').value=catalogue.default_protocol||'static_matched';configureProtocol();await load();const status=await api('/api/status');aiConfigured=!!status.configured;syncAgentButton();$('aiStatus').textContent=status.configured?'Recorded replies':'AI not connected, calculations and export are available';}catch(e){$('loadError').textContent=e.message;}}
 $('portfolioForm').onsubmit=e=>{e.preventDefault();load(false);};$('preset').onchange=()=>{setPreset();dirty();};$('addHolding').onclick=()=>{const t=$('addTicker').value;if(document.querySelector(`[data-weight="${t}"]`))return;addRow(t,0);updateSum();dirty();};$('protocol').onchange=()=>{configureProtocol();dirty();};for(const id of ['date','model','target','cost'])$(id).addEventListener('input',dirty);$('reveal').onclick=()=>load(!result?.revealed);$('export').onclick=exportBrief;
 $('jumpAssistant').onclick=()=>{useContext(location.hash==='#earnings'?'company':'portfolio');openDrawer();};$('chatForm').onsubmit=e=>{e.preventDefault();const q=$('question').value.trim();if(q){$('question').value='';ask(q);}};document.querySelectorAll('[data-question]').forEach(b=>b.onclick=()=>ask(b.dataset.question));
 function closeDrawer(){if($('drawerBody').contains($('assistantPanel')))$('agentHost').prepend($('assistantPanel'));$('chatDrawer').classList.add('hidden');$('jumpAssistant').setAttribute('aria-expanded','false');}
@@ -259,7 +278,7 @@ $('generateCompanyReport').onclick=async()=>{
   const commentary=$('reportAgentCommentary'), commentaryStatus=$('reportAgentStatus');
   $('reportAgentBody').replaceChildren();
   commentary.classList.remove('hidden');
-  commentaryStatus.textContent='Checking whether model interpretation is available…';
+  commentaryStatus.textContent='Writing the analysis…';
   $('exportCompanyReport').disabled=true;
   try{
    const analysis=await api('/api/earnings/report/analysis',selection);
@@ -269,20 +288,12 @@ $('generateCompanyReport').onclick=async()=>{
     return;
    }
    reportAnalysis=analysis.analysis;
-   let sections=[
-    ['Findings',analysis.brief.findings.map(f=>f.text+' ['+f.evidence_ids.join(', ')+']')],
-    ['Follow-up questions',analysis.brief.next_steps],['Evidence limits',analysis.brief.limitations]
-   ];
    const output=$('reportAgentBody');
-   output.append(el('p',analysis.brief.summary));
-   for(const [title,items] of sections){
-    if(!items.length)continue;
-    const list=el('ul');list.append(...items.map(text=>el('li',text)));
-    output.append(el('h4',title),list);
-   }
-   commentaryStatus.textContent='Model-generated interpretation. E3 is volatility, E8 and E9 are earnings and comparisons, E10 is annual financials and E11 is quarterly history.';
+   output.classList.add('message');
+   renderBrief(output,analysis);
+   commentaryStatus.textContent='';
   }catch(error){
-   if(result===companyResult)commentaryStatus.textContent='Model interpretation unavailable. '+error.message;
+   if(result===companyResult)commentaryStatus.textContent='Analysis unavailable. '+error.message;
   }finally{$('exportCompanyReport').disabled=false;}
  }catch(error){if(result===companyResult)status.textContent=error.message;}
  finally{button.disabled=false;}
