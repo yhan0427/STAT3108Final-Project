@@ -1,74 +1,71 @@
 {
  "/api/portfolio/chat|{\"cost_bps\":10,\"date\":\"2025-11-28\",\"model\":\"MM_Ridge_market\",\"protocol\":\"multimodal_matched\",\"question\":\"Does the forecast rule really lower this portfolio's risk, or does it mostly just hold less stock than a fixed stock share would? Compare the forecast, historical and fixed rules.\",\"reveal\":false,\"target\":0.1,\"weights\":{\"AEE\":0.1,\"CAG\":0.1,\"EPAM\":0.1,\"LH\":0.1,\"META\":0.1,\"OXY\":0.1,\"PKG\":0.1,\"TXT\":0.1,\"UDR\":0.1,\"YUM\":0.1}}": {
   "brief": {
-   "summary": "The forecast rule lowers portfolio risk compared to the historical rule by allocating less to stocks and holding more cash. The historical rule keeps fully invested in stocks, exposing the portfolio to higher risk, while the forecast rule adjusts exposure to keep forecasted risk near a target. However, this risk reduction mostly comes from lowering equity exposure, rather than from forecasting skill or tactical shifts between stocks. There is no evidence here showing that the forecast rule achieves lower risk or better outcomes than a fixed stock share; such a judgment would require observed realized outcomes, which are not provided.",
+   "summary": "The risk managed by the forecast rule mainly comes from it holding less stock and more cash than the historical rule, not from superior forecasting of portfolio risk. On the current date, the forecast rule's portfolio volatility estimate is higher than the historical estimate, leading it to allocate less to stocks than the historical rule, which remains fully invested. Comparing the forecast, historical, and fixed rules, all use the same risk target, but the forecast rule achieves it by scaling down equity allocation when its model predicts higher future volatility. This means any observed reduction in realized risk is at least partly, if not mostly, due to holding more cash rather than true skill in forecasting upcoming risk. Without historical performance outcomes (such as realized drawdown or return differences), it's not possible to credit the forecast model itself for any risk improvement over just holding less stock.",
    "findings": [
     {
-     "heading": "Equity Exposure Differences",
-     "text": "The forecast rule holds less stock than the historical rule, with a significant portion of the portfolio allocated to cash. The historical approach maintains full exposure to equities at all times. This means the observed reduction in portfolio risk for the forecast rule is mainly due to reduced equity exposure, not necessarily superior risk forecasting. Without reviewing outcomes for a fixed stock share, it cannot be concluded that the forecast provides better results beyond just holding more cash. See E2, E3.",
+     "heading": "Stock and cash allocation drives risk",
+     "text": "On the review date, the forecast rule allocates less to stocks and more to cash compared to the historical volatility rule, which stays fully invested in stocks. This results in lower potential exposure to market swings under the forecast rule. The underlying reason for holding more cash is that the forecasted volatility of stocks for the next period is higher than the trailing realized volatility, requiring reduced stock exposure to meet the same risk target. This indicates that most risk reduction comes from simply dialing down equity, not necessarily from a better forecast of when markets will become riskier. Real skill in risk timing can only be assessed by revealed outcomes, which are not available here. See E2, E3.",
      "evidence_ids": [
       "E2",
       "E3"
      ]
     },
     {
-     "heading": "Risk Targeting Methods",
-     "text": "Both the historical and forecast rules aim to meet the same risk target, but differ in how they estimate future volatility. The historical rule uses past volatility, while the forecast rule uses model-based volatility estimates to set its stock allocation. This distinction matters for the decision because the method used for risk estimation directly affects the portfolio's level of stock exposure and, consequently, its realized risk. The intended outcome for both is to target a certain risk level, so the core difference is in the data used to adjust allocations. See E2, E3.",
-     "evidence_ids": [
-      "E2",
-      "E3"
-     ]
-    },
-    {
-     "heading": "Cash Allocation Tradeoff",
-     "text": "The forecast rule allocates a notable portion of the portfolio to cash, reducing invested risk. While this can lower drawdowns, it means potentially missing higher returns if the market performs well, and lowers portfolio earnings. The tradeoff is clearly between risk reduction through cash holding and potential opportunity cost. The historical rule does not leave any cash, so its higher risk comes with greater market participation. See E2, E3.",
-     "evidence_ids": [
-      "E2",
-      "E3"
-     ]
-    },
-    {
-     "heading": "Risk Contribution Breakdown",
-     "text": "Under the forecast rule, the risk is distributed differently among holdings, but the top contributors remain similar to the historical allocation. This suggests that while total risk is lowered by holding less stock, the relative influence of each equity position is shaped more by their individual forecasted volatilities than by significant reweighting among stocks. This means sector or single-name concentration is not dramatically altered by the forecast rule. See E2, C1.",
+     "heading": "Forecast and historical volatility estimates",
+     "text": "The forecast rule estimates higher portfolio volatility than the historical rule. As a result, the forecast rule reduces stock allocation to maintain the same target risk level, while the historical rule leaves the entire portfolio in equities. This difference explains the main mechanism for risk lowering, which is a more conservative stance, rather than evidence of superior short-term risk prediction. Without future returns to check, we cannot say if this approach will be safer or more costly in opportunity terms. See E2.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Earnings Coverage and Quality",
-     "text": "All portfolio holdings have recent earnings forecasts, but some estimates use simple persistence rather than model-based forecasting. This affects the assessment of risk since persistent earnings do not provide new information about company outlooks. Holdings' fundamental quality is less relevant to the risk allocation question, but ensuring thorough coverage supports more informed risk assessments. See E8.",
+     "heading": "Fixed share comparator limitations",
+     "text": "The fixed-share comparator holds a constant stock fraction determined by average forecast exposure on earlier validation, not a fully invested or time-invariant stock share. It does not match test period exposure exactly, making direct comparison with the forecast or historical rules tricky without realized performance data. True skill in the forecast rule would have to be judged against both the fixed share and the historical rule's outcomes. See E3.",
      "evidence_ids": [
-      "E8"
+      "E3"
      ]
     },
     {
-     "heading": "No Realized Outcome Comparison",
-     "text": "To truly judge whether the forecast rule adds value, we would need to see how it and a fixed-share rule performed in realized drawdowns, volatility, and returns. This evidence is not available, so the conclusion about risk reduction can only rest on the method (lower equity exposure) rather than realized portfolio performance. See E3.",
+     "heading": "Portfolio risk contributions",
+     "text": "The largest risk contributors under the forecast rule are EPAM, PKG, and OXY, while under the historical rule the ordering changes, with YUM and LH also among the top. This matters because the weights (except total stock/cash split) stay the same among stocks, so the risk profile shift is mainly due to changing overall equity exposure, not swapping out riskier holdings. Direct reductions in portfolio risk come from the top contributors being capped by lower overall equity allocation. See E2.",
+     "evidence_ids": [
+      "E2"
+     ]
+    },
+    {
+     "heading": "Transaction costs and constraints",
+     "text": "All these rules adjust risk by scaling stock and cash, with the same relative stock weights, and cannot use leverage or shorting. Costs are fixed per traded dollar, and the cash yield is assumed to be zero, which could magnify the opportunity cost of holding more cash if market returns are high. Lower realized volatility from the forecast rule could come at the expense of foregone gains. See E3.",
      "evidence_ids": [
       "E3"
+     ]
+    },
+    {
+     "heading": "Earnings outlook and filing coverage",
+     "text": "The entire equity portfolio is covered by next-quarter net income forecasts, and nearly all filings have recent text data except one holding. This helps ensure that company shocks are not being ignored from a fundamental angle, even though the risk model here does not use those financials. The forecasts for next-quarter earnings show little change from the latest quarters for most holdings, with two simply repeating prior figures. See E4, E8.",
+     "evidence_ids": [
+      "E4",
+      "E8"
      ]
     }
    ],
    "next_steps": [
-    "Compare forecast, historical, and fixed equity shares in chart C3 to see exposure differences.",
-    "Review share of portfolio risk by holding in chart C1 for concentration impacts.",
-    "Check earnings forecast details in E8 for signs of model-based versus persistence estimates.",
-    "Assess sector distribution and large contributors using E2's risk and sector breakdowns.",
-    "If available, request E7 to compare realized risk and return under each rule.",
-    "Review the protocol described in E1 for further details on how weights are constructed."
+    "Check future realized returns and volatility (not present) to judge true efficacy of the forecast rule versus fixed and historical.",
+    "Review chart C3 to see the different stock shares held by each risk rule.",
+    "Monitor changes in risk allocation after significant forecast volatility changes in E2.",
+    "Review individual holding risk contributions in chart C1 to watch for concentration.",
+    "Rerun analysis after actual future outcomes become available."
    ],
    "limitations": [
-    "No realized outcome data is provided, so no direct performance comparison is possible.",
-    "No information on the fixed-share rule's realized risk or returns is present.",
-    "Cash is assumed to earn zero return, which may understate opportunity cost or risk-adjusted return.",
-    "The analysis is limited to a specific set of nonfinancial stocks and may not generalize.",
-    "Forecasts use only market data; the impact of financials or recent company news is not included."
+    "No backtested or realized outcomes are provided, so we cannot judge the forecast model's risk timing skill.",
+    "The fixed share comparator is not fully invested; results depend on its specific average stock allocation.",
+    "Model forecasts use only market features, not company fundamentals, and are not based on news or filings.",
+    "Cash yield is assumed to be zero, which can overstate the cost of uninvested capital.",
+    "The impact of transaction costs depends on the actual frequency and size of trades, not detailed here."
    ],
    "charts": [
     "C3",
     "C1",
-    "C2",
-    "C4"
+    "C2"
    ]
   },
   "charts": [
@@ -175,56 +172,6 @@
      }
     ],
     "id": "C2"
-   },
-   {
-    "evidence_id": "E8",
-    "title": "Next-quarter net income: forecast vs latest quarter",
-    "unit": "$B",
-    "labels": [
-     "AEE",
-     "CAG",
-     "EPAM",
-     "LH",
-     "META",
-     "OXY",
-     "PKG",
-     "TXT",
-     "UDR",
-     "YUM"
-    ],
-    "series": [
-     {
-      "name": "Forecast",
-      "values": [
-       0.64,
-       0.22,
-       0.1,
-       0.23,
-       12.51,
-       0.66,
-       0.23,
-       0.21,
-       0.03,
-       0.39
-      ]
-     },
-     {
-      "name": "Latest quarter",
-      "values": [
-       0.64,
-       0.16,
-       0.11,
-       0.26,
-       2.71,
-       0.66,
-       0.23,
-       0.23,
-       0.04,
-       0.4
-      ]
-     }
-    ],
-    "id": "C4"
    }
   ],
   "evidence": [
@@ -700,73 +647,72 @@
  },
  "/api/portfolio/chat|{\"cost_bps\":10,\"date\":\"2025-11-28\",\"model\":\"MM_Ridge_market\",\"protocol\":\"multimodal_matched\",\"question\":\"Which one or two holdings drive most of this portfolio's risk, how concentrated is it by sector, and what would change if they were trimmed?\",\"reveal\":false,\"target\":0.1,\"weights\":{\"AEE\":0.1,\"CAG\":0.1,\"EPAM\":0.1,\"LH\":0.1,\"META\":0.1,\"OXY\":0.1,\"PKG\":0.1,\"TXT\":0.1,\"UDR\":0.1,\"YUM\":0.1}}": {
   "brief": {
-   "summary": "The portfolio's risk is most heavily driven by EPAM Systems and Packaging Corporation of America, as these two holdings have the highest forecasted risk contributions among all ten holdings. Sector concentration is moderate, with each stock coming from a distinct sector, which provides diversification and helps avoid excessive exposure to one area of the market. If EPAM or Packaging Corporation were trimmed, the overall risk of the portfolio would be expected to drop, especially since both contribute much more risk than their position sizes imply (see E2). However, lowering these weights would also reduce sector diversification and could shift risk onto the next-highest contributors. Transaction costs and the resulting cash position should also be weighed as potential drawbacks of trimming positions.",
+   "summary": "The portfolio’s risk is most heavily driven by EPAM Systems and Packaging Corporation of America under the current forecast estimates, with EPAM being the largest contributor by a substantial margin (see E2). Sector concentration is low, as each holding comes from a different sector, resulting in very broad exposure and no sector dominating the risk. If exposure to EPAM or PKG were trimmed, the portfolio's overall risk would become more balanced across other holdings, though, due to the volatility differences between stocks, a simple reduction might not equalize risk perfectly. Both historical and forecast risk estimates highlight EPAM as the top driver, though the specific rankings among the next largest contributors shift between methods (see E2, checked_comparisons). The main caveat is that risk estimates are based on recent market data and modeled correlations, which can change over time and do not account for all possible events.",
    "findings": [
     {
-     "heading": "Top risk contributors",
-     "text": "According to the forecast rule, EPAM Systems contributes the most to portfolio risk, followed by Packaging Corporation of America. Their risk contributions are substantially higher than those of the other holdings, despite equal portfolio weights (see E2). This means these stocks have higher forecasted volatility and/or correlations, amplifying their impact on total risk. For an investor, this indicates that the portfolio's risk profile is dominated by these two names, and any significant portfolio changes should start by reviewing them. If their weights are reduced, the risk profile would become more balanced, but the proportional exposure to other holdings would increase.",
+     "heading": "Top risk contributors: EPAM, PKG",
+     "text": "EPAM Systems is the largest single source of forecasted portfolio risk, followed by Packaging Corporation of America (PKG); these two together account for a significant share, with EPAM leading by a notable margin (see E2, checked_comparisons). This matters because risk-driven allocation means volatility in EPAM, in particular, has a disproportionate impact on the whole portfolio’s risk estimate. In the historical risk estimate, some rankings differ (YUM is in the top three for that measure), but EPAM remains the number one driver. This finding holds across both risk models, reinforcing EPAM's outsized influence, though the order of secondary contributors is somewhat method-dependent.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Sector concentration",
-     "text": "Each holding in this portfolio represents a different sector: Utilities, Consumer Staples, Information Technology, Health Care, Communication Services, Energy, Materials, Industrials, Real Estate, and Consumer Discretionary (see E2). This even sector split suggests the portfolio is not concentrated in any single sector, reducing vulnerability to sector-specific shocks. However, because risk contributions are uneven, trimming a high-risk holding could reduce sector exposure more than intended, potentially leading to less diversification unless replaced with similar-sector alternatives.",
+     "heading": "Sector concentration is very low",
+     "text": "The portfolio holds one company from each of ten different sectors, so no sector cluster dominates portfolio risk (see E2). This diversified structure matters because it reduces the chance of portfolio risk being concentrated in just one part of the market. Trimming the largest single contributor(s) would not meaningfully increase sector concentration, since remaining risk would still be distributed broadly. The situation would change if sector bets replaced trimmed stocks, but under the current structure sector concentration is minimal.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Impact of trimming top contributors",
-     "text": "Reducing or removing EPAM or Packaging Corporation would directly lower forecasted portfolio risk, since these have the largest risk contributions (see C1 and E2). The resulting cash would reduce both total risk and expected equity returns, and remaining holdings would make up a larger share of the risk profile. While this could balance exposure, it may also overly reduce sector exposure and increase concentration in the next most volatile names.",
+     "heading": "Effect of trimming top holdings",
+     "text": "Reducing exposure to EPAM and/or PKG would proportionally reduce portfolio risk driven by those holdings, resulting in greater balance among the rest of the stocks (see E2). However, because the next largest contributors (such as OXY and LH) also have moderate volatility, risk would shift but not disappear, and overall portfolio volatility would likely become better balanced if the largest outlier is trimmed. The change would not introduce sector bias because holdings are already evenly spread across sectors.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Forecast versus historical allocation",
-     "text": "Under the forecast-based risk rule, the overall stock share is lower than under the historical rule due to higher forecasted volatility (see E2 and C3). This means the forecast rule is already scaling back risk exposure in response to anticipated riskiness. If top contributors were trimmed further, cash holdings would rise, and the portfolio would be even more defensive.",
+     "heading": "Forecast versus historical risk",
+     "text": "The forecast rule assigns higher risk to the portfolio than the historical rule, with the list of dominant contributors similar but not identical for both (see E2, checked_comparisons). This difference signals that recent or expected volatility is higher or more skewed toward certain stocks than was observed in trailing data. When making decisions, it's important to note that forecast-based allocations currently require a meaningfully higher cash allocation than the historical rule, so risk reduction could also come from more cash rather than trimming single positions.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Transaction cost tradeoff",
-     "text": "Each trade incurs a proportional transaction cost, which can erode gains if positions are trimmed too frequently or by small amounts (see E3). Trimming large risk contributors can be beneficial from a risk perspective, but the investor must balance this against direct costs and a potential mismatch in reaching target volatility.",
+     "heading": "Risk and cost tradeoff",
+     "text": "Any adjustment to the largest positions, such as trimming EPAM, would involve transaction costs, as the portfolio is rebalanced long-only and incurs costs per dollar traded (see E3). Because both rules keep the same relative stock weights, the cost is strictly linked to the amount traded in or out of these high-volatility stocks. Lowering these holdings would reduce risk but at the expense of these unavoidable transaction costs.",
      "evidence_ids": [
       "E3"
      ]
     },
     {
-     "heading": "Cash and overall exposure",
-     "text": "A significant cash position emerges when top-risk holdings are trimmed, as excess capital is not reallocated automatically (see E3). Holding more cash reduces risk but also lowers expected returns to the investor, especially in the present setup with zero cash yield.",
+     "heading": "Cash allocation role",
+     "text": "The forecast rule currently leaves over one tenth of the portfolio in cash to target the desired risk level, compared to being fully invested in stocks under the historical rule (see E2). This difference in stock share means that risk trimming could be achieved either by reducing the riskiest stocks or by increasing cash. Modifying exposure to top contributors (like EPAM) would affect both the risk balance and the potential for holding more or less cash in the portfolio.",
      "evidence_ids": [
-      "E2",
-      "E3"
+      "E2"
      ]
     },
     {
-     "heading": "Earnings context of top-risk holdings",
-     "text": "EPAM and Packaging Corporation have next-quarter net income forecasts that are similar to or slightly above their trailing or most recent quarters (see E8). While these forecasts support the companies' earnings capacity, the portfolio's risk from these names stems primarily from price volatility, not earnings variability.",
+     "heading": "Earnings coverage for top contributors",
+     "text": "For EPAM and PKG, the latest quarterly net income forecasts are available and close to their most recently reported quarters and recent averages, suggesting no immediate signal of earnings instability (see E8, checked_comparisons). This is relevant because large risk contributions are not, by themselves, a sign of deteriorating fundamentals—the earnings outlooks appear steady. Still, margin of safety depends on more than just past income.",
      "evidence_ids": [
       "E8"
      ]
     }
    ],
    "next_steps": [
-    "Review chart C1 to visually confirm which holdings drive the highest share of risk.",
-    "Check chart C2 to compare forecasted volatilities of each holding and identify why certain stocks dominate risk.",
-    "Evaluate chart C3 to see the portfolio's equity share under forecast versus historical risk rules and estimate potential exposure change if holdings are trimmed.",
-    "Read E2 to see if reducing EPAM or Packaging Corporation would equalize risk contributions or leave the next largest contributor dominating risk.",
-    "Assess E8 for next-quarter net income to ensure no major change in company fundamentals is driving volatility.",
-    "Weigh the impact of expected transaction costs using E3 before deciding on any trims."
+    "View chart C1 to visually compare the risk share of each holding.",
+    "Review chart C2 for each holding’s forecasted volatility contribution.",
+    "Explore chart C3 to understand how much stock versus cash is currently held under each risk rule.",
+    "Check chart C4 to compare next-quarter net income forecasts to recent actuals for EPAM and PKG.",
+    "Read the detailed sector and weight breakdowns in E2 for possible rebalance scenarios.",
+    "Check for any upcoming material risk changes in the most recent filings (E4) for high-volatility holdings like EPAM and OXY."
    ],
    "limitations": [
-    "All risk and volatility data are model-based forecasts, not guarantees of future outcomes.",
-    "No live or historical performance outcomes are provided, so the impact of past trims or sector changes cannot be evaluated here.",
-    "The sample is restricted to ten holdings across ten sectors, limiting how much risk can be diversified away by trimming alone.",
-    "Sector diversification may decrease if top contributors are trimmed and not replaced by similar-sector stocks.",
-    "Transaction costs are modeled as fixed and may not reflect real market impact or tax consequences."
+    "Risk contributions and volatility estimates rely on recent history and modeled correlations and may not anticipate sudden shocks.",
+    "The approach assumes that individual holding risk can be managed by trimming without introducing meaningful sector bias, which depends on actual replacement choices.",
+    "Portfolio risk reductions can be achieved either by trimming holdings or increasing cash; this analysis does not simulate all tradeoffs or advise on the optimal path.",
+    "Transaction costs and rebalancing frequency can erode returns if adjustments are frequent; long-term balance depends on holding period and turnover.",
+    "Estimates use a survivor sample and do not account for companies outside the fixed universe; financial and market shocks can cause abrupt changes."
    ],
    "charts": [
     "C1",
@@ -1404,93 +1350,75 @@
  },
  "/api/portfolio/chat|{\"cost_bps\":10,\"date\":\"2025-11-28\",\"model\":\"MM_Ridge_market\",\"protocol\":\"multimodal_matched\",\"question\":\"Give me a full research review of this portfolio: its risk, how each allocation rule would size it, the cost and cash tradeoff, and the earnings outlook of the holdings.\",\"reveal\":false,\"target\":0.1,\"weights\":{\"AEE\":0.1,\"CAG\":0.1,\"EPAM\":0.1,\"LH\":0.1,\"META\":0.1,\"OXY\":0.1,\"PKG\":0.1,\"TXT\":0.1,\"UDR\":0.1,\"YUM\":0.1}}": {
   "brief": {
-   "summary": "This portfolio is evenly diversified across ten stocks, each from a different sector. The risk forecast is moderately higher than the backward-looking historical estimate, so the forecast-based allocation rule sets a lower stock exposure than the historical rule, leaving a significant portion in cash. This reduces forecasted volatility to a specific target. Transaction costs are controlled but present, and the uninvested cash earns no yield. Filing coverage is strong, and next quarter net income forecasts are available for all holdings, showing a mix of stable or slightly fluctuating earnings outlooks depending on the stock. The chief limitation is that the performance of these risk management choices versus a fixed stock share depends on future outcomes, which are not revealed here.",
+   "summary": "This portfolio’s risk is driven most by EPAM, PKG, and OXY, with EPAM most influential on the risk. The allocation using forecasted risk keeps less money in stocks and holds back more in cash compared to the historical rule, based on the expectation of higher future volatility. This shift does come at some opportunity cost because cash earns nothing, but it aims to control for periods of higher risk. Transaction costs are low but present at each rebalance. All holdings have up-to-date financial filings, though only Labcorp lacks the full filing text. The earnings outlook for most companies is stable compared with recent performance and averages, except for a few (notably META and AEE/OXY) with forecasted income either much higher than last quarter or simply repeating past results. The forecast numbers rely on current inputs and do not reflect realized profits or losses to date.",
    "findings": [
     {
-     "heading": "Portfolio risk and sector balance",
-     "text": "The portfolio evenly weights ten stocks from a broad set of industries, preventing over-concentration in any one sector. However, the holdings contribute unevenly to overall risk: some (such as EPAM and PKG) have much higher forecasted risk contributions than others, driven by their higher forecasted volatility. This means that, even with equal stock weights, the impact of price moves in the riskier holdings is greater. This diversification approach matters because the portfolio's total risk is determined not just by how many stocks are held, but by their volatility and correlation structure. No evidence here shows the effect of adding or removing names, nor the underlying correlations day by day. See E2.",
+     "heading": "Risk drivers and concentration",
+     "text": "EPAM, PKG, and OXY make the largest contributions to the portfolio’s risk under the forecast rule, with EPAM leading. The rest contribute less, with AEE the smallest. Under the historical rule, EPAM still leads, followed by YUM and LH. This means that portfolio risk is concentrated in certain names, especially EPAM. Understanding this distribution is key because outsized moves in one or two names can shape overall risk. The relative ranking of risk drivers differs between forecast and history, highlighting different perspectives on where risk is expected to arise. See evidence E2.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Allocation rules: forecast vs historical",
-     "text": "The historical rule, using backward-looking volatility, deploys full capital to stocks, keeping nothing in cash. In contrast, the forecast-based rule warns of future volatility being above the target, so it holds a lower fraction in equities, the rest in cash, to keep within the same volatility target. The resulting forecasted portfolio volatility under the forecast-based rule is set to the specific target, while the historical rule exceeds it. This means the forecast rule provides a systematic way to cut risk in anticipation of greater uncertainty, but it may miss market rebounds if risks do not materialize. Direct comparison of long-term results requires revealed outcomes, which are not given here. See E2.",
+     "heading": "Forecast vs historical allocation rules",
+     "text": "The historical rule puts the entire portfolio in stocks, while the forecast rule holds a smaller fraction in stocks and keeps more in cash to offset higher expected volatility. The forecast-based approach therefore reduces overall exposure in an attempt to maintain a stable risk target. This highlights a core tradeoff: limiting downside risk means potentially missing out if markets are calm. Since both rules use the same target risk, the difference in stock and cash fractions stems from how volatility is predicted. See evidence E2.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
      "heading": "Cost and cash tradeoff",
-     "text": "The risk management protocol enforces long-only positions and does not use leverage. Transaction costs are modest for this portfolio, assessed per traded dollar, and can weigh on the net return if allocation changes are frequent. Cash held in the portfolio earns no return, creating a drag relative to full equity investment, particularly if market returns exceed zero during the holding period. This tradeoff is the primary cost of lowering exposure to meet a risk target, and is necessary to avoid exceeding the target volatility under risky forecasts. The evidence does not cover tax impact or whether more frequent rebalancing would increase cost. See E3.",
+     "text": "Transaction costs are modest and affect only the traded portion when rebalancing every four weeks. The forecast-based rule holds more cash, which earns nothing; this sacrifices some expected return to preserve risk control. The residual cash from both rules sits idle between stock exposures and cannot benefit from interest, so there’s a tradeoff between opportunity for returns and safety from risk spikes. If market volatility is overestimated, the cash allocation will dampen gains unnecessarily. See evidence E3 and E2.",
      "evidence_ids": [
+      "E2",
       "E3"
      ]
     },
     {
-     "heading": "Risk contributions by holding",
-     "text": "Within the forecast-based allocation, EPAM, PKG, and OXY pose the highest risk contributions to the portfolio, while YUM and UDR contribute the least. These differences arise from their individual forecasted volatilities and correlations. For investors, this means returns and risk outcomes can be disproportionately swayed by a few stocks, even when weightings are even. Adjusting these weightings to further equalize risk, or tilting away from outlier contributors, might be considered depending on risk tolerance, though only equal-weight results are available here. See E2.",
+     "heading": "Current earnings outlook",
+     "text": "Most holdings’ next-quarter net income forecasts are similar to or moderately higher than their recent quarters and close to recent averages. META stands out with a much higher forecast compared to last quarter but below its recent average, indicating volatility. For AEE and OXY, the forecasts simply repeat the last reported outcome, so they offer no new information. This overall stability in earnings outlook means that the portfolio isn’t facing major forecasted swings, but there is little sign of extraordinary growth either. See evidence E8.",
      "evidence_ids": [
-      "E2"
+      "E8"
      ]
     },
     {
-     "heading": "Current filing coverage",
-     "text": "All portfolio holdings have recent financial filings, most within the past month, supporting up-to-date fundamental assessments. Most firms have complete financial content fields, with one exception (TXT) which has fewer recorded fields, and only one (LH) lacks current text data. Overall coverage ensures that the earnings forecasts use current and relevant information, reducing uncertainty from missing data. The evidence is silent on longer-term filing trends or the impact of any missing fields on forecasts. See E4.",
+     "heading": "Filing coverage and information gaps",
+     "text": "The holdings all have recent financial filings, ensuring the earnings estimates are current. Only Labcorp lacks the full filing text, which may slightly limit context for that company’s estimate. Other holdings have reliable data, supporting the quality of the portfolio’s earnings signals. A complete set of reports reduces the chances of unknown risks hidden in missed filings. See evidence E4.",
      "evidence_ids": [
       "E4"
      ]
     },
     {
-     "heading": "Next-quarter earnings outlook",
-     "text": "Net income forecasts for the coming quarter are available for every holding. For several companies, the forecast is close to the previous quarter's result, showing either stability or only modest change. For example, AEE and OXY are forecasted to repeat their latest results, while others (META, PKG) show slight deviations from their trailing mean or last quarter. These forecasts rest on a mix of model and persistence methods, and suggest no abrupt profit deterioration in the near term. The evidence does not include broader market context or sector comparisons, which would add depth to the earnings outlook. See E8.",
+     "heading": "Volatility forecast compared to history",
+     "text": "The forecasted total portfolio volatility is higher than observed historically. This justifies the forecast rule’s more cautious allocation with more cash. If the prediction is off, this could either overly constrain the portfolio or fail to contain risk. The difference between forecast and historical volatility is a critical signal for future risk control. See evidence E2.",
      "evidence_ids": [
-      "E8"
+      "E2"
      ]
     }
    ],
    "next_steps": [
-    "Review chart C3 to compare stock shares under each rule and assess how the volatility constraint changes exposure.",
-    "Check chart C1 for detailed risk contributions and see which stocks dominate portfolio risk.",
-    "Use chart C2 to view the distribution of single-stock forecasted volatilities for context on risk drivers.",
-    "Consult chart C4 to see next-quarter net income forecasts versus latest reported results for all holdings.",
-    "Monitor future evidence for realized outcomes (E7) to see which allocation rule performed better in practice.",
-    "Review the financial filings for holdings with fewer fields or older filing dates to evaluate data completeness."
+    "Review the risk contribution chart (C1) to visualize the concentration by each holding.",
+    "Check the chart of volatility by holding (C2) to compare forecasted individual stock risk.",
+    "Examine the chart of stock share under each allocation rule (C3) to see the cash and equity split.",
+    "Look at the next-quarter net income forecast versus latest quarter (C4) to spot shifts in expected profitability.",
+    "Revisit filings for LH, as its missing text may be material if new risks or updates are expected.",
+    "Monitor future forecasts and compare them against actual reported quarters as they become available."
    ],
    "limitations": [
-    "No realized performance outcomes or fixed-share comparator results are provided, so the benefit of forecast-based risk management versus a passive rule cannot be judged here.",
-    "The volatility and allocation rules are based only on recent market features, not financial ratios or news sentiment.",
-    "Transaction cost assumptions are constant and do not account for market impact or tax effects.",
-    "Next-quarter earnings forecasts do not provide uncertainty ranges and are only point estimates.",
-    "Sector or peer-relative analysis is not included for the earnings forecasts."
+    "No live-price, realized-investment outcome, or fixed-share backtest results are shown, limiting comparison to actual realized performance.",
+    "Cash sits at zero yield, lower than available in most markets, and this may understate possible cash returns.",
+    "Earnings forecasts for AEE and OXY simply repeat last quarter, providing no genuine forward-looking estimate.",
+    "Only portfolio-level and one-period-ahead risk are covered; no information is given about multi-period drawdowns or stress scenarios.",
+    "Transaction costs are simplified and do not include taxes, slippage, or real-world market impacts."
    ],
    "charts": [
-    "C3",
     "C1",
     "C2",
+    "C3",
     "C4"
    ]
   },
   "charts": [
-   {
-    "evidence_id": "E2",
-    "title": "Stock share under each rule",
-    "unit": "%",
-    "labels": [
-     "Historical rule",
-     "Forecast rule"
-    ],
-    "series": [
-     {
-      "name": "Stock share",
-      "values": [
-       100.0,
-       88.57
-      ]
-     }
-    ],
-    "id": "C3"
-   },
    {
     "evidence_id": "E2",
     "title": "Share of portfolio risk by holding",
@@ -1575,6 +1503,25 @@
      }
     ],
     "id": "C2"
+   },
+   {
+    "evidence_id": "E2",
+    "title": "Stock share under each rule",
+    "unit": "%",
+    "labels": [
+     "Historical rule",
+     "Forecast rule"
+    ],
+    "series": [
+     {
+      "name": "Stock share",
+      "values": [
+       100.0,
+       88.57
+      ]
+     }
+    ],
+    "id": "C3"
    },
    {
     "evidence_id": "E8",
@@ -2100,99 +2047,81 @@
  },
  "/api/portfolio/chat|{\"cost_bps\":10,\"date\":\"2025-11-28\",\"model\":\"MM_Ridge_market\",\"protocol\":\"multimodal_matched\",\"question\":\"Does the forecast rule really lower this portfolio's risk, or does it mostly just hold less stock than a fixed stock share would? Compare the forecast, historical and fixed rules.\",\"reveal\":true,\"target\":0.1,\"weights\":{\"AEE\":0.1,\"CAG\":0.1,\"EPAM\":0.1,\"LH\":0.1,\"META\":0.1,\"OXY\":0.1,\"PKG\":0.1,\"TXT\":0.1,\"UDR\":0.1,\"YUM\":0.1}}": {
   "brief": {
-   "summary": "The forecast rule does reduce the portfolio’s risk, but most of the difference compared to a fixed stock share comes from holding less stock, not from superior forecasting. The forecast rule’s realized volatility is only slightly lower than the historical rule’s, and both rules use partial cash holdings to keep portfolio risk near their target. The fixed-share comparator, which uses a static stock allocation (lower than the others), ends up with the lowest realized risk in hindsight. This shows that what matters most in reducing realized risk is how much equity exposure each rule takes on, rather than the accuracy of the volatility forecast. However, the forecast and historical rules both allow for a more dynamic response to risk estimates, which could be useful if market conditions change, though this does not show a clear advantage here. The main limitation is that lower risk mainly reflects lower equity, not proven forecast skill, and sustained outperformance over a fixed rule is not observed in this evidence.",
+   "summary": "The evidence shows that the forecast rule set out to target a specific level of risk but actually ended up with lower risk mainly because it held less stock, not by superior timing or risk prediction. Over the entire test period, the realized volatility for the forecast rule was higher than the fixed stock share, but it averaged a higher stock share as well. Nearly all outcome differences can be traced to differences in average equity allocation, not in outcome-smoothing from the forecast rule itself. Both the historical and forecast rules closely matched each other in both realized volatility and average stock share, and their total returns were similar, all lagging the fixed stock share. Importantly, although the forecast rule tracked its volatility target more closely, its performance edge came from holding less equity instead of genuine risk management skill.",
    "findings": [
     {
-     "heading": "Comparison of realized risk",
-     "text": "The realized volatility under the forecast rule ends close to the historical rule, with both near the forecast volatility target. By contrast, the fixed-share rule, which keeps a constant lower equity fraction, achieves the lowest realized risk (see E7). This suggests that the main source of realized risk reduction is the share of the portfolio held in stocks versus cash. As such, the use of forecasts matters less for realized risk here than simply holding less stock. A user should be aware that a lower risk is not necessarily due to better forecasting but often due to a larger cash allocation.",
+     "heading": "Forecast rule's realized risk",
+     "text": "The forecast rule's realized volatility over the test period was higher than the fixed stock share, matching the overall ranking: buy-and-hold highest, then the historical rule, forecast rule, and lowest risk in the fixed stock share. The forecast rule did not achieve lower risk than simply holding a fixed, conservative stock allocation. This matters because any apparent safety comes from holding more cash, not from accurately forecasting and managing market risk. This aligns with the higher average equity share under the forecast rule compared to the fixed stock share. If lower equity exposure drives the lower risk, it does not validate the rule's forecasting skill. See E7.",
      "evidence_ids": [
-      "E2",
-      "E3",
       "E7"
      ]
     },
     {
-     "heading": "Stock share and equity allocation",
-     "text": "The forecast rule holds a marginally lower stock share than the historical rule but both hold much more stock than the fixed-share rule on average over the period (see E7 and E2). This difference in stock exposure accounts for most of the observed differences in risk. The chart comparing stock share under each rule (see chart C3) further illustrates that the equity fraction is not constant for the forecast or historical rule but lower and static for the fixed-share rule.",
+     "heading": "Average equity and cash allocation",
+     "text": "Over the whole period, the average stock share was: highest for buy-and-hold, then the historical rule, then the forecast rule, and lowest for the fixed stock share. The forecast rule held less equity than buy-and-hold or the historical rule, but more than the fixed share. This means that its risk reduction is due to allocating more to cash than buy-and-hold, not from forecasting skill. Since cash earned no return, holding more of it was a drag on total return. See E7.",
      "evidence_ids": [
-      "E2",
       "E7"
      ]
     },
     {
-     "heading": "Tradeoffs: cash, cost, and target risk",
-     "text": "The forecast and historical rules both maintain a mostly high stock share, using cash as needed to target risk, but at the cost of frequent rebalancing and higher turnover (see E3 and E7). This leads to higher transaction costs relative to the fixed-share rule, which trades less frequently. Therefore, the benefit of lowered risk is partially offset by added costs for more active portfolios. For a risk-averse investor, the forecast rule does not guarantee a lower realized risk than simply holding a constant lower equity fraction.",
+     "heading": "Total return and risk-adjusted return",
+     "text": "The fixed stock share achieved a higher total return and better return per unit of risk than either the historical or forecast rules, which closely matched each other but both lagged the fixed rule. The forecast rule did not deliver a return advantage or improved Sharpe ratio despite more closely tracking the risk target. This matters because the user's goal likely includes both capital growth and risk control. The result indicates that shifting allocation purely based on forecast volatility did not add value versus a moderate, constant stock share. See E7.",
      "evidence_ids": [
-      "E3",
       "E7"
      ]
     },
     {
-     "heading": "Portfolio risk contribution by holding",
-     "text": "Under both rules, portfolio risk is spread across the ten stocks, with the largest contributions coming from higher-volatility holdings like EPAM and OXY (see E2 and chart C1). However, since both rules use the same stock weights (rescaled by total equity), their relative risk contributions are similar, just scaled by total stock exposure. This means differences between rules are driven mainly by how much cash is held, not which stocks are chosen or their internal weights.",
+     "heading": "Risk target tracking",
+     "text": "The forecast rule came closest to its volatility target over time compared to all other strategies. While this shows the method is effective at aligning realized risk levels with the preset target, it does not indicate superior investment outcomes or validation of skill if beating the market is the aim. If the user's main concern is delivering a specific risk level rather than maximizing return, this result favors the forecast rule in that narrow sense. See E7.",
+     "evidence_ids": [
+      "E7"
+     ]
+    },
+    {
+     "heading": "Similarity to historical rule",
+     "text": "The forecast and historical rules ended up with nearly identical average stock shares, realized volatilities, max drawdowns, and total returns. Their turnover and trading costs were also comparable and both were higher than the fixed rule. This means little was gained from using the additional complexity of the forecasted future risk over the simple historical risk-based rule in this test. Future periods or other market conditions could show bigger differences, but not here. See E7.",
+     "evidence_ids": [
+      "E7"
+     ]
+    },
+    {
+     "heading": "Portfolio risk contributions and concentration",
+     "text": "Forecast-based and historical-based risk computations assigned largest risk contributions to EPAM, with other stocks arranging somewhat differently in both risk and forecasted volatility rankings; however, sector diversification was maintained and there were no outsized single-stock bets. This supports the view that the rules controlled concentration risk as intended, but allocation shifts were not the source of any performance edge. See E2.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Sector concentration and portfolio construction",
-     "text": "Both the forecast and historical rules begin with the same broad, sector-diversified stock allocation and adjust only overall equity exposure, not sector tilts. The fixed-share comparator dials down all stocks evenly via its static lower equity share (see E2 and E7), so concentration risks do not differ much across strategies—again, total equity allocation is the deciding factor.",
+     "heading": "Execution details and limits",
+     "text": "Trades in both forecast and historical rules are executed after the signal day, and portfolio weights are designed to hit a target risk. Costs, even if modest, were higher for both dynamic rules than the fixed share, reflecting more frequent trading. The setup and results are exploratory, based on historical survivors and sanitized prices, and are not an independent validation or live test. See E3.",
      "evidence_ids": [
-      "E2",
-      "E7"
-     ]
-    },
-    {
-     "heading": "Limits of historical and forecast targeting",
-     "text": "Neither the historical nor the forecast rule achieves a realized risk level much below or above its target, but both can end up with periods of higher or lower realized volatility depending on market conditions (see E3 and E7). Their ability to maintain the target depends on their volatility estimate; however, neither rule consistently beats the basic fixed-share rule at limiting risk, especially over this period.",
-     "evidence_ids": [
-      "E3",
-      "E7"
+      "E3"
      ]
     }
    ],
    "next_steps": [
-    "Review the stock share under each rule using chart C3 for a visual comparison of equity exposure.",
-    "Examine the realized volatility by strategy in chart C6 to see how closely each rule tracks the target risk.",
-    "Compare total returns and drawdowns for each strategy in chart C5 to see the tradeoff between risk and performance.",
-    "Consult the turnover and transaction cost details in E7 to assess the impact of trading frequency on net performance.",
-    "Check sector diversification using the risk contribution chart (C1) to confirm no unintended concentration.",
-    "Review E3 for the costs and constraints, especially the cash yield assumption and trading implementation."
+    "Examine the turnover and trading cost breakdown by strategy in E7 to see the impact on net performance.",
+    "Review cash and stock share trajectories over time using chart C3 for a visual of changing allocations.",
+    "Inspect how closely each rule tracked the target volatility, using chart C6 for realized risk paths.",
+    "Check individual holding risk contributions and forecast volatilities in chart C1 and C2 to spot concentration or anomalies.",
+    "Use E8 to assess if earnings outlooks are concentrated in riskier holdings, checking for potential forward-looking risk.",
+    "If interested in other periods or issuers, rerun with different sample dates or stock lists for robustness."
    ],
    "limitations": [
-    "Reduced risk mainly comes from lower equity exposure, as the lower-risk fixed-share strategy uses less stock.",
-    "No evidence that the forecast rule adds skill over the historical approach on the realized period; both depend on underlying market moves.",
-    "Analysis is based on a fixed survivor sample with no lookahead pricing; out-of-sample performance could differ.",
-    "Transaction costs and zero cash yield affect results; real market frictions or taxes are not included.",
-    "The experiment uses constant proportional cost and survivor companies only, not reflecting all live operational risks."
+    "The test used fixed survivors and cleaned historical prices, which could overstate effectiveness compared to live results.",
+    "The fixed comparator rule is based on validation forecasts, not real-time opportunity sets, and may not match a true constant allocation.",
+    "No excess return is shown against Treasury rates, only against zero cash return.",
+    "The results are specific to this set of stocks, rules, and period; other conditions may show different rankings.",
+    "No forward-looking news, price shocks, or live data are incorporated, limiting real-world applicability."
    ],
    "charts": [
-    "C3",
     "C6",
+    "C3",
     "C5",
     "C1"
    ]
   },
   "charts": [
-   {
-    "evidence_id": "E2",
-    "title": "Stock share under each rule",
-    "unit": "%",
-    "labels": [
-     "Historical rule",
-     "Forecast rule"
-    ],
-    "series": [
-     {
-      "name": "Stock share",
-      "values": [
-       100.0,
-       88.57
-      ]
-     }
-    ],
-    "id": "C3"
-   },
    {
     "evidence_id": "E7",
     "title": "Realized volatility by strategy",
@@ -2216,6 +2145,25 @@
     ],
     "note": "Hindsight: outcomes after the forecast date.",
     "id": "C6"
+   },
+   {
+    "evidence_id": "E2",
+    "title": "Stock share under each rule",
+    "unit": "%",
+    "labels": [
+     "Historical rule",
+     "Forecast rule"
+    ],
+    "series": [
+     {
+      "name": "Stock share",
+      "values": [
+       100.0,
+       88.57
+      ]
+     }
+    ],
+    "id": "C3"
    },
    {
     "evidence_id": "E7",
@@ -2824,73 +2772,88 @@
  },
  "/api/portfolio/chat|{\"cost_bps\":10,\"date\":\"2025-11-28\",\"model\":\"MM_Ridge_market\",\"protocol\":\"multimodal_matched\",\"question\":\"Which one or two holdings drive most of this portfolio's risk, how concentrated is it by sector, and what would change if they were trimmed?\",\"reveal\":true,\"target\":0.1,\"weights\":{\"AEE\":0.1,\"CAG\":0.1,\"EPAM\":0.1,\"LH\":0.1,\"META\":0.1,\"OXY\":0.1,\"PKG\":0.1,\"TXT\":0.1,\"UDR\":0.1,\"YUM\":0.1}}": {
   "brief": {
-   "summary": "Most of this portfolio’s risk is driven by the holdings EPAM and PKG, both of which contribute a noticeably larger share of risk than their portfolio weights suggest. The risk distribution is relatively spread out, but these two, alongside OXY and LH, account for most of the risk. The portfolio is not heavily concentrated in any single sector, with each holding from a different sector, contributing to broad diversification. If EPAM or PKG were trimmed, the forecasted portfolio risk would fall, but the distribution of risk would shift toward the next largest contributors and the sector balance could be affected. The main limitation is that forecasted risk contributions depend on short-term volatility estimates and correlations, which could change quickly with market conditions or new information.",
+   "summary": "The risk in this portfolio is dominated by two holdings: EPAM and PKG. These two account for a noticeably larger portion of the total portfolio risk than the rest, as shown by their top risk contributions under the forecast rule. The portfolio is well diversified by sector, with each stock representing a different sector, and no single sector concentration. If the heaviest risk contributors—EPAM and PKG—were trimmed, the portfolio's overall risk would decrease and become more evenly spread among the remainder, but the reduction in equity allocation would also mean holding more cash, influencing returns. However, trimming these positions would lead to higher transaction costs due to trading, and risk would still be present because other holdings also have significant forecast volatility. The main tradeoff is between reducing concentration and transaction costs, while also considering the impact on forecasted earnings and future performance, which cannot be known from the current evidence alone.",
    "findings": [
     {
-     "heading": "Main risk drivers",
-     "text": "EPAM and PKG have the largest forecasted risk contributions among the holdings, with EPAM leading and PKG close behind (see E2). These two stocks account for a much higher percentage of total portfolio risk than their equal weights would imply, mainly due to their higher forecasted volatility. This matters because reductions in their positions would meaningfully lower portfolio risk, more than trimming lower-risk stocks. However, the findings do not predict which, if any, of these risk drivers will outperform.",
+     "heading": "Holdings driving portfolio risk",
+     "text": "EPAM is the holding with the largest share of portfolio risk under both the forecast and historical volatility estimates, followed by PKG under the forecast rule (see E2, checked_comparisons). This matters because trimming these would most reduce overall volatility and concentration risk. The risk estimates under both allocation rules agree in highlighting EPAM as the dominant source, but PKG's risk contribution is lower under the historical rule, showing some sensitivity to the volatility model used. This does not reveal how trimming affects sector diversification or overall returns directly.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Sector concentration",
-     "text": "Each portfolio holding represents a different sector, resulting in a sector allocation that is well-diversified (see E2). No single sector dominates the risk landscape; instead, the main risk concentration is at the stock, not sector, level. This diversification limits the impact of sector-specific shocks but does mean that individual stock volatility, especially from EPAM and PKG, is the main source of risk. If either high-risk holding were trimmed or removed, the portfolio's overall sector diversification would remain, but the risk would shift toward other individual stocks.",
+     "heading": "Sector concentration and diversification",
+     "text": "The portfolio includes one holding from each of ten different sectors (see E2). This design limits the concentration risk from any single sector, making the portfolio broadly diversified by sector. As a result, portfolio risk is not driven by sector exposure but by individual stock volatility. If the major contributors were trimmed, sector diversification would not be meaningfully reduced; instead, risk would be more evenly spread across the remaining sectors. This does not show if some sectors are inherently more risky, only that no single sector dominates in this setup.",
      "evidence_ids": [
       "E2"
      ]
     },
     {
-     "heading": "Effect of trimming high-risk holdings",
-     "text": "Trimming EPAM or PKG would reduce the total forecasted volatility of the portfolio because both contribute outsized risk relative to their weights (see E2). The forecast rule scales stock allocations to target a certain volatility, so reducing a high-risk holding would shift that risk elsewhere or increase cash, possibly changing return potential. The effect would depend on the replacement: either risk would shift to other stocks, or the portfolio would hold more cash, reducing both risk and potential return.",
+     "heading": "Effect of trimming top risk contributors",
+     "text": "Trimming EPAM and PKG would remove the largest individual sources of risk, reducing overall portfolio volatility (see E2 and checked_comparisons). The risk would then be rebalanced among the next-highest contributors like OXY, LH, and UDR. Increasing cash allocation, often the result of trimming, would also lower expected return and realized risk, as long as cash has a lower volatility (see E3 for rules). This approach would raise transaction costs as rebalancing requires selling and potentially increasing turnover, visible in the realized turnover and cost figures (see E7). The precise effect on risk and return depends on the new allocation, which is not fully detailed here.",
+     "evidence_ids": [
+      "E2",
+      "E3",
+      "E7"
+     ]
+    },
+    {
+     "heading": "Comparison with historical and forecast rules",
+     "text": "Both historical and forecast-based allocation rules identify similar top risk contributors, primarily EPAM, though the order of other stocks changes (see E2). Under both, overall risk is not heavily dominated by any sector but rather by specific volatile stocks. The effect of trimming top contributors would be similar in either rule—potentially leading to less concentrated risk, but both rules already balance stock weights carefully to control overall volatility (see E2, E3). This does not clarify if one rule is always better for handling concentrated risk, only that they agree on the main sources.",
      "evidence_ids": [
       "E2",
       "E3"
      ]
     },
     {
-     "heading": "Risk allocation methodology",
-     "text": "Risk contributions are determined by recent (twenty session) volatility forecasts and correlations, not just by weight (see E2, E3). This approach means portfolio risk is shaped both by inherent stock volatility and how stocks move together. If market behavior shifts or forecast volatility drops for EPAM or PKG, their contribution could quickly change. Since the portfolio is rebalanced regularly, risk concentrations can be dynamically managed, but forecasts may lag new market information.",
+     "heading": "Stock share and cash allocation tradeoffs",
+     "text": "On this date, the forecast rule holds less stock and more cash compared to the historical rule (see checked_comparisons, E2). Trimming top risk positions would increase this effect, lowering equity exposure further and increasing the portfolio's cash fraction. While this reduces volatility, it can also reduce the expected return, especially since cash has a modeled zero yield (see E3). This highlights the tradeoff between risk reduction and return potential. This does not reveal what overall performance would have been under different trimming scenarios.",
      "evidence_ids": [
       "E2",
       "E3"
      ]
     },
     {
-     "heading": "Sector and earnings backdrop",
-     "text": "The portfolio covers ten different sectors, with each holding's earnings and financial health reported (see E8). No sector dominates net income forecasts, further confirming the diverse sector makeup. However, stock-level shocks (e.g., an unexpected earnings miss from EPAM) could still drive significant swings in risk without much sector-level warning. The implications of earnings estimates are separate from their immediate forecast risk contribution.",
+     "heading": "Transaction costs and turnover impact",
+     "text": "Higher trading (such as trimming high-risk positions) results in increased transaction costs and turnover, which are both important drags on net returns (see E7). The forecast- and historical-based rebalancing rules already generate much higher turnover and costs than the simpler fixed share rule and buy-and-hold (see checked_comparisons, E7). Further rebalancing to trim EPAM and PKG would likely push costs still higher, unless positions were trimmed gradually. This does not reflect the possible impact of taxes or market impact, which are not modeled.",
      "evidence_ids": [
-      "E2",
+      "E7"
+     ]
+    },
+    {
+     "heading": "Current earnings outlook",
+     "text": "The portfolio covers recent and diversified next-quarter net income forecasts for all holdings (see E8). This allows an investor to consider not just risk, but also expected company-level financial performance when deciding whether to trim. Forecasts for individual stocks like EPAM and PKG are close to their latest reported quarters and recent averages, so trimming based on risk would not be driven by unusual forecasted earnings risk at this time. This does not predict price movement or assess whether these forecasted earnings will be met.",
+     "evidence_ids": [
       "E8"
      ]
     },
     {
-     "heading": "Hindsight and realized risk",
-     "text": "Looking at actual results, the forecast-based rule led to slightly lower realized volatility over the period compared to a historical rule, with somewhat lower average equity share (see E7). However, the largest drawdowns were similar across rules, showing diversification and exposure settings are relevant for downside management. This suggests that reducing riskier holdings historically helped control volatility, but whether this persists depends on future realized volatilities.",
+     "heading": "Filing coverage and limitations",
+     "text": "All holdings have current financial filing data, with only LH lacking filing text as of this update (see E4). Complete coverage supports reliability of risk and earnings information across the portfolio. The absence of text for LH may slightly affect risk estimates, but not the main finding about EPAM and PKG. This does not cover real-time updates or changes in company fundamentals that may happen after the data date.",
      "evidence_ids": [
-      "E7"
+      "E4"
      ]
     }
    ],
    "next_steps": [
-    "Review chart C1 to see the current split of portfolio risk by holding.",
-    "Check chart C2 for a visual of forecast volatilities by stock.",
-    "Test the effect of trimming EPAM or PKG by simulating or recalculating the portfolio with reduced weights for these holdings.",
-    "Monitor E2 for changes in risk contributions if new volatility forecasts or correlations are available.",
-    "Consult E8 for any large changes or surprises in upcoming earnings that might affect risk forecasts.",
-    "Compare realized volatility across strategies using chart C6 for practical impact of allocation changes."
+    "Review the portfolio's risk contribution chart (C1) to see visually how much each holding, especially EPAM and PKG, contributes to risk.",
+    "Check the forecast volatility by holding (C2) for a direct comparison of individual stock risk levels.",
+    "Review transaction costs and turnover in E7 to assess the cost of implementing trims, especially compared to buy-and-hold or the fixed rule.",
+    "Monitor upcoming financial filings for EPAM and PKG (E4) for any material change that could alter their risk or return outlook.",
+    "Evaluate next-quarter earnings forecasts for all holdings (E8) to see if any stock's financial outlook justifies its current risk contribution."
    ],
    "limitations": [
-    "Risk contributions can shift quickly with changes in estimated volatility or stock correlations.",
-    "Model-based risk does not capture tail events, company-specific news, or structural breaks.",
-    "Reported risk data assumes constant portfolio weights between rebalances and does not include taxes or actual trading constraints.",
-    "Sector definitions are based on current GICS classifications and may not reflect evolving company business models.",
-    "The effect of trimming depends on how freed-up weight is reallocated—either to cash (lowering risk and potential return) or to other stocks (possibly increasing concentration elsewhere)."
+    "The analysis does not provide real-time market or news updates, so sudden risks may be missed.",
+    "Forecast and historical risk contributions can change rapidly as volatility and correlations shift.",
+    "Trimming positions and reallocating to cash or other stocks could incur unmodeled taxes or have real-world market impact.",
+    "Estimated risk reduction from trimming is qualitative here; exact portfolio rebalancing and resulting risk are not simulated.",
+    "Earnings and volatility forecasts are not price forecasts and may not capture all risk factors or outcomes."
    ],
    "charts": [
     "C1",
     "C2",
-    "C6"
+    "C6",
+    "C5"
    ]
   },
   "charts": [
@@ -3002,6 +2965,30 @@
     ],
     "note": "Hindsight: outcomes after the forecast date.",
     "id": "C6"
+   },
+   {
+    "evidence_id": "E7",
+    "title": "Total return by strategy",
+    "unit": "%",
+    "labels": [
+     "Buy & hold",
+     "Historical-risk rule",
+     "Validation-fixed equity",
+     "Forecast-risk rule"
+    ],
+    "series": [
+     {
+      "name": "Total return",
+      "values": [
+       13.04,
+       8.68,
+       8.85,
+       8.51
+      ]
+     }
+    ],
+    "note": "Hindsight: outcomes after the forecast date.",
+    "id": "C5"
    }
   ],
   "evidence": [
@@ -3536,69 +3523,74 @@
  },
  "/api/portfolio/chat|{\"cost_bps\":10,\"date\":\"2025-11-28\",\"model\":\"MM_Ridge_market\",\"protocol\":\"multimodal_matched\",\"question\":\"Give me a full research review of this portfolio: its risk, how each allocation rule would size it, the cost and cash tradeoff, and the earnings outlook of the holdings.\",\"reveal\":true,\"target\":0.1,\"weights\":{\"AEE\":0.1,\"CAG\":0.1,\"EPAM\":0.1,\"LH\":0.1,\"META\":0.1,\"OXY\":0.1,\"PKG\":0.1,\"TXT\":0.1,\"UDR\":0.1,\"YUM\":0.1}}": {
   "brief": {
-   "summary": "This review covers a ten-stock portfolio with equal stock weights, diversified across sectors. The risk forecast for the coming period is higher than what was seen historically, prompting the rule-based allocation to hold back some capital in cash rather than staying fully invested. Each rule differs mainly in the overall stock exposure it chooses to target the same portfolio volatility. Execution comes with nontrivial turnover and transaction costs, and the tradeoff between equity risk and cash holding is central. Most holdings have strong next-quarter net earnings forecasts, but outlooks are mixed and individual company paths differ. The biggest limitation here is that the main source of lower observed risk for the forecast rule stems from holding more cash, not from forecasting market moves more skillfully than a fixed share; this is shown by similarities in portfolio outcomes and underlying weights between rules.",
+   "summary": "This portfolio is diversified across ten stocks, each from a different sector, and both forecast and historical risk allocation rules converge on a similar sizing of stock and cash, with the forecast rule holding slightly more cash due to a higher risk estimate. The largest risk comes from the technology and materials holdings, particularly EPAM, followed by several others that contribute a sizable share, while utilities have the smallest risk share. Comparing the allocation rules over historical outcomes, the forecast and historical rules delivered close results for risk, stock share, and total return, while both held more stock and experienced higher risk than the fixed share rule, which delivered similar returns with lower volatility and held more cash. Rebalancing incurs moderate trading cost and turnover, but avoiding taxes, real market impacts, or cash returns may distort real-world results. The earnings outlook for individual holdings varies: several show forecasts near or slightly above recent reported quarters, but two use simple persistence and provide no signal about change. The most important caveat is that no allocation rule produced higher reward for risk than buying and holding all stocks; the closer alignment between the forecast and historical rules shows limited differentiation in recent market conditions, and the reduced risk appears tied to lower stock exposure, not forecast skill.",
    "findings": [
     {
-     "heading": "Risk outlook and main contributors",
-     "text": "The forecasted volatility for the portfolio is higher than the recent historical pattern (see E2). The largest risk contributions come from EPAM, PKG, and LH, with EPAM, in particular, contributing much more than the smallest contributors, such as YUM and AEE. This variation in individual stock contribution reflects differences in forecasted volatility by stock and affects overall portfolio sensitivity to their price changes. It matters because concentrated risk in a few names can dominate performance even in an equally weighted portfolio. The revealed outcomes in E7 show the importance of these contributions, as realized volatility has not matched the target exactly, and high contributors could have outsized effects in stressed periods. See charts C1 and C2 for breakdowns.",
+     "heading": "Key risk contributors",
+     "text": "The largest share of the portfolio's risk comes from EPAM, followed by PKG, OXY, and LH, with the smallest single contribution from AEE. This order is set under the forecast rule and differs slightly from the historical rule, where EPAM, YUM, and LH led. These differences underscore that model-based estimates can shift the perceived sources of risk within the same portfolio, affecting priorities for monitoring or hedging. It is also important that risk here is measured as a share of total portfolio risk, not as an absolute exposure, so these sources matter most when considering where market moves could impact overall portfolio variance. See E2 and checked_comparisons (E2).",
+     "evidence_ids": [
+      "E2"
+     ]
+    },
+    {
+     "heading": "Allocation rule sizing and cash share",
+     "text": "The forecast rule projects higher risk for the portfolio than the recent historical measure, leading it to hold less stock and more cash to target the same risk level. Both rules always hold a mix of stocks and cash, with no leverage, and they rebalance so that relative weights across stocks remain the same. The realized average equity fraction for the forecast rule is slightly below the historical rule, and well below the always-fully-invested benchmark. This means the risk control in practice works by moderating exposure rather than shifting between stocks. For context, the fixed share rule held still less stock and produced similar returns with lower portfolio risk. See E2, E7, checked_comparisons (E2, E7).",
      "evidence_ids": [
       "E2",
       "E7"
      ]
     },
     {
-     "heading": "Allocation rule: historical versus forecast",
-     "text": "The historical allocation rule, based only on past volatility, holds all capital in stocks and achieves a realized risk somewhat above target (see E2, E7). The forecast-based rule, seeing risk as likely to rise, pulls back to less than full stock exposure and holds more cash, aiming for the same risk target. Across both rules, the relative stock weights are similar, so the main effect is modulating the overall equity level. In revealed outcomes, both rules finish with similar risk and return figures, with somewhat lower realized volatility under the forecast rule, but not dramatically so. This means the main benefit of the forecast rule was less exposure, not additional skill in predicting risk shifts—it achieved the volatility target mostly by holding more cash. Chart C3 shows the equity allocations under each rule.",
+     "heading": "Portfolio-level risk and performance outcomes",
+     "text": "Hindsight shows that buying and holding all ten stocks gave higher return and higher risk than any dynamic rule. The historical and forecast rules delivered similar realized risk, returns, and stock/cash splits, while both were riskier and had slightly lower returns per unit of risk than the fixed share rule. The fixed share rule achieved similar total return with the lowest realized volatility and drawdown among all strategies except buy-and-hold, which suffered the largest drawdowns. This comparison highlights that the observed lower drawdown under dynamic rules mainly reflects reduced stock exposure rather than the ability to forecast risk or return. See E7 and checked_comparisons (E7).",
      "evidence_ids": [
-      "E2",
-      "E3",
       "E7"
      ]
     },
     {
-     "heading": "Transaction costs and cash tradeoff",
-     "text": "Transaction costs are meaningful due to periodic rebalancing, with the forecast and historical rules both incurring higher turnover compared to the fixed-share rule (see E3, E7). More dynamic rules result in more rebalancing and, correspondingly, higher costs, though all are within plausible limits for a diversified portfolio. The forecast rule’s partial cash allocation slightly reduces risk but also leads to less exposure to potential gains. Both stock/cash rules are subject to the same constraints—long only, no leverage, and cash earns zero—resulting in overall lower expected returns when equity is scaled back, but with a corresponding, though not dramatic, drop in realized volatility. Rebalancing frequency (every twenty sessions) further impacts turnover and cost, so investors should weigh the risk reduction from higher cash against these ongoing costs.",
+     "heading": "Trading cost and rebalance frequency",
+     "text": "Rebalancing every twenty days incurs moderate trading costs, with both the historical and forecast rules producing higher turnover and cost than fixed share or buy-and-hold. These costs are proportional to the money traded, but do not account for taxes, market impact, or slippage. Zero yield is assumed on cash, so actual results may be less favorable when cash earns a positive return. The rules' costs and turnover must be weighed against their modest risk reduction benefits. See E3, E7.",
      "evidence_ids": [
       "E3",
       "E7"
      ]
     },
     {
-     "heading": "Earnings outlook of holdings",
-     "text": "All portfolio companies have available next-quarter earnings forecasts based on recent filings (see E8). Out of the ten, most show projected net income near or above their trailing quarterly averages, with persistently strong forecasts for large names like META. Some, such as CAG and PKG, have estimates that noticeably exceed their previous quarter’s actuals, indicating expectation of improvement, while others show stability or a slight drop. The coverage is comprehensive across the holdings, and each sector is represented in the forecast set. However, some forecasts are based on persistence methods and may not incorporate the latest operational changes or events. Chart C4 helps compare forecasts by company.",
+     "heading": "Forecast and historical risk estimates",
+     "text": "On the review date, the model forecasted higher volatility for the portfolio than the trailing historical estimate, forcing a lower stock allocation to stay within the target risk. This difference was consistent with seeing increased market uncertainty ahead, though the realized risk ended up similar for both. This matters because risk targeting works by cutting exposure when risk forecasts rise, but if the forecast is not reliably ahead of actual risk, the main effect is simply holding more cash. See E2.",
+     "evidence_ids": [
+      "E2"
+     ]
+    },
+    {
+     "heading": "Next-quarter earnings outlook for holdings",
+     "text": "Most holdings have earnings forecasts that are close to or slightly above their latest reported quarter and recent average, suggesting a stable or mildly positive near-term outlook. META stands out with a much higher absolute forecast than its latest quarter but lower than its recent average, reflecting volatility in its reported profits. For AEE and OXY, the outlook simply repeats the last figure, so provides no update about growth. This mixed but mostly consistent picture indicates no shock changes are expected in next-quarter net income for most names, but users should note the absence of more dynamic estimates for two stocks. See E8 and checked_comparisons (E8).",
      "evidence_ids": [
       "E8"
      ]
     },
     {
-     "heading": "Filing coverage and data sources",
-     "text": "Recent financial filings are available for all holdings, with only LH lacking accompanying text data for sentiment or context analysis (see E4). Most companies have full recent financial data, supporting the quantitative earnings forecast. The age of financials is typically within several weeks, ensuring up-to-date reference points for risk and earnings modeling. There are no data holes significant enough to affect the coverage of stock weights or forecast inputs for this period, meaning the allocation and risk assessment are robust to the available data. Data input methods are standardized and documented for this sample.",
+     "heading": "Filing and data coverage",
+     "text": "Recent financial filings and coverage are available for all holdings on the review date, with one exception: LH does not have current filing text, though financial numbers are present. The rest of the portfolio has both up-to-date numbers and text within the last year, providing current grounds for forecasts and model estimates. Users might prioritize tracking future text filings for LH and ensuring continued updates for all holdings. See E4.",
      "evidence_ids": [
       "E4"
-     ]
-    },
-    {
-     "heading": "Hindsight performance and risk target adherence",
-     "text": "In realized (hindsight) performance over the full period, all dynamic strategies (historical and forecast) show Sharpe ratios and volatility outcomes broadly similar, with only a modest advantage to the lower stock share rules in reducing realized risk (see E7). The buy-and-hold approach achieves higher returns but at the cost of much greater volatility and drawdown, demonstrating that a significant part of the forecaster's advantage comes from reduced equity exposure rather than precise risk timing. Turnover and cost are also higher under the forecast and historical rules. Thus, the case for active risk management here is more about controlling drawdowns and realized volatility through cash buffering, not delivering substantial additional return for the risk taken. Charts C5 and C6 visualize total return and risk achieved.",
-     "evidence_ids": [
-      "E7"
      ]
     }
    ],
    "next_steps": [
-    "Review chart C1 to see which holdings contribute most to the portfolio's current risk.",
-    "Check chart C3 to understand how stock/cash allocation shifts between rules.",
-    "Inspect chart C4 for the next-quarter net income forecasts versus each company's latest reported figures.",
-    "Look up the turnover and cost figures in E7 to gauge total impact of dynamic rebalancing.",
-    "Examine recent filing coverage from E4 for potential upcoming disclosure gaps.",
-    "Assess individual holding risk outlooks from E2, especially for large contributors like EPAM and PKG."
+    "Review chart C1 to see which stocks contribute most to portfolio risk.",
+    "Check chart C4 for next-quarter earnings forecasts versus previous reported results in each holding.",
+    "Monitor the rolling realized volatility (see C6) of both the dynamic and fixed allocation strategies for sustained differences.",
+    "Track upcoming filing dates for all holdings, especially LH, to ensure updated financial disclosures are incorporated.",
+    "Compare turnover and cost impacts using chart C5 for various allocation rules.",
+    "Evaluate if a strategy with more or less frequent rebalancing affects cost and risk reduction for your own trading context."
    ],
    "limitations": [
-    "The lower realized volatility of the forecast rule arises mainly from higher cash holdings, not from more accurate risk forecasts.",
-    "Sharpe ratios do not compare returns against actual Treasury yields; the cash portion earns zero in this framework.",
-    "Transaction costs are modeled as proportional, not reflecting real-world market impact or tax treatment.",
-    "Earnings forecasts use different modeling approaches and some are persistence-based, limiting their responsiveness to new information.",
-    "No evidence here on sector or macroeconomic drivers behind company results or risk shifts—these must be analyzed separately."
+    "Backtest assumes no taxes, market impact, or live slippage, so real-world costs may be higher.",
+    "No allocation rule produced higher risk-adjusted returns than simply holding all stocks in this portfolio.",
+    "Two stocks use an unchanged last-quarter figure as their earnings forecast, giving no forward-looking signal.",
+    "Cash earns zero in this analysis, so returns may be understated if cash yields rise.",
+    "The forecast model does not use financial statement or text data, only market price features, which may reduce forecast accuracy."
    ],
    "charts": [
     "C1",
