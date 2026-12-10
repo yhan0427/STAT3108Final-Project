@@ -4,7 +4,7 @@
 
 Han Yang · STAT UN3108, Applied Deep Learning and AI · Final project.
 
-**Try it:** a [static demo](https://yhan0427.github.io/STAT3108Final-Project/) runs in the browser with no install. It holds ten companies (AAPL, NVDA, MSFT, AMZN, GOOGL, META, JPM, TSLA, WMT, HD) as of 2025-11-28, the default ten-stock portfolio and two sample AI answers, all computed by the full app. The Research Agent and other dates or tickers need the local app below.
+**Try it:** a [static demo](https://yhan0427.github.io/STAT3108Final-Project/) runs in the browser with no install. It holds ten companies (AAPL, NVDA, MSFT, AMZN, GOOGL, META, JPM, TSLA, WMT, HD) as of 2025-11-28, the default ten-stock portfolio and two sample AI answers and recorded Research Agent replies for that portfolio, NVDA and AAPL, all from the full app. Your own questions, other dates and other tickers need the local app below.
 
 **Report and slides:** the [two-page report](report/portfolio_risk_lab_report.pdf) ([Word source](report/portfolio_risk_lab_report.docx)) and the [final presentation slides](presentation/portfolio_risk_lab_presentation.pptx), with speaker notes and the demo recording.
 
@@ -99,7 +99,7 @@ The Research Agent is optional. Set `OPENAI_API_KEY` in the server environment, 
 
 In **Company Outlook**, select a reference ticker and historical as-of date, then choose **Generate research report**. Read quarterly results and archived forecast comparisons, as well as up to five eligible fiscal years, before choosing **Export PDF report**. Individual figures link to the SEC filings where available. The annual archive uses originally reported full-year facts visible by the selected date. Missing annual facts are disclosed explicitly. If the Research Agent is connected, the same evidence-linked model interpretation appears in the web report and PDF. The figures, charts and PDF work without a model key. To rebuild annual figures from the archived SEC snapshots, run `python scripts/build_demo_annual_financials.py`.
 
-The static demo is rebuilt by running the full app in-process without a model key and saving its responses: `PYTHONPATH=src python scripts/build_static_site.py build/pages/STAT3108Final-Project`. The output is published to the `gh-pages` branch. For an authenticated deployment of the same workspace, see the [hosted rollout guide](deploy/README.md).
+The static demo is rebuilt by running the full app in-process without a model key, saving its responses and adding the Research Agent replies recorded by `scripts/record_agent_replies.py`: `PYTHONPATH=src python scripts/build_static_site.py build/pages/STAT3108Final-Project`. The output is published to the `gh-pages` branch. For an authenticated deployment of the same workspace, see the [hosted rollout guide](deploy/README.md).
 
 ## Data and reproducibility
 

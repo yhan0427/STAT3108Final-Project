@@ -9,6 +9,7 @@
   const local = ' Run the app locally (see the README) for anything else.';
   function miss(path, m) {
     const companies = m.tickers.join(', ');
+    if (path.endsWith('/chat')) return 'This static demo has recorded replies to the suggested questions, for the default portfolio, NVDA and AAPL.' + local;
     if (path.startsWith('/api/earnings/')) return `This static demo includes ${companies} as of ${m.date}.` + local;
     if (path === '/api/factcheck') return 'This static demo checks the two sample answers (Load a sample AI answer, with NVDA or AAPL).' + local;
     if (path === '/api/portfolio/evaluate') return `This static demo includes the default 10-stock portfolio as of ${m.date}, with the default settings.` + local;
@@ -29,7 +30,7 @@
     const m = await ready;
     const note = document.createElement('p');
     note.className = 'staticBanner';
-    note.textContent = `Static demo: ${m.tickers.length} companies as of ${m.date}, the default portfolio and two sample AI answers, all computed by the full app.`;
+    note.textContent = `Static demo: ${m.tickers.length} companies as of ${m.date}, the default portfolio, two sample AI answers and recorded Research Agent replies, all from the full app.`;
     note.title = m.tickers.join(', ');
     const style = document.createElement('style');
     style.textContent = '.staticBanner{margin:0;padding:8px 16px;text-align:center;font-size:13px;color:#22293a;background:linear-gradient(145deg,#fff0e4,#d3d3e2 60%,#9faed0)}';

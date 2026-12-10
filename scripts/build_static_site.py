@@ -2,7 +2,8 @@
 
 The page, script and styles are the live ones. Every API response the demo path needs is produced by the
 real server (run in-process, with no API key) and saved as a file; site/static.js answers the front end's
-requests from those files and explains when a request falls outside the snapshot.
+requests from those files and explains when a request falls outside the snapshot. Research Agent replies come from
+scripts/static_site/agent_replies.json, recorded once by scripts/record_agent_replies.py.
 
     PYTHONPATH=src .venv/bin/python scripts/build_static_site.py site
 """
@@ -31,12 +32,21 @@ SAMPLES = {
     'AAPL': "Apple's revenue in fiscal 2024 was $425 billion, up 7% from the prior year. Net income was $101.2 billion "
             "and the operating margin was 31.5%. In fiscal 2023, revenue was $383.3 billion.",
 }
-STATUS = {'configured': False, 'model': '', 'provider': 'OpenAI', 'verified': False, 'local_settings': False}
+REPLIES = ROOT / 'scripts/static_site/agent_replies.json'
+STATUS = {'configured': True, 'model': 'recorded', 'provider': 'OpenAI', 'verified': False, 'local_settings': False}
 
 
 def canonical(value):
     """Same text as canonical() in static.js: sorted keys, no spaces."""
     return json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+
+
+def swap(text, changes):
+    """Replace wording that would be wrong in a static page; fail if the source wording has changed."""
+    for old, new in changes.items():
+        assert old in text, f'workspace wording changed; update the static build: {old}'
+        text = text.replace(old, new)
+    return text
 
 
 class Recorder:
@@ -85,6 +95,8 @@ def main(out):
             rec.post('/api/factcheck', {'ticker': ticker, 'answer_model': 'gpt-4.1-mini', 'text': text})
     finally:
         server.shutdown()
+    for key, reply in json.loads(REPLIES.read_text()).items():
+        rec.save(key, json.dumps(reply, ensure_ascii=False).encode(), '.json')
     source = ROOT / 'src/volrisk'
     html = (source / 'workspace.html').read_text()
     html = html.replace('__WORKSPACE_TOKEN__', 'static')
@@ -92,9 +104,20 @@ def main(out):
                         '<link rel="stylesheet" href="workspace.css"><script src="static.js"></script>'
                         '<script src="workspace.js" defer></script>')
     assert 'src="static.js"' in html, 'workspace.html head changed; update the static build'
+    html = swap(html, {
+        'Questions and the selected evidence are sent to OpenAI. The server reads the key from its environment or a '
+        'local .env file; it is never entered in the page.':
+            'Static demo: choose a suggested question to read a recorded reply. Replies are recorded for the default '
+            'portfolio, NVDA and AAPL, and nothing is sent to a model. To ask your own question, run the app locally.',
+        'placeholder="What would you like to investigate?"': 'placeholder="Choose a suggested question below."'})
     (out / 'index.html').write_text(html)
-    for name in ('workspace.js', 'workspace.css'):
-        shutil.copy(source / name, out / name)
+    script = swap((source / 'workspace.js').read_text(), {
+        'Key configured, first reply not yet verified': 'Recorded replies',
+        "'OpenAI reply received, '": "'Recorded reply, '",
+        'Requesting an evidence-grounded explanation…': 'Loading the recorded reply…',
+        'Explanation received; review cited evidence.': 'Recorded reply; review cited evidence.'})
+    (out / 'workspace.js').write_text(script)
+    shutil.copy(source / 'workspace.css', out / 'workspace.css')
     shutil.copy(ROOT / 'scripts/static_site/static.js', out / 'static.js')
     manifest = {'date': DATE, 'tickers': TICKERS, 'status': STATUS, 'files': rec.files}
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=1))
