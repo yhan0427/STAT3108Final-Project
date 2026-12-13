@@ -182,16 +182,7 @@ python scripts/update_demo_research.py
 
 The generator updates About research summaries. The application independently loads the optional completed matched-study forecasts and audit; without them it retains preliminary V2 access. Its matched preset metrics reconcile exactly with the registered application grid. Optional AI access requires a separately configured API key; mock contract tests do not verify live answer quality.
 
-The [current research poster](../output/pdf/portfolio_risk_lab_research_poster.pdf) uses completed cross-company and decision artifacts. Build it after `report_multimodal_transfer.py`:
-
-```bash
-python -m pip install -e '.[poster]'
-python poster/build_research_poster.py
-```
-
-It embeds Arial on macOS or Liberation Sans on Linux; `PORTFOLIO_POSTER_FONT_DIR` can supply Liberation Sans. Render with Poppler and inspect the page before distributing. The saved PNG is a verified preview. The actual 36-by-24-inch PDF is the print artifact.
-
-The [portfolio poster](../output/pdf/portfolio_risk_lab_poster.pdf) and [earlier forecasting poster](../output/pdf/equity_volatility_research_poster.pdf) are historical exploratory drafts. They do not summarize the latest full-cohort findings. UI validation records in `results/COPILOT_VALIDATION.json` and `results/WORKSPACE_TABS_VALIDATION.json` are historical software checks, not current research metrics or live AI evaluation.
+UI validation records in `results/COPILOT_VALIDATION.json` and `results/WORKSPACE_TABS_VALIDATION.json` are historical software checks, not current research metrics or live AI evaluation.
 
 ## Evaluation boundaries
 

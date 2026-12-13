@@ -10,7 +10,7 @@ The portfolio application compares buy-and-hold, fixed 50% equity, historical-ri
 
 The exploratory grid is saved in `config/portfolio-v1.json`: two baskets, four overlapping historical protocols, two models and three cost assumptions (48 scenarios, 192 strategy records). It was fixed after an initial application smoke test, not before all outcome inspection. All scenario results are retained. Overlapping periods are not independent replications, and neither higher returns nor lower exposure alone establishes forecasting value. See `docs/PORTFOLIO_PROTOCOL.md` and `results/PORTFOLIO_V1.md`.
 
-A recent-method replication, an audit of any pretrained model's data overlap, and evaluation on new observations remain future work. The portfolio demo and poster are exploratory application artifacts. The earlier equity-volatility poster remains a historical artifact.
+A recent-method replication, an audit of any pretrained model's data overlap, and evaluation on new observations remain future work. The portfolio demo is an exploratory application artifact.
 
 ## Original forecasting-stage decisions
 

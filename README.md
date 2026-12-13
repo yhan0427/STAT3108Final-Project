@@ -52,8 +52,6 @@ The [original 2026 attempt](results/TEMPORAL_2026_SNAPSHOT_STOP_V1.md) stopped a
 
 The [company/date weighting sensitivity](results/COMPANY_DATE_SENSITIVITY_V1.md) qualifies generalization: individual-cohort Ridge financial-minus-age intervals cross zero when company composition also varies. Pooling the 38 firms retains a small Ridge gain under this empirical sensitivity; the corresponding LSTM contrast and text increments remain uncertain. This post-result resampling does not refit models or turn a selected reference cohort into a representative company sample.
 
-The [current research poster](output/pdf/portfolio_risk_lab_research_poster.pdf) summarizes the information and decision findings, actual cohort counts and remaining limits. Earlier poster files remain historical exploratory drafts.
-
 ## Timing and validation
 
 The current execution-aligned forecast is issued after close t, trades at close t+1, and targets the annualized population standard deviation of daily log returns **t+2 through t+21**. The original forecasting pilot instead used t+1 through t+20; compare results only within their declared protocol.
@@ -116,8 +114,8 @@ scripts/         Versioned study runners, audits and report generators
 tests/           Timing, leakage, accounting and numerical invariants
 docs/            Methods, protocols and reproduction guide
 results/         Shareable aggregate evidence and audits
-poster/          Current academic poster source and earlier draft source
-output/pdf/      Current research poster and retained historical drafts
+presentation/    Final presentation slides with speaker notes and demo recording
+report/          Two-page report (PDF and Word source)
 ```
 
 Local ignored artifacts live under `data/raw/`, `data/processed/`, `data/models/` and the run-specific result directories. Only load trusted local pickle/joblib files. The demo is a historical research tool; no live feed, trading reliability or investment-performance benefit has been established.
